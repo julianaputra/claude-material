@@ -109,6 +109,18 @@ footer a{color:inherit}
 #panel .path{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
 .ex{margin:12px 0 4px}
 .ext{font:600 16px "Space Grotesk",system-ui,sans-serif;margin-bottom:4px!important}
+.qz{margin:14px 0 6px}
+.qz:focus{outline:none}
+.qz .qq{font-weight:600;margin:0 0 8px}
+.qo{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font:inherit;color:inherit;cursor:pointer}
+.qo:not(:disabled):hover{border-color:var(--ink)}
+.qo:disabled{cursor:default}
+.qo .lt{font-weight:700;margin-right:8px}
+.qo.ok{border-color:#1a9a5b;background:color-mix(in srgb,#1a9a5b 14%,transparent)}
+.qo.bad{border-color:#d93a3a;background:color-mix(in srgb,#d93a3a 14%,transparent)}
+.qo.ok::after{content:" ✓";font-weight:700}.qo.bad::after{content:" ✗";font-weight:700}
+.qw{margin:4px 0 6px;padding:8px 12px;border-left:3px solid var(--line);font-size:14.5px}
+.qs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 0;font-weight:600}
 .rel{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
 .rel .btn{height:auto;min-height:44px;padding:6px 14px;font-size:14px;border-color:var(--k);text-align:left}
 @media(min-width:1100px){.main{grid-template-columns:minmax(0,1fr) 520px;align-items:start}#panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.x{display:none}}
@@ -432,6 +444,14 @@ function panelHtml(){
   }
   return leafHtml(sel.l);
 }
+const QA={};
+function quizHtml(l){
+  const a=QA[l.id]||{},n=Object.keys(a).length,score=l.quiz.filter((x,qi)=>a[qi]!=null&&x.opts[a[qi]].ok).length;
+  return `<p>Jawab untuk menguji pemahamanmu. Setelah memilih, kamu langsung melihat jawaban yang benar dan alasannya.</p>
+  ${l.quiz.map((x,qi)=>{const ch=a[qi],done=ch!=null;return `<div class="qz" tabindex="-1" role="group" aria-label="Soal ${qi+1}"><p class="qq">${qi+1}. ${fmt(x.q)}</p>
+  ${x.opts.map((o,oi)=>`<button class="qo${done&&o.ok?' ok':''}${done&&oi===ch&&!o.ok?' bad':''}" data-q="${qi}" data-o="${oi}"${done?' disabled':''}><span class="lt">${'ABCD'[oi]}.</span>${fmt(o.t)}</button>${done&&(oi===ch||o.ok)?`<p class="qw">${fmt(o.why)}</p>`:''}`).join('')}</div>`}).join('')}
+  <div class="qs" aria-live="polite">${n===l.quiz.length?`<span>Hasil: ${score} dari ${l.quiz.length} benar</span>`:`<span>${n} dari ${l.quiz.length} soal dijawab</span>`}${n?'<button class="btn" data-qreset="1">Ulangi kuis</button>':''}</div>`;
+}
 const codeBox=c=>`<div class="codebox"><button class="copy" data-copy="1">Salin</button><pre><code>${esc(c)}</code></pre></div>`;
 const trapBox=(l,b)=>l.trap?`<div class="trap"><b>${b.id==='sc'?'Yang biasanya diuji':'Jebakan ujian'}</b>${fmt(l.trap)}</div>`:'';
 const navHtml=(l,pv,nx)=>`<label class="done"><input type="checkbox" id="done" ${st.done[l.id]?'checked':''}> Sudah paham</label>
@@ -451,6 +471,7 @@ function leafHtml(l){
   ${trapBox(l,b)}
   <h3>Worked Examples</h3><p>${fmt(l.exIntro)}</p>
   ${l.examples.map((x,j)=>`<div class="ex"><p class="ext">Contoh ${j+1}: ${fmt(x.title)}</p><p>${fmt(x.ctx)}</p><ol>${x.steps.map(s=>`<li><b>${fmt(s.h)}:</b> ${fmt(s.t)}</li>`).join('')}</ol>${x.code?codeBox(x.code):''}</div>`).join('')}
+  ${l.quiz?`<h3>Kuis</h3><div id="quiz">${quizHtml(l)}</div>`:''}
   <h3>Let's Keep Learning</h3>
   <p>${fmt(l.keep||'')}</p>
   ${rel.length?`<div class="rel">${rel.map(r=>`<button class="btn" data-l="${r.id}" style="--k:var(--${r.b.c})">${esc(r.t)}</button>`).join('')}</div>`:''}
@@ -483,6 +504,11 @@ panel.addEventListener('click',e=>{
   const c=e.target.closest('[data-close]');if(c){document.body.classList.remove('sheet');return}
   const cp=e.target.closest('[data-copy]');
   if(cp){const t=cp.parentElement.querySelector('pre')?.textContent;if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{cp.textContent='Tersalin'},()=>{cp.textContent='Gagal menyalin'});return}
+  const qo=e.target.closest('[data-q]'),qr=e.target.closest('[data-qreset]');
+  if((qo||qr)&&sel.l){const id=sel.l.id,box=panel.querySelector('#quiz');
+    if(qr)delete QA[id];else{const a=QA[id]||(QA[id]={}),qi=+qo.dataset.q;if(a[qi]==null)a[qi]=+qo.dataset.o}
+    box.innerHTML=quizHtml(sel.l);
+    (qr?box.querySelector('.qo'):box.querySelectorAll('.qz')[+(qo?.dataset.q)])?.focus({preventScroll:true});return}
   act(e.target.closest('[data-l],[data-bs],[data-r]'));
 });
 panel.addEventListener('change',e=>{if(e.target.id==='done'&&sel.l){if(e.target.checked)st.done[sel.l.id]=1;else delete st.done[sel.l.id];save();draw(true);renderPanel();panel.querySelector('#done')?.focus()}});

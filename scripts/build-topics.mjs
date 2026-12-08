@@ -82,7 +82,22 @@ const splitBy = (text, re) => {
   return [parts[0], items];
 };
 
-const SECTIONS = ['Why This Matters', 'Core Concepts', 'Jebakan Ujian', 'Worked Examples', "Let's Keep Learning"];
+const SECTIONS = ['Why This Matters', 'Core Concepts', 'Jebakan Ujian', 'Worked Examples', 'Kuis', "Let's Keep Learning"];
+
+// Kuis: "### Soal N", paragraf pertanyaan, opsi "- [ ]" / "- [x]", penjelasan "  > ..." di bawah opsi.
+function parseQuiz(text) {
+  const [, qs] = splitBy(text, /^### (.+)$/m);
+  return qs.map(({ body }) => {
+    const q = [], opts = [];
+    for (const line of body.split('\n')) {
+      let m;
+      if ((m = line.match(/^-\s+\[( |x|X)\]\s+(.*)$/))) opts.push({ t: m[2].trim(), ok: m[1] !== ' ', why: '' });
+      else if ((m = line.match(/^\s+>\s?(.*)$/)) && opts.length) { const o = opts[opts.length - 1]; o.why = (o.why + ' ' + m[1]).trim(); }
+      else if (line.trim() && !opts.length) q.push(line.trim());
+    }
+    return { q: q.join(' '), opts };
+  });
+}
 
 function parseTopic(src) {
   const [fm, body] = parseFrontmatter(src);
@@ -110,6 +125,7 @@ function parseTopic(src) {
       if (b.code) ex.code = b.code;
       return ex;
     }),
+    quiz: parseQuiz(sec['Kuis'] || ''),
     keep: para("Let's Keep Learning"),
   };
 }
@@ -139,6 +155,17 @@ function validate(t, mapIds, isScenario) {
     if (x.steps.length !== 3) errs.push(`contoh "${x.title}" harus tepat 3 steps (ada ${x.steps.length})`);
     x.steps.forEach((s, i) => { if (!nonEmpty(s.h)) errs.push(`contoh "${x.title}" langkah ${i + 1} harus berbentuk "1. **Judul:** isi"`); });
   });
+  if (t.quiz.length !== 5) errs.push(`Kuis harus tepat 5 soal (ada ${t.quiz.length})`);
+  t.quiz.forEach((k, i) => {
+    const n = `Kuis soal ${i + 1}`;
+    if (!nonEmpty(k.q)) errs.push(`${n} tidak punya pertanyaan`);
+    if (k.opts.length !== 4) errs.push(`${n} harus punya tepat 4 opsi (ada ${k.opts.length})`);
+    const right = k.opts.filter(o => o.ok).length;
+    if (right !== 1) errs.push(`${n} harus punya tepat 1 jawaban benar [x] (ada ${right})`);
+    k.opts.forEach((o, j) => { if (!nonEmpty(o.why)) errs.push(`${n} opsi ${'ABCD'[j] || j + 1} tidak punya penjelasan "  > ..."`); });
+  });
+  const order = t.sectionNames.filter(x => SECTIONS.includes(x));
+  if (order.join('|') !== SECTIONS.filter(x => order.includes(x)).join('|')) errs.push(`urutan bagian harus: ${SECTIONS.join(' → ')}`);
   if (!nonEmpty(t.keep)) errs.push("Let's Keep Learning kosong");
   const rel = t.fm?.related;
   if (!Array.isArray(rel) || rel.length < 1 || rel.length > 2) errs.push('related harus berisi 1-2 id');

@@ -14,6 +14,7 @@ Materi lengkap setiap topik ditulis sebagai file markdown di [`topik/`](topik/),
 - `## Core Concepts`: 2–3 konsep, masing-masing `### Nama konsep`, paragraf definisi, lalu 2–4 poin `-`
 - `## Jebakan Ujian`
 - `## Worked Examples`: paragraf pengantar, lalu tepat 2 contoh `### Contoh N: Judul`, masing-masing dengan tepat 3 langkah `1. **Judul langkah:** isi`
+- `## Kuis`: tepat 5 soal `### Soal N`. Tiap soal punya pertanyaan dan 4 opsi `- [ ]` / `- [x]` dengan tepat satu jawaban benar. Setiap opsi diikuti penjelasan berawalan `  > `.
 - `## Let's Keep Learning`
 
 Setelah menambah atau mengedit file markdown, jalankan perintah ini dari root repo:

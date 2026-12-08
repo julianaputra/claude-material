@@ -83,6 +83,68 @@ messages += [
 ]
 ```
 
+## Kuis
+
+### Soal 1
+Siapa yang menjalankan fungsi sebuah tool?
+
+- [ ] Claude, di server Anthropic
+  > Salah. Claude hanya meminta tool lewat blok `tool_use`; ia tidak menjalankan apa pun.
+- [x] Kode aplikasimu, setelah Claude memintanya
+  > Benar. Karena kodemu yang menjalankan, kodemu juga bisa memeriksa atau menolak permintaannya.
+- [ ] Database, yang diakses langsung oleh Claude
+  > Salah. Claude tidak punya akses langsung ke sistemmu. Semua akses lewat kodemu.
+- [ ] Pengguna akhir, lewat antarmuka chat
+  > Salah. Pengguna tidak terlibat dalam menjalankan tool.
+
+### Soal 2
+Bagian mana dari definisi tool yang dibaca Claude untuk memutuskan kapan tool itu dipakai?
+
+- [ ] `name` saja
+  > Salah. Nama membantu, tapi Claude memilih tool terutama berdasarkan deskripsinya.
+- [ ] `input_schema`
+  > Salah. Schema menjelaskan bentuk input, bukan kapan tool sebaiknya dipakai.
+- [ ] `tool_use_id`
+  > Salah. Itu id permintaan di respons, bukan bagian dari definisi tool.
+- [x] `description`
+  > Benar. Deskripsi menjelaskan kapan dan untuk apa tool dipakai, dan itulah yang dibaca Claude.
+
+### Soal 3
+Respons Claude berisi blok `tool_use`. Apa nilai `stop_reason`-nya?
+
+- [x] `"tool_use"`
+  > Benar. Ini tanda bahwa Claude menunggu hasil tool sebelum melanjutkan.
+- [ ] `"end_turn"`
+  > Salah. `end_turn` berarti Claude sudah selesai menjawab.
+- [ ] `"max_tokens"`
+  > Salah. `max_tokens` berarti jawaban terpotong karena batas panjang.
+- [ ] `"tool_result"`
+  > Salah. `tool_result` adalah jenis blok yang dikirim kodemu, bukan nilai `stop_reason`.
+
+### Soal 4
+Bagaimana Claude tahu sebuah `tool_result` milik permintaan yang mana?
+
+- [ ] Dari urutan pesan saja
+  > Salah. Satu respons bisa berisi beberapa `tool_use`, jadi urutan saja tidak cukup.
+- [x] Dari `tool_use_id` yang sama dengan `id` blok `tool_use`
+  > Benar. Id inilah yang menghubungkan hasil dengan permintaannya.
+- [ ] Dari nama tool yang ditulis di dalam `tool_result`
+  > Salah. `tool_result` tidak memakai nama tool sebagai pengenal.
+- [ ] Dari system prompt
+  > Salah. System prompt berisi instruksi umum, bukan pasangan permintaan dan hasil.
+
+### Soal 5
+Tool `process_refund` gagal karena layanan pembayaran sedang down. Apa yang sebaiknya dikirim kodemu ke Claude?
+
+- [ ] Tidak mengirim apa pun dan mengakhiri percakapan
+  > Salah. Claude kehilangan kesempatan menjelaskan masalahnya atau mencoba alternatif.
+- [ ] `tool_result` kosong, seolah berhasil
+  > Salah. Claude akan mengira refund berhasil dan menyampaikan informasi yang keliru.
+- [x] `tool_result` berisi keterangan error dengan `is_error: true`
+  > Benar. Claude jadi tahu tool-nya gagal dan bisa menanggapinya dengan tepat.
+- [ ] Pesan `assistant` buatan yang mengatakan refund berhasil
+  > Salah. Memalsukan jawaban Claude merusak riwayat dan menyesatkan pelanggan.
+
 ## Let's Keep Learning
 
 Perhatikan bahwa satu putaran tool butuh dua request. Bagaimana kalau Claude butuh tiga, lima, atau sepuluh tool berturut-turut? Itulah yang dibahas di Agent vs. chatbot biasa, lalu Agentic loop.

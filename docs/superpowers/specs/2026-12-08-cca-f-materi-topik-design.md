@@ -67,5 +67,40 @@ Setiap file memakai frontmatter `id` (id topik di peta, misalnya `d1-0`) dan `re
 - `## Worked Examples`: paragraf pengantar, lalu dua blok `### Contoh N: Judul`. Setiap blok berisi paragraf situasi dan tiga langkah bernomor berbentuk `1. **Judul langkah:** isi`, dengan blok kode opsional.
 - `## Let's Keep Learning`
 
+## Kuis per topik (revisi 2026-12-08)
+
+**Tujuan:** mengecek pemahaman konsep topik itu tepat setelah membaca, bukan simulasi ujian.
+
+**Keputusan pengguna:**
+- 5 soal pilihan ganda per topik
+- centang "Sudah paham" tetap manual dan tidak terhubung dengan hasil kuis
+
+**Keputusan pelaksana (boleh dikoreksi):**
+- Setiap soal punya 4 opsi dengan tepat satu jawaban benar, dan setiap opsi punya penjelasan singkat (kenapa benar atau kenapa salah).
+- Soal pendek dan langsung menguji konsep dari Core Concepts dan Worked Examples topik itu, tanpa skenario panjang. Posisi jawaban benar divariasikan antarsoal.
+- Kuis ditampilkan di panel setelah Worked Examples dan sebelum Let's Keep Learning.
+- Setelah sebuah opsi dipilih, umpan balik langsung muncul: opsi itu ditandai benar atau salah, jawaban benar ditunjukkan, dan penjelasannya ditampilkan. Jawaban soal itu lalu terkunci.
+- Skor tampil dalam format "x dari 5 benar". Tombol "Ulangi kuis" mengosongkan semua jawaban.
+- Hasil kuis tidak disimpan setelah halaman ditutup.
+- Kuis wajib ada di setiap file topik, termasuk 4 topik yang sudah ditulis. Script build gagal jika strukturnya salah.
+
+**Format di markdown** (bagian `## Kuis`, sebelum `## Let's Keep Learning`):
+
+```
+## Kuis
+
+### Soal 1
+Kenapa setiap request harus membawa seluruh riwayat percakapan?
+
+- [ ] Agar respons lebih cepat
+  > Salah. Riwayat yang panjang justru menambah token dan waktu proses.
+- [x] Karena API bersifat stateless
+  > Benar. Claude tidak menyimpan apa pun di antara request.
+- [ ] ...
+  > ...
+- [ ] ...
+  > ...
+```
+
 ## Diserahkan ke pelaksana
 Detail parser dan validasi, struktur `topik.js`, nama file per topik, dan pemilihan topik terkait.

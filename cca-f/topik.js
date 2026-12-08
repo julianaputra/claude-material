@@ -73,6 +73,133 @@ window.TOPIK = {
     ]
    }
   ],
+  "quiz": [
+   {
+    "q": "Apa sinyal resmi untuk memutuskan loop berlanjut atau berhenti?",
+    "opts": [
+     {
+      "t": "Kata \"selesai\" di teks jawaban",
+      "ok": false,
+      "why": "Salah. Pemeriksaan teks itu rapuh: Claude bisa menulisnya di tengah pekerjaan, atau tidak menulisnya sama sekali."
+     },
+     {
+      "t": "Jumlah putaran yang sudah berjalan",
+      "ok": false,
+      "why": "Salah. Batas iterasi hanya jaring pengaman, bukan sinyal utama."
+     },
+     {
+      "t": "Field `stop_reason` di setiap respons",
+      "ok": true,
+      "why": "Benar. `stop_reason` adalah kontrak resmi antara Claude dan kodemu."
+     },
+     {
+      "t": "Panjang jawaban Claude",
+      "ok": false,
+      "why": "Salah. Panjang jawaban tidak menunjukkan apakah tugasnya sudah selesai."
+     }
+    ]
+   },
+   {
+    "q": "Sebuah respons memiliki `stop_reason: \"tool_use\"`. Apa yang harus dilakukan kodemu?",
+    "opts": [
+     {
+      "t": "Jalankan tool yang diminta, tambahkan respons dan `tool_result` ke riwayat, lalu panggil API lagi",
+      "ok": true,
+      "why": "Benar. Ini satu putaran loop."
+     },
+     {
+      "t": "Hentikan loop karena Claude sudah menjawab",
+      "ok": false,
+      "why": "Salah. Claude belum selesai; ia sedang menunggu hasil tool."
+     },
+     {
+      "t": "Kirim ulang request yang sama tanpa perubahan",
+      "ok": false,
+      "why": "Salah. Tanpa hasil tool, Claude hanya akan meminta hal yang sama lagi."
+     },
+     {
+      "t": "Tampilkan blok `tool_use` kepada pengguna",
+      "ok": false,
+      "why": "Salah. Blok itu permintaan untuk kodemu, bukan jawaban untuk pengguna."
+     }
+    ]
+   },
+   {
+    "q": "Apa peran batas iterasi, misalnya maksimal 25 putaran?",
+    "opts": [
+     {
+      "t": "Cara utama menghentikan loop",
+      "ok": false,
+      "why": "Salah. Cara utamanya adalah `stop_reason`."
+     },
+     {
+      "t": "Pengganti pemeriksaan `stop_reason`",
+      "ok": false,
+      "why": "Salah. Batas iterasi melengkapi `stop_reason`, bukan menggantikannya."
+     },
+     {
+      "t": "Menentukan jumlah tool yang boleh dimiliki agent",
+      "ok": false,
+      "why": "Salah. Jumlah tool adalah soal desain tool, bukan soal loop."
+     },
+     {
+      "t": "Jaring pengaman untuk menangkap loop yang macet",
+      "ok": true,
+      "why": "Benar. Batas ini hanya terpakai kalau ada yang salah."
+     }
+    ]
+   },
+   {
+    "q": "Dalam contoh agent customer support, kenapa satu pertanyaan pelanggan butuh tiga panggilan API?",
+    "opts": [
+     {
+      "t": "Karena API hanya mengizinkan satu tool per percakapan",
+      "ok": false,
+      "why": "Salah. Tidak ada batasan seperti itu."
+     },
+     {
+      "t": "Karena setiap putaran tool butuh satu panggilan: `lookup_order`, `process_refund`, lalu jawaban akhir",
+      "ok": true,
+      "why": "Benar. Dua putaran tool ditambah satu putaran untuk jawaban akhir."
+     },
+     {
+      "t": "Karena Claude selalu memeriksa ulang jawabannya tiga kali",
+      "ok": false,
+      "why": "Salah. Claude tidak punya aturan seperti itu."
+     },
+     {
+      "t": "Karena riwayat harus dikirim tiga kali agar Claude ingat",
+      "ok": false,
+      "why": "Salah. Riwayat memang dikirim di setiap panggilan, tapi jumlah panggilan ditentukan oleh kebutuhan tool."
+     }
+    ]
+   },
+   {
+    "q": "Loop berhenti sebelum refund diproses karena kodenya memeriksa `if \"refund\" in text: break`. Apa perbaikan terbaiknya?",
+    "opts": [
+     {
+      "t": "Mengganti kata yang dicari menjadi \"selesai\"",
+      "ok": false,
+      "why": "Salah. Ini masih pemeriksaan teks yang rapuh."
+     },
+     {
+      "t": "Menambah instruksi di system prompt agar Claude tidak menulis kata \"refund\"",
+      "ok": false,
+      "why": "Salah. Ini hanya mengakali gejalanya, dan Claude belum tentu patuh."
+     },
+     {
+      "t": "Memutuskan berdasarkan `stop_reason`: lanjut saat `tool_use`, berhenti saat `end_turn`",
+      "ok": true,
+      "why": "Benar. Sinyal resmi menghilangkan masalahnya dari akarnya."
+     },
+     {
+      "t": "Menaikkan batas iterasi",
+      "ok": false,
+      "why": "Salah. Masalahnya loop berhenti terlalu cepat, bukan terlalu lambat."
+     }
+    ]
+   }
+  ],
   "keep": "Masih ada bagian yang belum jelas? Baca ulang konsep \"Kapan berhenti\", lalu lanjut ke topik stop_reason untuk melihat semua nilai yang perlu ditangani loop-mu.",
   "related": [
    "ds-1",
@@ -152,6 +279,133 @@ window.TOPIK = {
      }
     ],
     "code": "messages = [\n    {\"role\": \"user\", \"content\": catatan_rapat + \"\\n\\nRingkas dalam 3 poin.\"},\n    {\"role\": \"assistant\", \"content\": ringkasan},          # jawaban Claude sebelumnya\n    {\"role\": \"user\", \"content\": \"Poin kedua maksudnya apa?\"},\n]"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Apa fungsi `system` prompt dalam sebuah request?",
+    "opts": [
+     {
+      "t": "Menyimpan riwayat percakapan di antara request",
+      "ok": false,
+      "why": "Salah. Riwayat ada di `messages`, dan aplikasimu yang harus mengirimnya ulang setiap kali."
+     },
+     {
+      "t": "Memberi instruksi umum (peran, aturan, gaya) untuk seluruh percakapan",
+      "ok": true,
+      "why": "Benar. System prompt berlaku untuk semua giliran dalam percakapan itu."
+     },
+     {
+      "t": "Membatasi panjang jawaban Claude",
+      "ok": false,
+      "why": "Salah. Panjang jawaban dibatasi oleh `max_tokens`."
+     },
+     {
+      "t": "Memilih model yang dipakai",
+      "ok": false,
+      "why": "Salah. Model dipilih lewat parameter `model`."
+     }
+    ]
+   },
+   {
+    "q": "Pesan pertama di array `messages` harus memakai peran apa?",
+    "opts": [
+     {
+      "t": "`user`",
+      "ok": true,
+      "why": "Benar. Percakapan selalu dimulai dari `user`, lalu bergantian dengan `assistant`."
+     },
+     {
+      "t": "`assistant`",
+      "ok": false,
+      "why": "Salah. `assistant` adalah jawaban Claude, yang datang setelah pesan `user`."
+     },
+     {
+      "t": "`system`",
+      "ok": false,
+      "why": "Salah. System prompt dikirim lewat parameter `system` yang terpisah, bukan sebagai pesan di `messages`."
+     },
+     {
+      "t": "Bebas, urutannya tidak penting",
+      "ok": false,
+      "why": "Salah. Giliran harus bergantian dan dimulai dari `user`."
+     }
+    ]
+   },
+   {
+    "q": "Setelah mendapat ringkasan, kamu mengirim request baru yang hanya berisi \"Poin kedua maksudnya apa?\". Apa yang terjadi?",
+    "opts": [
+     {
+      "t": "Claude menjawab dengan tepat karena masih ingat ringkasan sebelumnya",
+      "ok": false,
+      "why": "Salah. API bersifat stateless, jadi Claude tidak menyimpan apa pun di antara request."
+     },
+     {
+      "t": "API menolak request karena tidak ada riwayat",
+      "ok": false,
+      "why": "Salah. Request-nya tetap valid. Masalahnya, Claude tidak punya konteks."
+     },
+     {
+      "t": "Claude otomatis mengambil riwayat dari server Anthropic",
+      "ok": false,
+      "why": "Salah. Riwayat tidak disimpan di server; aplikasimu yang harus mengirimnya."
+     },
+     {
+      "t": "Claude tidak tahu \"poin kedua\" yang mana, karena riwayatnya tidak dikirim",
+      "ok": true,
+      "why": "Benar. Riwayat yang dikirim adalah satu-satunya ingatan Claude."
+     }
+    ]
+   },
+   {
+    "q": "Sebuah respons berisi `stop_reason: \"max_tokens\"`. Artinya apa?",
+    "opts": [
+     {
+      "t": "Claude selesai menjawab dengan wajar",
+      "ok": false,
+      "why": "Salah. Selesai dengan wajar ditandai dengan `end_turn`."
+     },
+     {
+      "t": "Jawaban terpotong karena batas `max_tokens` tercapai",
+      "ok": true,
+      "why": "Benar. Jangan perlakukan jawaban ini sebagai jawaban yang lengkap."
+     },
+     {
+      "t": "Claude meminta tool",
+      "ok": false,
+      "why": "Salah. Permintaan tool ditandai dengan `tool_use` (dibahas di topik Apa itu tool)."
+     },
+     {
+      "t": "Request melebihi kuota akun",
+      "ok": false,
+      "why": "Salah. Masalah kuota muncul sebagai error dari API, bukan sebagai `stop_reason`."
+     }
+    ]
+   },
+   {
+    "q": "Field mana di respons yang dipakai untuk menghitung biaya sebuah request?",
+    "opts": [
+     {
+      "t": "`content`",
+      "ok": false,
+      "why": "Salah. `content` berisi jawaban Claude."
+     },
+     {
+      "t": "`stop_reason`",
+      "ok": false,
+      "why": "Salah. `stop_reason` menjelaskan alasan Claude berhenti menulis."
+     },
+     {
+      "t": "`usage`",
+      "ok": true,
+      "why": "Benar. `usage` mencatat jumlah token input dan output yang terpakai, yang menjadi dasar biaya."
+     },
+     {
+      "t": "`max_tokens`",
+      "ok": false,
+      "why": "Salah. `max_tokens` adalah batas yang kamu tetapkan di request, bukan jumlah token yang benar-benar terpakai."
+     }
+    ]
    }
   ],
   "keep": "Sudah paham bentuk request dan respons? Selanjutnya pelajari Pemilihan model untuk tahu model mana yang dipakai, lalu Apa itu tool untuk melihat bagaimana Claude bisa melakukan lebih dari sekadar menulis teks.",
@@ -235,6 +489,133 @@ window.TOPIK = {
     "code": "messages += [\n    {\"role\": \"assistant\", \"content\": resp.content},       # berisi blok tool_use\n    {\"role\": \"user\", \"content\": [{\n        \"type\": \"tool_result\",\n        \"tool_use_id\": blok_tool_use.id,                   # id yang sama\n        \"content\": '{\"status\": \"dikirim\", \"tanggal_kirim\": \"2026-12-05\"}'\n    }]},\n]"
    }
   ],
+  "quiz": [
+   {
+    "q": "Siapa yang menjalankan fungsi sebuah tool?",
+    "opts": [
+     {
+      "t": "Claude, di server Anthropic",
+      "ok": false,
+      "why": "Salah. Claude hanya meminta tool lewat blok `tool_use`; ia tidak menjalankan apa pun."
+     },
+     {
+      "t": "Kode aplikasimu, setelah Claude memintanya",
+      "ok": true,
+      "why": "Benar. Karena kodemu yang menjalankan, kodemu juga bisa memeriksa atau menolak permintaannya."
+     },
+     {
+      "t": "Database, yang diakses langsung oleh Claude",
+      "ok": false,
+      "why": "Salah. Claude tidak punya akses langsung ke sistemmu. Semua akses lewat kodemu."
+     },
+     {
+      "t": "Pengguna akhir, lewat antarmuka chat",
+      "ok": false,
+      "why": "Salah. Pengguna tidak terlibat dalam menjalankan tool."
+     }
+    ]
+   },
+   {
+    "q": "Bagian mana dari definisi tool yang dibaca Claude untuk memutuskan kapan tool itu dipakai?",
+    "opts": [
+     {
+      "t": "`name` saja",
+      "ok": false,
+      "why": "Salah. Nama membantu, tapi Claude memilih tool terutama berdasarkan deskripsinya."
+     },
+     {
+      "t": "`input_schema`",
+      "ok": false,
+      "why": "Salah. Schema menjelaskan bentuk input, bukan kapan tool sebaiknya dipakai."
+     },
+     {
+      "t": "`tool_use_id`",
+      "ok": false,
+      "why": "Salah. Itu id permintaan di respons, bukan bagian dari definisi tool."
+     },
+     {
+      "t": "`description`",
+      "ok": true,
+      "why": "Benar. Deskripsi menjelaskan kapan dan untuk apa tool dipakai, dan itulah yang dibaca Claude."
+     }
+    ]
+   },
+   {
+    "q": "Respons Claude berisi blok `tool_use`. Apa nilai `stop_reason`-nya?",
+    "opts": [
+     {
+      "t": "`\"tool_use\"`",
+      "ok": true,
+      "why": "Benar. Ini tanda bahwa Claude menunggu hasil tool sebelum melanjutkan."
+     },
+     {
+      "t": "`\"end_turn\"`",
+      "ok": false,
+      "why": "Salah. `end_turn` berarti Claude sudah selesai menjawab."
+     },
+     {
+      "t": "`\"max_tokens\"`",
+      "ok": false,
+      "why": "Salah. `max_tokens` berarti jawaban terpotong karena batas panjang."
+     },
+     {
+      "t": "`\"tool_result\"`",
+      "ok": false,
+      "why": "Salah. `tool_result` adalah jenis blok yang dikirim kodemu, bukan nilai `stop_reason`."
+     }
+    ]
+   },
+   {
+    "q": "Bagaimana Claude tahu sebuah `tool_result` milik permintaan yang mana?",
+    "opts": [
+     {
+      "t": "Dari urutan pesan saja",
+      "ok": false,
+      "why": "Salah. Satu respons bisa berisi beberapa `tool_use`, jadi urutan saja tidak cukup."
+     },
+     {
+      "t": "Dari `tool_use_id` yang sama dengan `id` blok `tool_use`",
+      "ok": true,
+      "why": "Benar. Id inilah yang menghubungkan hasil dengan permintaannya."
+     },
+     {
+      "t": "Dari nama tool yang ditulis di dalam `tool_result`",
+      "ok": false,
+      "why": "Salah. `tool_result` tidak memakai nama tool sebagai pengenal."
+     },
+     {
+      "t": "Dari system prompt",
+      "ok": false,
+      "why": "Salah. System prompt berisi instruksi umum, bukan pasangan permintaan dan hasil."
+     }
+    ]
+   },
+   {
+    "q": "Tool `process_refund` gagal karena layanan pembayaran sedang down. Apa yang sebaiknya dikirim kodemu ke Claude?",
+    "opts": [
+     {
+      "t": "Tidak mengirim apa pun dan mengakhiri percakapan",
+      "ok": false,
+      "why": "Salah. Claude kehilangan kesempatan menjelaskan masalahnya atau mencoba alternatif."
+     },
+     {
+      "t": "`tool_result` kosong, seolah berhasil",
+      "ok": false,
+      "why": "Salah. Claude akan mengira refund berhasil dan menyampaikan informasi yang keliru."
+     },
+     {
+      "t": "`tool_result` berisi keterangan error dengan `is_error: true`",
+      "ok": true,
+      "why": "Benar. Claude jadi tahu tool-nya gagal dan bisa menanggapinya dengan tepat."
+     },
+     {
+      "t": "Pesan `assistant` buatan yang mengatakan refund berhasil",
+      "ok": false,
+      "why": "Salah. Memalsukan jawaban Claude merusak riwayat dan menyesatkan pelanggan."
+     }
+    ]
+   }
+  ],
   "keep": "Perhatikan bahwa satu putaran tool butuh dua request. Bagaimana kalau Claude butuh tiga, lima, atau sepuluh tool berturut-turut? Itulah yang dibahas di Agent vs. chatbot biasa, lalu Agentic loop.",
   "related": [
    "ds-2",
@@ -309,6 +690,133 @@ window.TOPIK = {
      {
       "h": "Pilih bentuk",
       "t": "Agent dengan tool `lookup_order`, `process_refund`, dan `escalate_to_human` di dalam agentic loop. Ini persis skenario Customer Support di ujian."
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Apa ciri utama yang membedakan agent dari chatbot biasa?",
+    "opts": [
+     {
+      "t": "Agent memakai model yang lebih besar",
+      "ok": false,
+      "why": "Salah. Yang berbeda adalah bentuk sistemnya, bukan modelnya."
+     },
+     {
+      "t": "Agent selalu terdiri dari beberapa subagent",
+      "ok": false,
+      "why": "Salah. Satu Claude dengan tool di dalam loop sudah termasuk agent."
+     },
+     {
+      "t": "Claude memutuskan sendiri tool apa yang dipanggil dan kapan, berulang sampai tugas selesai",
+      "ok": true,
+      "why": "Benar. Inilah yang membuat jumlah langkahnya tidak bisa diketahui di awal."
+     },
+     {
+      "t": "Agent tidak butuh system prompt",
+      "ok": false,
+      "why": "Salah. Agent tetap memakai system prompt seperti chatbot."
+     }
+    ]
+   },
+   {
+    "q": "Kapan workflow tetap lebih tepat daripada agent?",
+    "opts": [
+     {
+      "t": "Saat langkahnya selalu sama untuk setiap input",
+      "ok": true,
+      "why": "Benar. Urutan yang tetap lebih mudah diprediksi, diuji, dan di-debug."
+     },
+     {
+      "t": "Saat langkah bergantung pada temuan di tengah jalan",
+      "ok": false,
+      "why": "Salah. Situasi seperti itu justru cocok untuk agent."
+     },
+     {
+      "t": "Saat sistem butuh data dari luar",
+      "ok": false,
+      "why": "Salah. Workflow tetap juga bisa mengambil data di salah satu langkahnya. Pembedanya adalah siapa yang menentukan langkah."
+     },
+     {
+      "t": "Saat tugasnya sangat penting",
+      "ok": false,
+      "why": "Salah. Tingkat kepentingan tidak menentukan bentuk sistem."
+     }
+    ]
+   },
+   {
+    "q": "Bagaimana sebaiknya chatbot FAQ jam buka toko dibangun?",
+    "opts": [
+     {
+      "t": "Agent dengan tool `get_store_hours`",
+      "ok": false,
+      "why": "Salah. Informasinya statis, jadi tool dan loop hanya menambah biaya dan risiko."
+     },
+     {
+      "t": "Sistem multi-agent",
+      "ok": false,
+      "why": "Salah. Ini jauh berlebihan untuk menjawab pertanyaan sederhana."
+     },
+     {
+      "t": "Workflow tetap tiga tahap",
+      "ok": false,
+      "why": "Salah. Tidak ada tahap yang perlu dipisah, karena satu jawaban sudah cukup."
+     },
+     {
+      "t": "Chatbot sederhana dengan informasi toko di system prompt",
+      "ok": true,
+      "why": "Benar. Ini bentuk paling sederhana yang sudah cukup."
+     }
+    ]
+   },
+   {
+    "q": "Dalam sebuah agent, siapa yang memegang kendali kapan loop berhenti dan berapa anggaran tokennya?",
+    "opts": [
+     {
+      "t": "Sepenuhnya Claude",
+      "ok": false,
+      "why": "Salah. Claude memberi sinyal, tapi kendali dan batasnya ada di kodemu."
+     },
+     {
+      "t": "Kodemu, yang menjalankan loop",
+      "ok": true,
+      "why": "Benar. Detailnya dibahas di topik Agentic loop dan Token budget."
+     },
+     {
+      "t": "Pengguna akhir",
+      "ok": false,
+      "why": "Salah. Pengguna tidak mengatur jalannya loop."
+     },
+     {
+      "t": "API Anthropic, secara otomatis",
+      "ok": false,
+      "why": "Salah. API hanya menjawab satu request; perulangannya ada di kodemu."
+     }
+    ]
+   },
+   {
+    "q": "Kenapa permintaan refund untuk pesanan rusak cocok ditangani oleh agent?",
+    "opts": [
+     {
+      "t": "Karena pelanggannya sedang kesal",
+      "ok": false,
+      "why": "Salah. Emosi pelanggan tidak menentukan bentuk sistem."
+     },
+     {
+      "t": "Karena langkahnya bergantung pada temuan, misalnya batas 30 hari menentukan refund atau eskalasi",
+      "ok": true,
+      "why": "Benar. Langkahnya tidak bisa ditentukan di awal, jadi Claude perlu memutuskan berdasarkan hasil tool."
+     },
+     {
+      "t": "Karena refund selalu butuh beberapa model sekaligus",
+      "ok": false,
+      "why": "Salah. Satu model dengan tool yang tepat sudah cukup."
+     },
+     {
+      "t": "Karena chatbot tidak bisa menulis dengan sopan",
+      "ok": false,
+      "why": "Salah. Gaya bahasa tidak ada hubungannya dengan pilihan antara agent dan chatbot."
      }
     ]
    }

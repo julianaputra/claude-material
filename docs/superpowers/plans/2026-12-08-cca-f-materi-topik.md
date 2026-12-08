@@ -106,6 +106,21 @@ Hasil parser per topik: `{why, concepts:[{h,def,pts}], trap, exIntro, examples:[
 - [ ] **RED:** hapus satu id dari PATH di salinan HTML, lalu jalankan build. Harapannya `FAIL ... PATH`, exit 1.
 - [ ] **GREEN:** build → `built 4/49`, exit 0. Cek di browser bahwa urutan tombol berikutnya adalah ds-0 → d1-8 → ds-1 → ds-2 → d1-0, lalu publish.
 
+### Task 1d: Kuis 5 soal per topik
+
+**Files:**
+- Modify: `scripts/build-topics.mjs`. Tambah `Kuis` ke daftar bagian wajib dengan urutan Why → Core Concepts → Jebakan Ujian → Worked Examples → Kuis → Let's Keep Learning. Parser `### Soal N`, paragraf pertanyaan, opsi `- [ ]`/`- [x]`, dan penjelasan `  > `. Output: `quiz:[{q, opts:[{t, ok:boolean, why}]}]`.
+- Modify: `cca-f/mindmap.html`. Fungsi `quizHtml(l)` dirender di `<div id="quiz">` setelah Worked Examples. Status jawaban disimpan di memori (`QA[id]={qi:oi}`) dan tidak masuk localStorage. Klik opsi hanya me-render ulang `#quiz`, bukan seluruh panel, supaya posisi scroll tidak lompat. Tombol `Ulangi kuis` mengosongkan `QA[id]`.
+- Modify: 4 file topik yang sudah ada, masing-masing ditambah 5 soal.
+- Modify: `cca-f/README.md`, dengan menambah bagian Kuis ke daftar struktur.
+
+**Aturan validasi:** tepat 5 soal; setiap soal punya pertanyaan, tepat 4 opsi, tepat 1 opsi `[x]`, dan setiap opsi punya penjelasan.
+
+- [ ] **RED:** setelah aturan ditambahkan, build pada 4 file lama → `FAIL ... "## Kuis" tidak ada`, exit 1.
+- [ ] **RED 2:** salinan topik dengan soal yang punya 2 opsi `[x]` → `FAIL ... tepat 1 jawaban benar`, exit 1.
+- [ ] **GREEN:** tulis 20 soal → `built 4/49`, exit 0.
+- [ ] **Browser:** di `ds-0`, pilih jawaban salah lalu benar. Cek kelas `ok`/`bad`, penjelasan tampil, opsi terkunci, skor "x dari 5 benar" muncul setelah 5 soal dijawab, Ulangi mengosongkan jawaban, scroll panel tidak kembali ke atas, dan `agent-browser errors` kosong. Lalu publish.
+
 ### Task 2–6: Tulis materi mengikuti jalur belajar
 
 Kerjakan topik sesuai urutan `PATH`, tahap demi tahap. Satu task per kelompok:

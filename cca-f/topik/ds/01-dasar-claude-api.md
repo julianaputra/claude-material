@@ -80,6 +80,68 @@ messages = [
 ]
 ```
 
+## Kuis
+
+### Soal 1
+Apa fungsi `system` prompt dalam sebuah request?
+
+- [ ] Menyimpan riwayat percakapan di antara request
+  > Salah. Riwayat ada di `messages`, dan aplikasimu yang harus mengirimnya ulang setiap kali.
+- [x] Memberi instruksi umum (peran, aturan, gaya) untuk seluruh percakapan
+  > Benar. System prompt berlaku untuk semua giliran dalam percakapan itu.
+- [ ] Membatasi panjang jawaban Claude
+  > Salah. Panjang jawaban dibatasi oleh `max_tokens`.
+- [ ] Memilih model yang dipakai
+  > Salah. Model dipilih lewat parameter `model`.
+
+### Soal 2
+Pesan pertama di array `messages` harus memakai peran apa?
+
+- [x] `user`
+  > Benar. Percakapan selalu dimulai dari `user`, lalu bergantian dengan `assistant`.
+- [ ] `assistant`
+  > Salah. `assistant` adalah jawaban Claude, yang datang setelah pesan `user`.
+- [ ] `system`
+  > Salah. System prompt dikirim lewat parameter `system` yang terpisah, bukan sebagai pesan di `messages`.
+- [ ] Bebas, urutannya tidak penting
+  > Salah. Giliran harus bergantian dan dimulai dari `user`.
+
+### Soal 3
+Setelah mendapat ringkasan, kamu mengirim request baru yang hanya berisi "Poin kedua maksudnya apa?". Apa yang terjadi?
+
+- [ ] Claude menjawab dengan tepat karena masih ingat ringkasan sebelumnya
+  > Salah. API bersifat stateless, jadi Claude tidak menyimpan apa pun di antara request.
+- [ ] API menolak request karena tidak ada riwayat
+  > Salah. Request-nya tetap valid. Masalahnya, Claude tidak punya konteks.
+- [ ] Claude otomatis mengambil riwayat dari server Anthropic
+  > Salah. Riwayat tidak disimpan di server; aplikasimu yang harus mengirimnya.
+- [x] Claude tidak tahu "poin kedua" yang mana, karena riwayatnya tidak dikirim
+  > Benar. Riwayat yang dikirim adalah satu-satunya ingatan Claude.
+
+### Soal 4
+Sebuah respons berisi `stop_reason: "max_tokens"`. Artinya apa?
+
+- [ ] Claude selesai menjawab dengan wajar
+  > Salah. Selesai dengan wajar ditandai dengan `end_turn`.
+- [x] Jawaban terpotong karena batas `max_tokens` tercapai
+  > Benar. Jangan perlakukan jawaban ini sebagai jawaban yang lengkap.
+- [ ] Claude meminta tool
+  > Salah. Permintaan tool ditandai dengan `tool_use` (dibahas di topik Apa itu tool).
+- [ ] Request melebihi kuota akun
+  > Salah. Masalah kuota muncul sebagai error dari API, bukan sebagai `stop_reason`.
+
+### Soal 5
+Field mana di respons yang dipakai untuk menghitung biaya sebuah request?
+
+- [ ] `content`
+  > Salah. `content` berisi jawaban Claude.
+- [ ] `stop_reason`
+  > Salah. `stop_reason` menjelaskan alasan Claude berhenti menulis.
+- [x] `usage`
+  > Benar. `usage` mencatat jumlah token input dan output yang terpakai, yang menjadi dasar biaya.
+- [ ] `max_tokens`
+  > Salah. `max_tokens` adalah batas yang kamu tetapkan di request, bukan jumlah token yang benar-benar terpakai.
+
 ## Let's Keep Learning
 
 Sudah paham bentuk request dan respons? Selanjutnya pelajari Pemilihan model untuk tahu model mana yang dipakai, lalu Apa itu tool untuk melihat bagaimana Claude bisa melakukan lebih dari sekadar menulis teks.
