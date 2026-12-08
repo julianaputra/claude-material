@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Belajar CCAO-F</title>
+<meta name="claude:search" content="Mind map interaktif untuk belajar ujian Claude Certified Associate – Foundations (CCAO-F), sertifikasi memakai claude.ai di pekerjaan tanpa coding. Enam domain ujian dan kerangka AI Fluency 4D digambar sebagai cabang berwarna yang tebalnya sesuai bobot; klik topik untuk penjelasan Bahasa Indonesia, jebakan ujian, dan contoh prompt. Bisa dicari dan dicentang sebagai progres belajar, mirip peta pikiran atau study map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study aid: calm, clear, a little bold
+   IDEA a revision mind map drawn on a study desk: one trunk, coloured branches, topic twigs
+   PICTURE the map itself; branch thickness = exam weight, filled dots = topics understood
+   COLOUR ice ground, deep ink, one colour per domain with hot pink leading the heaviest domain
+   TYPE Space Grotesk for titles and nodes, Inter for reading text
+   LAYOUT laptop: map left, sticky explanation panel right; under 1100px the panel becomes a bottom sheet; phone: outline list */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mute:light-dark(#3a5966,#9dbac4);--panel:light-dark(#ffffff,#0c3040);--line:light-dark(#b5d3dd,#1f4b5b);--on:light-dark(#ffffff,#06222e);--pink:#ff2e7e;
+--c1:light-dark(#d81b5c,#ff5c95);--c2:light-dark(#0a7684,#3cc6d6);--c3:light-dark(#5537d0,#a897ff);--c4:light-dark(#b45300,#ffa452);--c5:light-dark(#0a5ca3,#66b8ff);--c6:light-dark(#2b7a34,#6fd07a);--c7:light-dark(#46636e,#a3bec8);--c8:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px) 0}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);text-wrap:balance}
+.lede{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.facts b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px;margin-right:4px;white-space:nowrap}
+.weights{display:flex;gap:3px;margin-top:18px;height:30px;border-radius:8px;overflow:hidden}
+.weights span{display:flex;align-items:center;padding:0 10px;color:var(--on);font:600 13px "Space Grotesk",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.wcap{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tools input{font:16px Inter,system-ui,sans-serif;height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:min(320px,100%)}
+.tools input:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button{font:500 15px Inter,system-ui,sans-serif;color:inherit;cursor:pointer}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent}
+.btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tot{margin-left:auto;font-size:15px;color:var(--mute)}
+.tot b{color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px}
+.main{display:grid;gap:24px;padding:18px max(4vw,16px) 28px}
+.map{overflow-x:auto;min-height:420px}
+.map svg{display:block}
+.map text{font-family:Inter,system-ui,sans-serif;font-size:14px;fill:var(--ink)}
+.map .ed{fill:none;stroke-width:2;stroke-linecap:round}
+.map .hit{fill:transparent}
+.map .lf{cursor:pointer;outline:none}
+.map .lf:hover .hit{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
+.map .lf:focus-visible .hit,.map .br:focus-visible rect,.map .rt:focus-visible rect{stroke:var(--pink);stroke-width:3}
+.map .lf.on text{font-weight:600}
+.map .ck{font-weight:600}
+.map .br,.map .rt{cursor:pointer;outline:none}
+.map .br:hover rect{filter:brightness(1.08)}
+.map .bt{font:600 14px "Space Grotesk",system-ui,sans-serif;fill:var(--on)}
+.map .bs{font-size:12.5px;fill:var(--on);opacity:.88}
+.map .rt rect{fill:var(--ink)}
+.map .r1{font:600 22px "Space Grotesk",system-ui,sans-serif;fill:var(--bg)}
+.map .r2{font-size:12.5px;fill:var(--bg)}
+.dim{opacity:.22}
+.ob{margin-bottom:10px}
+.obh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;min-height:52px;padding:8px 14px;border:0;border-radius:12px;background:var(--k);color:var(--on)}
+.obh .obn{font:600 16px "Space Grotesk",system-ui,sans-serif}
+.obh .obs{grid-column:2;font-size:13px;opacity:.9}
+.obh .chev{grid-row:1/3;grid-column:3;font:600 20px "Space Grotesk",system-ui,sans-serif}
+.obh .dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--on)}
+.obl{display:grid;padding:4px 0 4px 18px;border-left:2px solid var(--k);margin-left:18px}
+.obi{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px}
+.obi .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
+.obi .dot.f{background:var(--k)}
+.obi.on{background:color-mix(in srgb,var(--k) 20%,transparent);font-weight:600}
+.rootbtn{width:100%;min-height:52px;margin-bottom:12px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:600 16px "Space Grotesk",system-ui,sans-serif}
+#panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 26px}
+#panel h2{font-size:clamp(24px,3vw,30px);margin:6px 0 12px}
+#panel h3{font-size:16px;margin:18px 0 6px}
+#panel p{margin:0 0 10px}
+#panel ul,#panel ol{margin:0 0 10px;padding-left:20px}
+#panel li{margin-bottom:5px}
+#panel code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.crumb{border:0;background:none;padding:4px 0;font:600 14px "Space Grotesk",system-ui,sans-serif;color:var(--k);min-height:32px}
+.trap{margin:14px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pink) 13%,transparent)}
+.trap b{display:block;font:600 14px "Space Grotesk",system-ui,sans-serif;color:light-dark(#b8004a,#ff7aa9);margin-bottom:2px}
+.codebox{position:relative;margin:14px 0}
+.codebox pre{margin:0;overflow-x:auto;padding:42px 14px 14px;border-radius:10px;background:light-dark(#06222e,#021118);color:#dff1f7;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.copy{position:absolute;top:6px;right:6px;height:32px;padding:0 10px;border-radius:7px;border:1px solid #2e5868;background:#0c3040;color:#dff1f7;font-size:13px}
+.done{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:500;cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--pink)}
+.nav{display:flex;gap:10px;margin-top:12px}
+.nav .btn{flex:1;font-size:14px}
+.lk{display:grid;gap:4px;padding-left:0!important;list-style:none}
+.lk a{color:var(--ink);text-underline-offset:3px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 6px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:500}
+.leafs{display:grid;gap:2px;padding:0!important;list-style:none}
+.leafs button{width:100%;text-align:left;border:0;background:none;min-height:40px;padding:6px 8px;border-radius:8px;display:flex;gap:10px;align-items:center}
+.leafs button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.leafs .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
+.leafs .dot.f{background:var(--k)}
+.x{position:sticky;top:0;float:right;width:44px;height:44px;margin:-10px -10px 0 0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:22px}
+footer{padding:8px max(4vw,16px) 40px;font-size:13.5px;color:var(--mute)}
+footer a{color:inherit}
+@media(min-width:1100px){.main{grid-template-columns:minmax(0,1fr) 400px;align-items:start}#panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.x{display:none}}
+@media(max-width:1099px){#panel{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:72vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s}body.sheet #panel{transform:none;visibility:visible}}
+@media(max-width:600px){.weights span{padding:0 6px;font-size:12px}.tot{margin-left:0;width:100%}.facts b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Peta Belajar CCAO-F</h1>
+  <p class="lede">Claude Certified Associate – Foundations: memakai claude.ai sebagai alat kerja, tanpa coding dan tanpa API. Klik cabang untuk membuka atau menutupnya, klik topik untuk membaca penjelasan dan jebakan ujiannya.</p>
+  <ul class="facts">
+    <li><b>70</b>soal (60 dinilai)</li><li><b>120</b>menit</li><li><b>720</b>skor lulus (skala 100–1000)</li><li><b>6</b>domain, minimal 15% tiap domain</li><li><b>$99</b>per percobaan</li>
+  </ul>
+  <div class="weights" id="weights" aria-label="Bobot domain ujian"></div>
+  <p class="wcap">Bobot tiap domain. Tebal cabang di peta mengikuti angka ini.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari topik, mis. incognito" aria-label="Cari topik">
+    <button class="btn" id="openAll">Buka semua</button>
+    <button class="btn" id="closeAll">Tutup semua</button>
+    <button class="btn" id="overview">Ringkasan & cara pakai</button>
+    <span class="tot" id="tot"></span>
+  </div>
+</header>
+<main class="main">
+  <div class="map" id="map"></div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<footer>
+  Ringkasan tidak resmi, disusun dari <a href="https://github.com/preporato/claude-certification-guide/blob/main/ccao-f/guide.md">panduan Preporato CCAO-F</a> (keadaan per November 2026, blueprint mulai 7 Desember 2026). Acuan utama tetap <a href="https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification">exam guide resmi Anthropic</a>. Centang progres hanya tersimpan di browser ini.
+</footer>
+<script>
+{
+const B=[
+{id:'fw',c:'c7',short:'Kerangka AI Fluency (4D)',full:'AI Fluency Framework: fondasi semua domain',w:0,
+know:"Exam guide resmi membangun setiap domain di atas empat kompetensi AI Fluency dari Anthropic. Kalau sebuah soal terasa ambigu, tanya dulu: kompetensi mana yang sedang diuji?",
+L:[
+{t:'Delegation',d:"Memutuskan pekerjaan apa yang diserahkan ke Claude dan apa yang tetap dipegang manusia. Paling terasa di Domain 4 (label AI-executed, human-reviewed, human-retained) dan Domain 3 (memilih kapabilitas dan model).",trap:"Over-delegation: membiarkan Claude mengirim, memutuskan, atau menyetujui langkah penting tanpa ada yang memeriksa."},
+{t:'Description',d:"Menjelaskan pekerjaan dengan jelas agar Claude paham apa yang diminta: peran, tugas, sumber, batasan, format, dan konteks yang tidak diketahui Claude. Paling terasa di Domain 1 (prompt) dan Domain 5 (instruksi Project)."},
+{t:'Discernment',d:"Menilai output dengan kritis sebelum dipakai: akurat, lengkap, relevan, dan sesuai tujuan. Ini inti Domain 2, domain dengan bobot terbesar.",trap:"Percaya pada output karena bahasanya lancar atau karena ada sitasinya."},
+{t:'Diligence',d:"Bertanggung jawab penuh atas pekerjaan yang dibantu AI: menjalankan pemeriksaan sesuai taruhannya, mematuhi kebijakan data, dan transparan soal penggunaan AI. Ini inti Domain 6.",trap:"Melewatkan pemeriksaan yang dibutuhkan, lalu menyalahkan alatnya. Tanggung jawab tetap ada padamu."}
+]},
+{id:'d1',c:'c1',short:'Tugas & Prompting',full:'Domain 1 · Task Definition and Prompting',w:15,q:9,
+know:"Prompt bisnis lima bagian plus konteks yang tidak diketahui Claude; kapan memecah tugas dan di mana checkpoint-nya; strategi per jenis tugas; empat celah spesifikasi (konteks hilang, instruksi ambigu, batasan absen, strategi salah).",
+can:"Menulis ulang \"ringkas ini\" menjadi prompt lengkap; memecah deliverable besar dengan pemeriksaan di antara langkah; menelusuri output lemah ke celahnya, lalu memilih iterasi, restart, atau ganti pendekatan.",
+anti:"Satu prompt raksasa; regenerate lalu berharap hasilnya lebih baik; mengubah beberapa hal sekaligus.",
+L:[
+{t:'Prompt bisnis 5 bagian',d:"Prompt yang kuat menyebut lima hal, ditambah apa pun yang tidak diketahui Claude secara default:",pts:["Peran atau konteks: \"Kamu membantu project manager menyiapkan update untuk stakeholder\"","Tugas: apa yang harus dihasilkan","Materi sumber: catatan, laporan, atau data","Batasan: audiens, panjang, nada, apa yang tidak dimasukkan","Format output: poin, tabel, satu halaman, email","Bahan keenam: konteks yang tidak dimiliki Claude, seperti riwayat klien, istilah internal, dan keputusan yang akan memakai hasilnya"],trap:"Claude tahu banyak tentang dunia, tapi tidak tahu apa-apa tentang organisasimu kecuali kamu menyebutkannya.",code:`Lemah:
+Ringkas catatan rapat ini.
+
+Kuat:
+Kamu membantu project manager menyiapkan update untuk stakeholder.
+Ringkas catatan rapat terlampir untuk tim eksekutif dalam lima poin.
+Setiap poin menyebut keputusan yang diambil, penanggung jawab, dan
+tenggat. Nada formal, tanpa jargon, abaikan hal yang hanya dibahas
+tanpa keputusan. Para eksekutif sudah paham proyeknya; mereka perlu
+tahu apa yang berubah.`},
+{t:'Memecah & mengurutkan',d:"Deliverable yang terlalu besar atau beragam untuk satu permintaan dipecah menjadi prompt bertahap, dan hasil tiap tahap diperiksa sebelum lanjut. Laporan kuartalan misalnya: sepakati outline → tulis satu bagian per sumber → pass akhir untuk nada dan konsistensi. Checkpoint di antara langkah adalah bagian dari keahliannya: kesalahan di tahap outline butuh semenit untuk diperbaiki, di laporan jadi butuh satu sore.",trap:"Satu prompt raksasa yang hasilnya dangkal atau setengah jadi. Jawaban yang benar: dekomposisi."},
+{t:'Strategi per jenis tugas',d:"Sesuaikan prompt dengan jenis tugasnya:",pts:["Analisis: berikan data, sebut kriteria yang ditimbang, minta penalaran sebelum kesimpulan","Riset: pakai fitur research untuk info terkini dan minta sumber yang bisa dicek","Drafting: tentukan audiens, nada, panjang, format, dan beri contoh hasil yang baik","Brainstorming: minta jumlah dan variasi dulu, baru evaluasi dan persempit di langkah kedua"]},
+{t:'Diagnosis prompt lemah',d:"Diagnosis dulu baru perbaiki. Gejala → celah → perbaikan pertama:",pts:["Output generik yang cocok untuk perusahaan mana saja → konteks hilang → tambah audiens, sumber, dan contoh","Dua kali dijalankan, tafsirannya berbeda → instruksi ambigu → sebut persis apa yang dihasilkan dan apa yang tidak","Terlalu panjang, nada salah, struktur berubah-ubah → batasan absen → sebut panjang, nada, struktur, atau beri contoh","Daftar fakta padahal butuh opsi → strategi salah → ganti ke brainstorm, analisis, drafting, atau riset","Instruksi diabaikan di chat yang panjang → riwayat sudah jadi noise → mulai ulang dengan ringkasan; pindahkan aturan tetap ke Project","Separuh permintaan diabaikan → terlalu banyak permintaan dalam satu prompt → pecah dan jalankan berurutan"]},
+{t:'Iterasi, restart, ganti cara',d:"Iterasi saat output sudah dekat: beri feedback spesifik (\"potong jadi setengah, nada lebih langsung, pertahankan tiga statistiknya\"). Restart saat percakapan melantur atau penuh draf yang ditinggalkan. Ganti pendekatan saat tugas butuh kapabilitas lain atau workflow bertahap.",trap:"Mengubah prompt, model, dan knowledge sekaligus. Kamu tidak akan tahu perubahan mana yang berpengaruh. Ubah satu hal setiap kali."}
+]},
+{id:'d2',c:'c2',short:'Evaluasi Output',full:'Domain 2 · Output Evaluation and Quality Control',w:20,q:12,
+know:"Lima tanda bahaya halusinasi; klasifikasi siap pakai / perlu revisi / perlu koreksi manusia; daftar yang wajib direview; lima format output, termasuk hasil yang dihitung lewat eksekusi kode dan dokumen dari Skill.",
+can:"Menemukan sitasi palsu atau angka tanpa dasar dari gejalanya; memverifikasi ke sumber asli, bukan ke Claude; menentukan kedalaman review dari dampak kesalahan dan tujuan output.",
+anti:"Percaya pada kelancaran bahasa atau adanya sitasi; meminta Claude mengonfirmasi dirinya sendiri; menghapus semua detail spesifik alih-alih memverifikasinya.",
+L:[
+{t:'Klasifikasi output',d:"Kebiasaan dasarnya: setiap output adalah draf yang harus layak dipercaya sebelum keluar dari layarmu. Klasifikasikan setiap output sebagai:",pts:["Siap dipakai","Perlu revisi","Perlu koreksi manusia"],trap:"Ukurannya adalah persyaratan, materi sumber, atau standar profesional: akurasi, kelengkapan, relevansi, dan kesesuaian dengan tujuan. Bagus-tidaknya tampilan tidak termasuk."},
+{t:'5 tanda halusinasi',d:"Halusinasi adalah pernyataan yang meyakinkan dan masuk akal, tapi salah atau tidak berdasar. Kenali dari gejalanya:",pts:["Angka, tanggal, atau statistik yang sangat spesifik tanpa sumber","Studi, publikasi, atau kutipan bernama yang belum kamu cek","Detail di luar materi yang kamu berikan","Tingkat keyakinan yang sama rata untuk semua klaim","Inkonsistensi dan bias: angka berbeda antarbagian, analisis berat sebelah, dua orang dengan kinerja sama dideskripsikan dengan bahasa berbeda"],trap:"Nada yang yakin tidak bisa dijadikan saringan. Tebakan terlemah muncul dengan nada yang sama lancarnya dengan fakta."},
+{t:'Contoh mencari halusinasi',d:"Bentuk soal seperti ini sering muncul. Bandingkan ringkasan dengan sumbernya. Ada tiga halusinasi: \"18%\" (sumber hanya bilang \"naik dari Q1\"), \"dua logo Fortune 500\" (tidak ada di sumber), dan studi Gartner (sitasi yang tidak akan ditemukan). Pendapatan, segmen, dan jumlah akun memang sesuai sumber.",trap:"Keenam klaim ditulis dengan nada yang sama. Karena itu verifikasi harus ke sumber, bukan berdasarkan perasaan.",code:`SUMBER (laporan kuartalan):
+Pendapatan Q2 $4,2 juta, naik dari Q1. Segmen Enterprise memimpin
+pertumbuhan. Kami menutup 14 akun enterprise baru di kuartal ini.
+
+RINGKASAN CLAUDE:
+Pendapatan tumbuh 18% QoQ menjadi $4,2 juta, didorong segmen
+Enterprise yang menutup 14 akun baru termasuk dua logo Fortune 500.
+Menurut studi Gartner, laju ini menempatkan perusahaan di 10% teratas.`},
+{t:'Verifikasi',d:"Cek setiap nama, angka, tanggal, dan kutipan ke sumber asli atau referensi yang otoritatif. Hapus atau tandai yang tidak bisa dikonfirmasi. Waspadai juga bias: analisis berat sebelah, contoh stereotip, dan argumen tandingan yang hilang.",pts:["Meminta Claude mengonfirmasi output-nya sendiri bukan verifikasi independen. Boleh minta Claude menunjuk paragraf pendukung, tapi baca sendiri paragraf itu","Sitasi tidak membuktikan apa-apa sebelum dicek"],trap:"Self-verification, atau sebaliknya: menghapus semua detail spesifik alih-alih memverifikasinya."},
+{t:'Kedalaman review',d:"Seberapa ketat review bergantung pada dua hal: dampak jika salah, dan ke mana output itu pergi. Brainstorm internal cukup dibaca sekilas. Yang berikut wajib diverifikasi, dikoreksi, atau dieskalasi oleh orang yang kompeten:",pts:["Apa pun yang keluar ke pihak eksternal (email klien, materi publikasi, siaran pers)","Apa pun yang berdampak hukum, keuangan, medis, atau kontrak","Apa pun yang memengaruhi keputusan tentang orang (rekrutmen, penilaian kinerja, pemilihan vendor)","Apa pun dalam workflow yang diregulasi"],trap:"Kamu tetap bertanggung jawab atas apa pun yang kamu kirim, sebagus apa pun tampilannya."},
+{t:'Memilih format output',d:"Output mentah jarang langsung jadi deliverable. Sesuaikan dengan audiens dan salurannya, lalu pilih format berdasarkan apa yang akan terjadi berikutnya:",pts:["Jawaban inline: jawaban cepat atau ringkasan yang dibaca sekali","Artifact: dokumen, tabel, atau halaman yang akan direvisi, diekspor, dan dibagikan","Data terstruktur: akan diurutkan, dibandingkan, atau dipakai langkah lain","Hasil eksekusi kode: total, persentase, dan proyeksi yang harus tepat","Dokumen dari Skill: harus mengikuti format atau template tim"],trap:"Aritmetika yang ditulis dalam prosa hanyalah perkiraan. Kalau angkanya harus tepat, minta Claude menghitungnya dengan eksekusi kode."}
+]},
+{id:'d3',c:'c3',short:'Kapabilitas, Model & Konteks',full:'Domain 3 · Capability, Model, and Context Selection',w:15,q:9,
+know:"Kapan memakai masing-masing dari delapan kapabilitas; tiga tier model dan apa yang diubah oleh effort; empat langkah mengelola konteks (restart, ringkas, simpan permanen, andalkan memory); apa yang dilakukan dan tidak dilakukan incognito.",
+can:"Memilih kombinasi kapabilitas yang dibutuhkan skenario; mempertahankan pilihan tier dan effort dibanding alternatifnya; menjaga memory tetap bersih dengan meninjau, mengedit, dan menghapus.",
+anti:"Selalu memakai pengaturan terkuat; membangun ulang konteks secara manual setiap sesi; membiarkan memory usang mengarahkan pekerjaan baru.",
+L:[
+{t:'Memilih kapabilitas',d:"Delapan kapabilitas dan kapan memakainya:",pts:["Chat: pertanyaan sekali jalan atau draf cepat","Projects: konteks, dokumen, atau standar yang berulang di banyak sesi","Artifacts: dokumen atau tabel yang direvisi beberapa putaran lalu dibagikan","Research: butuh info terkini yang bisa diverifikasi, dengan sitasi","Analisis dengan eksekusi kode: menganalisis file data atau menghitung angka tepat","Skills: prosedur atau format yang harus diterapkan sama setiap kali","Connectors: materi di Google Drive, Gmail, kalender yang sering berubah","Memory: latar belakang yang ikut ke chat lain tanpa ditempel ulang"],trap:"Banyak skenario butuh kombinasi, tapi lebih banyak kapabilitas tidak otomatis lebih baik. Pilih yang dibutuhkan, tinggalkan sisanya."},
+{t:'Model & effort',d:"Haiku: cepat dan murah, untuk tugas jelas bervolume tinggi (format ulang, ringkasan pendek, triase awal). Sonnet: seimbang, default sehari-hari (drafting, analisis laporan, sintesis catatan). Opus: penalaran terdalam, untuk pekerjaan kompleks dengan taruhan tinggi. Effort lebih tinggi berarti Claude berpikir lebih lama: membantu soal sulit, memperlambat tugas sederhana.",trap:"\"Pengaturan terkuat untuk semua tugas\" itu jawaban jebakan. Upgrade model juga tidak bisa memperbaiki konteks yang hilang atau knowledge yang usang."},
+{t:'Mengelola konteks',d:"Context window adalah seberapa banyak percakapan dan lampiran yang bisa dipertimbangkan Claude sekaligus. Sesi yang panjang membebaninya. Empat langkah:",pts:["Restart: mulai chat baru saat percakapan melantur atau instruksi diabaikan","Ringkas: rangkum keputusan sejauh ini, bawa ringkasannya ke chat baru","Simpan permanen: taruh referensi yang tahan lama di Project","Andalkan memory: untuk latar belakang yang harus ikut lintas chat"]},
+{t:'Memory & incognito',d:"Memory perlu dirawat: tinjau apa yang diingat Claude, edit atau hapus yang salah atau usang, dan pisahkan pekerjaan yang tidak berhubungan (setiap Project punya memory sendiri). Untuk pekerjaan yang tidak boleh masuk riwayat dan memory, pakai chat incognito.",trap:"Incognito membuatnya aman. Salah: incognito hanya mengatur apa yang disimpan. Apa pun yang kamu ketik atau unggah tetap sudah dibagikan."}
+]},
+{id:'d4',c:'c4',short:'Desain Workflow',full:'Domain 4 · Workflow Design and Integration',w:18,q:11,
+know:"Tabel cocok vs kurang cocok; empat kriteria delegasi dan tiga label; ciri workflow yang bisa diulang dan siap diserahterimakan; cara menyampaikan manfaat plus batasan ke stakeholder; pilot dulu baru diperluas.",
+can:"Menetapkan kebutuhan sebelum menulis prompt; memberi label tiap langkah AI-executed, human-reviewed, atau human-retained; mengenali over-delegation; mengubah tugas manual berulang menjadi setup Project, Skill, connector, dan eksekusi kode.",
+anti:"Claude sebagai otoritas fakta terakhir; Claude menyetujui atau mengirim output penting tanpa dicek; rollout besar-besaran sekaligus; melebih-lebihkan atau meremehkan kemampuan.",
+L:[
+{t:'Deliverable end-to-end',d:"Soal desain dimulai dari kebutuhan: deliverable, audiens, materi sumber, standar kualitas, dan tenggat. Setelah itu deliverable riset atau perencanaan berjalan melalui tahap-tahap: kebutuhan → riset dengan sumber bersitasi → analisis data lewat eksekusi kode → sintesis menjadi rencana yang bisa dijalankan, dengan pemeriksaanmu di antara setiap tahap.",trap:"Langsung menulis prompt tanpa mendefinisikan tugasnya dulu."},
+{t:'Cocok vs kurang cocok',d:"Di mana Claude kuat dan di mana tidak:",pts:["Cocok: draf awal email, brief, laporan, rencana","Cocok: meringkas rapat, dokumen panjang, riset","Cocok: memformat ulang dan menyesuaikan konten untuk berbagai saluran","Cocok: brainstorming opsi, sudut pandang, argumen tandingan","Kurang cocok: otoritas terakhir untuk akurasi fakta","Kurang cocok: keputusan yang butuh akuntabilitas manusia (rekrutmen, hukum, pengeluaran)","Kurang cocok: angka tepat yang diperkirakan dalam prosa","Kurang cocok: berita dan data terkini, kecuali didukung research atau connector"]},
+{t:'Delegasi per langkah',d:"Empat kriteria untuk setiap langkah: bisa dibatalkan atau tidak (reversibility), besar taruhannya (stakes), butuh penilaian atau empati manusia, dan siapa yang bertanggung jawab (accountability). Lalu beri satu dari tiga label:",pts:["AI-executed: mudah dibatalkan, taruhan rendah, tanpa butuh empati. Contoh: menggabungkan update tim jadi draf","Human-reviewed: Claude mengerjakannya dengan baik, tapi kesalahannya berdampak. Contoh: email klien yang dicek dulu sebelum dikirim","Human-retained: tidak bisa dibatalkan, taruhan tinggi, butuh empati atau pemilik yang jelas. Contoh: memberi tahu karyawan soal PHK, menyetujui pengeluaran, keputusan rekrutmen"],trap:"Over-delegation: redesain workflow yang menyerahkan langkah human-retained ke Claude selalu salah, seefisien apa pun kelihatannya."},
+{t:'Workflow yang bisa diulang',d:"Tugas rutin yang dikerjakan dengan mengetik ulang prompt hasilnya berbeda tiap minggu dan berhenti saat pemiliknya cuti. Ubah menjadi setup: Project untuk konteks tetap, Skill untuk prosedur dan format, connector untuk sumber yang berubah, dan eksekusi kode untuk angka.",trap:"Ujiannya: hasil konsisten antar-run dan antar-pengguna, dan rekan kerja bisa mengambil alih tanpa perlu bertanya cara kerjanya."},
+{t:'Menyampaikan kemampuan AI',d:"Stakeholder yang baru mengenal AI butuh gambaran jujur. Pasangkan hasil konkret (\"hemat sekitar tiga jam per minggu untuk ringkasan rapat\") dengan batasan yang jujur (\"output bisa salah, jadi apa pun yang keluar ke eksternal direview orang\"), dan sebutkan pengawasan manusia yang tetap berjalan. Pilot dulu: satu workflow, diukur sebelum dan sesudah, baru diperluas.",trap:"Melebih-lebihkan dan meremehkan sama-sama salah. Rollout besar-besaran kalah dari pilot yang terukur."}
+]},
+{id:'d5',c:'c5',short:'Konfigurasi & Pengetahuan',full:'Domain 5 · Configuration and Knowledge Management',w:15,q:9,
+know:"Bedanya instruksi, knowledge, Skill, prompt, dan connector; untung-rugi upload vs connector; Project terpisah untuk alur kerja terpisah; panduan menangani setup yang memburuk.",
+can:"Menaruh setiap kebutuhan di lapisan yang tepat; menjaga knowledge tetap terkini dan rapi; menelusuri penurunan kualitas ke knowledge usang, memory yang menumpuk, versi Skill, atau perubahan instruksi.",
+anti:"Aturan tetap diketik ulang di setiap chat; upload statis untuk sumber yang cepat berubah; menulis ulang instruksi yang tidak berubah atau upgrade model untuk memperbaiki dokumen usang.",
+L:[
+{t:'Empat bagian Project',d:"Project punya empat bagian yang bisa dikonfigurasi:",pts:["Instruksi: arahan tetap untuk setiap chat (peran, nada, format wajib)","Knowledge: dokumen yang diunggah atau dihubungkan untuk dirujuk Claude","Skills: prosedur dan template yang diterapkan sama setiap kali","Memory per Project: apa yang diingat Claude di dalam Project itu"]},
+{t:'Taruh di lapisan mana?',d:"Soal klasik: kebutuhan ini masuk ke lapisan mana?",pts:["Aturan nada, peran, atau format untuk setiap chat → instruksi Project","Dokumen referensi untuk setiap chat → knowledge Project","Prosedur langkah demi langkah atau template dokumen → Skill","Detail yang hanya penting untuk tugas hari ini → prompt biasa","File atau email yang sering berubah → connector (Google Drive, Gmail)","Konteks satu klien tidak boleh bercampur dengan klien lain → Project terpisah, masing-masing dengan memory sendiri"]},
+{t:'Instruksi persisten',d:"Instruksi persisten memuat apa yang harus seragam; prompt per permintaan memuat apa yang berubah. Instruksi yang baik mengantisipasi kasus dan batasan yang akan dihadapi tim. Dokumen yang disebut dalam instruksi (panduan gaya, fact sheet) disimpan di knowledge; brief kampanye hari ini cukup di chat.",code:`Kamu adalah editor konten untuk tim marketing Meridian Software.
+Di setiap chat:
+- Ikuti panduan brand voice di knowledge Project; tandai permintaan
+  yang bertentangan dengannya
+- Audiens: pengambil keputusan IT; hindari nada marketing konsumen
+- Semua statistik harus berasal dari fact sheet terlampir; jika
+  klaimnya tidak ada di sana, katakan saja, jangan memperkirakan
+- Format default: opsi headline dulu, lalu isi, lalu ringkasan
+  tiga baris untuk persetujuan`},
+{t:'Upload vs connector',d:"Upload adalah snapshot tetap yang kamu kurasi: stabil dan terkendali, tapi langsung usang begitu sumbernya berubah. Connector selalu terkini, tapi bisa ikut menarik noise. Apa pun pilihannya, jaga knowledge tetap terkini, relevan, dan rapi.",trap:"Dua versi daftar harga di Project yang sama. Cepat atau lambat jawaban akan diambil dari versi yang salah."},
+{t:'Setup yang memburuk',d:"Setup yang berbulan-bulan bekerja baik bisa menurun kualitasnya. Cari lapisan yang berubah sebelum mengubah apa pun:",pts:["Mengutip daftar harga lama atau nama produk lama → knowledge usang → ganti atau hapus dokumennya","Memakai istilah atau detail klien lain → memory yang menumpuk lintas pekerjaan → hapus memory itu dan pisahkan alur kerjanya","Format berubah setelah template diperbarui → versi Skill → cek dan perbaiki versi Skill yang dipakai","Aturan diterapkan tidak konsisten setelah diedit → instruksi → tinjau perubahan instruksi terakhir"],trap:"Menulis ulang instruksi yang tidak diubah siapa pun, atau ganti ke model yang lebih kuat. Kalau kamu mengubah tiga hal sekaligus lalu kualitas turun, batalkan semuanya dan ubah satu per satu."}
+]},
+{id:'d6',c:'c6',short:'Penggunaan Bertanggung Jawab',full:'Domain 6 · Responsible Use, Data Protection, and Governance',w:17,q:10,
+know:"Klasifikasi use case tiga arah dan empat kriterianya; matriks lakukan/jangan; langkah de-identifikasi termasuk kolom teks bebas; policy gap vs training gap; dua aturan keputusan.",
+can:"Men-de-identifikasi dataset sebelum diunggah; memeriksa Skill atau connector pihak ketiga; mengeskalasi kasus yang tidak diatur kebijakan; memilih tindakan korektif yang menutup celah yang ditemukan.",
+anti:"Paste dulu, pikir belakangan; anonimkan setelah diunggah; incognito dianggap aman; Claude sebagai satu-satunya pengambil keputusan; menyajikan hasil AI seolah sudah diverifikasi independen.",
+L:[
+{t:'Cek kebijakan sebelum paste',d:"Satu kebiasaan menutup sebagian besar domain ini: cek kebijakan sebelum menempelkan data. Kalau ragu apakah datanya sensitif, perlakukan sebagai sensitif.",trap:"Paste-first: menempelkan data pelanggan, laporan keuangan, atau rahasia dagang demi praktis. Cek kebijakan selalu didahulukan dari manfaat produktivitas."},
+{t:'Kelayakan use case',d:"Klasifikasikan usulan penggunaan sebagai layak, layak dengan pengaman, atau tidak layak, dan tuliskan alasannya. Kriterianya:",pts:["Kesesuaian tugas: apakah Claude andal untuk tugas ini?","Batas delegasi: apakah ini menyerahkan keputusan human-retained ke Claude?","Kepercayaan pada Skill dan connector pihak ketiga: siapa pembuatnya dan apa yang bisa diaksesnya? Periksa seperti software lain yang menyentuh data perusahaan","Kebijakan penggunaan Anthropic (Usage Policy): beberapa penggunaan terlarang, apa pun kebijakan internalmu"]},
+{t:'De-identifikasi data',d:"Data pribadi di-de-identifikasi sebelum diunggah: hapus nama dan alamat, ganti identitas dengan kode, dan periksa kolom teks bebas. Komentar exit interview, tiket support, dan catatan rapat sering memuat nama dan detail identitas yang terlewat kalau hanya dicek per kolom.",trap:"Mengunggah data yang masih bisa diidentifikasi lalu meminta Claude menganonimkannya. Juga keliru: menganggap spreadsheet lebih aman karena \"cuma angka\"."},
+{t:'Lakukan & jangan',d:"Matriks praktik perlindungan data:",pts:["Lakukan: cek kebijakan AI dan klasifikasi data organisasi sebelum berbagi","Lakukan: siapkan dataset sesuai kebijakan sebelum analisis dengan eksekusi kode","Lakukan: pakai incognito dan pengaturan memory untuk mengatur apa yang disimpan","Lakukan: draf, ringkas, analisis, dan brainstorm dengan review","Lakukan: ikuti aturan organisasi soal pengungkapan bantuan AI","Jangan: menjadikan Claude satu-satunya pengambil keputusan untuk rekrutmen, hukum, atau medis","Jangan: menyajikan hasil AI seolah sudah diverifikasi independen"]},
+{t:'Policy gap vs training gap',d:"Saat penggunaan bermasalah, kenali celahnya sebelum memilih perbaikan.",pts:["Policy gap: belum ada aturan yang mengatur situasinya (connector baru, jenis data baru). Perbaiki kebijakannya, dan sementara itu eskalasi ke pemilik kebijakan","Training gap: aturannya sudah ada tapi orang melewatkannya. Perbaiki pelatihannya, bukan kebijakannya"]},
+{t:'Etika & Diligence',d:"Risiko etis meliputi bias (perlakuan berbeda dalam output tentang orang) dan kegagalan transparansi (karya berbantuan AI disajikan seolah murni independen). Diligence berarti kamu memiliki hasilnya. Dua aturan keputusan:",pts:["Kalau output memengaruhi hak, uang, kesehatan, atau status hukum seseorang, orang yang kompeten memegang keputusan akhir","Kalau data akan merugikan jika bocor, cek kebijakan datang sebelum manfaat produktivitas apa pun"],trap:"Melewatkan pemeriksaan yang dibutuhkan taruhannya adalah kelalaian Diligence, apa pun yang dihasilkan alatnya."}
+]}
+];
+const ALL=[];
+B.forEach(b=>b.L.forEach((l,i)=>{l.id=b.id+'-'+i;l.b=b;ALL.push(l)}));
+const KEY='ccaof-map-v1';
+const st={done:{},closed:{d1:1,d3:1,d4:1,d5:1,d6:1}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.done)st.done=s.done;if(s.closed)st.closed=s.closed}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const ctx=document.createElement('canvas').getContext('2d');
+const tw=(t,f)=>{ctx.font=f;return ctx.measureText(t).width};
+const FL='14px Inter, system-ui, sans-serif',FS='600 14px Inter, system-ui, sans-serif',FB='600 14px "Space Grotesk", system-ui, sans-serif',FX='12.5px Inter, system-ui, sans-serif';
+let q='',sel={type:'root'},lastW=-1;
+const hay=l=>(l.t+' '+(l.d||'')+' '+(l.pts||[]).join(' ')+' '+(l.trap||'')+' '+(l.code||'')).toLowerCase();
+const match=l=>!q||hay(l).includes(q);
+const bMatch=b=>!q||b.L.some(match);
+const isOpen=b=>q?bMatch(b):!st.closed[b.id];
+const doneN=b=>b.L.filter(l=>st.done[l.id]).length;
+const sub=b=>b.w?`${b.w}% · ~${b.q} soal · ${doneN(b)}/${b.L.length}`:`${doneN(b)}/${b.L.length} dipahami`;
+const map=document.getElementById('map'),panel=document.getElementById('panel');
+const byId=id=>ALL.find(l=>l.id===id);
+const bById=id=>B.find(b=>b.id===id);
+
+document.getElementById('weights').innerHTML=B.filter(b=>b.w).map((b,i)=>`<span style="flex:${b.w};background:var(--${b.c})" title="${esc(b.full)}">D${i+1} · ${b.w}%</span>`).join('');
+
+function drawSvg(W){
+  const ROW=30,GAP=18,PAD=20,RX=4,RW=112,RH=62,BX=RX+RW+44;
+  const bws=B.map(b=>Math.ceil(Math.max(tw(b.short,FB),tw(sub(b),FX)))+48);
+  const LX=BX+Math.max(...bws)+52;
+  let y=PAD;
+  B.forEach(b=>{
+    if(isOpen(b)){const ys=b.L.map(()=>{const v=y+ROW/2;y+=ROW;return v});b.ly=ys;b.y=(ys[0]+ys[ys.length-1])/2}
+    else{b.ly=null;b.y=y+22;y+=44}
+    y+=GAP;
+  });
+  const H=y-GAP+PAD;
+  const rootY=(B[0].y+B[B.length-1].y)/2;
+  const maxLeaf=Math.max(...ALL.map(l=>tw(l.t,FS)))+48;
+  const SW=Math.max(W,LX+maxLeaf);
+  let s=`<svg width="${SW}" height="${H}" viewBox="0 0 ${SW} ${H}" role="img" aria-label="Mind map CCAO-F: enam domain ujian dan kerangka AI Fluency">`;
+  B.forEach(b=>{
+    const sw=b.w?2+b.w*.34:3,x1=RX+RW,x2=BX,mx=(x1+x2)/2;
+    s+=`<path d="M${x1} ${rootY}C${mx} ${rootY} ${mx} ${b.y} ${x2} ${b.y}" class="ed ${bMatch(b)?'':'dim'}" style="stroke:var(--${b.c});stroke-width:${sw}"${b.w?'':' stroke-dasharray="2 7"'}/>`;
+  });
+  B.forEach((b,i)=>{
+    if(!b.ly)return;
+    const x1=BX+bws[i];
+    b.L.forEach((l,j)=>{
+      const y2=b.ly[j],mx=(x1+LX)/2,on=sel.type==='leaf'&&sel.l===l,m=match(l),d=st.done[l.id];
+      s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--${b.c})"/>`;
+      const w=tw(l.t,on?FS:FL)+(d?20:0)+22;
+      s+=`<g class="lf ${m?'':'dim'} ${on?'on':''}" data-l="${l.id}" tabindex="0" role="button" aria-label="${esc(l.t)}${d?' (sudah dipahami)':''}">`
+       +`<rect class="hit" x="${LX-10}" y="${y2-13}" width="${w+10}" height="26" rx="13"${on?` style="fill:color-mix(in srgb,var(--${b.c}) 22%,transparent)"`:''}/>`
+       +`<circle cx="${LX}" cy="${y2}" r="4.5" style="fill:${d?`var(--${b.c})`:'var(--bg)'};stroke:var(--${b.c});stroke-width:2"/>`
+       +`<text x="${LX+12}" y="${y2}" dy=".35em">${esc(l.t)}${d?`<tspan class="ck" style="fill:var(--${b.c})"> ✓</tspan>`:''}</text></g>`;
+    });
+  });
+  B.forEach((b,i)=>{
+    const bw=bws[i],open=isOpen(b);
+    s+=`<g class="br ${bMatch(b)?'':'dim'}" data-b="${b.id}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.short)}">`
+     +`<rect x="${BX}" y="${b.y-22}" width="${bw}" height="44" rx="10" style="fill:var(--${b.c})"/>`
+     +`<text x="${BX+12}" y="${b.y-5}" class="bt">${esc(b.short)}</text>`
+     +`<text x="${BX+12}" y="${b.y+14}" class="bs">${esc(sub(b))}</text>`
+     +`<text x="${BX+bw-16}" y="${b.y}" dy=".35em" text-anchor="middle" class="bt">${open?'−':'+'}</text></g>`;
+  });
+  s+=`<g class="rt" data-r="1" tabindex="0" role="button" aria-label="Ringkasan ujian"><rect x="${RX}" y="${rootY-RH/2}" width="${RW}" height="${RH}" rx="14"/>`
+   +`<text x="${RX+RW/2}" y="${rootY-4}" text-anchor="middle" class="r1">CCAO-F</text>`
+   +`<text x="${RX+RW/2}" y="${rootY+17}" text-anchor="middle" class="r2">ringkasan ujian</text></g></svg>`;
+  map.innerHTML=s;
+}
+
+function drawList(){
+  map.innerHTML=`<button class="rootbtn" data-r="1">CCAO-F · ringkasan ujian</button>`+B.map(b=>{
+    const open=isOpen(b);
+    return `<section class="ob" style="--k:var(--${b.c})"><button class="obh" data-b="${b.id}" aria-expanded="${open}"><span class="dot"></span><span class="obn">${esc(b.short)}</span><span class="obs">${esc(sub(b))}</span><span class="chev">${open?'−':'+'}</span></button>`
+     +(open?`<div class="obl">${b.L.map(l=>{const d=st.done[l.id],on=sel.type==='leaf'&&sel.l===l;return `<button class="obi ${match(l)?'':'dim'} ${on?'on':''}" data-l="${l.id}"><span class="dot ${d?'f':''}"></span><span>${esc(l.t)}${d?' ✓':''}</span></button>`}).join('')}</div>`:'')+`</section>`;
+  }).join('');
+}
+
+function draw(force){
+  const W=map.clientWidth;
+  if(!force&&W===lastW)return;
+  lastW=W;
+  const f=document.activeElement,inMap=f&&map.contains(f),key=inMap&&(f.dataset?.l?'l:'+f.dataset.l:f.dataset?.b?'b:'+f.dataset.b:f.dataset?.r?'r':null);
+  if(W<640)drawList();else drawSvg(W);
+  if(key){const [k,v]=key.split(':');const el=map.querySelector(k==='r'?'[data-r]':`[data-${k}="${v}"]`);if(el)el.focus({preventScroll:true})}
+  const n=ALL.filter(l=>st.done[l.id]).length;
+  document.getElementById('tot').innerHTML=`<b>${n}</b> dari ${ALL.length} topik dipahami`;
+}
+
+function panelHtml(){
+  if(sel.type==='root')return `<button class="x" data-close="1" aria-label="Tutup">×</button>
+  <h2>Ringkasan ujian</h2>
+  <dl class="kv"><dt>Nama</dt><dd>Claude Certified Associate – Foundations</dd><dt>Soal</dt><dd>70: 60 dinilai + 10 uji coba yang tidak bisa dibedakan</dd><dt>Waktu</dt><dd>120 menit</dd><dt>Lulus</dt><dd>720 pada skala 100–1000</dd><dt>Format</dt><dd>Skenario; soal multi-respons tanpa nilai parsial</dd><dt>Tempat</dt><dd>Pearson VUE, online (OnVUE) atau test center</dd><dt>Biaya</dt><dd>$99 per percobaan</dd><dt>Bahasa</dt><dd>Inggris atau Jepang</dd><dt>Berlaku</dt><dd>12 bulan</dd><dt>Cakupan</dt><dd>claude.ai untuk pekerjaan; tanpa pemrograman, API, harga, atau ukuran context window</dd></dl>
+  <p>Peta ini mengikuti blueprint baru yang berlaku mulai 7 Desember 2026.</p>
+  <h3>Urutan belajar yang disarankan</h3>
+  <ol><li>${btnB('fw','Kerangka AI Fluency (4D)')}: fondasi semua domain</li><li>${btnB('d2','Evaluasi Output')}: bobot terbesar (20%)</li><li>${btnB('d6','Penggunaan Bertanggung Jawab')}: 17%, banyak soal penilaian</li><li>${btnB('d4','Desain Workflow')}</li><li>${btnB('d1','Tugas & Prompting')}</li><li>${btnB('d3','Kapabilitas, Model & Konteks')}</li><li>${btnB('d5','Konfigurasi & Pengetahuan')}: sambil praktik di Projects</li></ol>
+  <p>Delapan jebakan yang sering muncul ada di kotak merah muda pada topik yang relevan, misalnya over-delegation di Desain Workflow dan incognito di Memory.</p>
+  <h3>Strategi hari-H</h3>
+  <ul><li>70 soal dalam 120 menit: sekitar 1,7 menit per soal. Sepuluh soal uji coba tidak dinilai dan tidak bisa dikenali, jadi kerjakan semua dengan serius</li><li>Baca berapa jawaban yang diminta sebelum membaca opsi</li><li>Soal multi-respons tidak diberi nilai parsial: uji setiap opsi sendiri-sendiri, karena satu opsi jebakan membuat seluruh soal salah</li><li>Kalau skenarionya melibatkan fakta, orang, atau data sensitif, jawaban yang benar biasanya memuat pengaman</li><li>Tandai soal yang lama dipikirkan, kembali di akhir, ganti jawaban hanya kalau yakin salah</li></ul>
+  <h3>Rencana 3 minggu</h3>
+  <ol><li>Dasar resmi: pastikan perusahaanmu anggota Claude Partner Network, baca exam guide, ikuti kursus prep dan AI Fluency</li><li>Praktik produk: Project dengan instruksi, knowledge, dan Skill; connector; research dengan cek sitasi; analisis spreadsheet yang sudah di-de-identifikasi; kelola memory; coba incognito. Latih juga klasifikasi output dan label delegasi</li><li>Kalibrasi: 30 latihan soal gratis, ujian latihan berwaktu, lalu fokus ke Evaluasi Output dan Governance</li></ol>
+  <h3>Sumber resmi</h3>
+  <ul class="lk"><li><a href="https://anthropic-partners.skilljar.com/claude-certified-associate-foundations-certification" target="_blank" rel="noopener">Halaman ujian di Partner Academy</a></li><li><a href="https://anthropic-partners.skilljar.com/page/faq-certifications" target="_blank" rel="noopener">FAQ sertifikasi</a></li><li><a href="https://anthropic.skilljar.com/claude-101" target="_blank" rel="noopener">Kursus: Claude 101</a></li><li><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations" target="_blank" rel="noopener">Kursus: AI Fluency: Framework & Foundations</a></li><li><a href="https://anthropic.skilljar.com/ai-capabilities-and-limitations" target="_blank" rel="noopener">Kursus: AI Capabilities and Limitations</a></li><li><a href="https://github.com/preporato/claude-certification-guide/blob/main/ccao-f/guide.md" target="_blank" rel="noopener">Panduan Preporato CCAO-F</a></li><li><a href="https://github.com/preporato/claude-certification-guide/blob/main/ccao-f/practice-questions.md" target="_blank" rel="noopener">30 latihan soal gratis</a></li></ul>
+  <h3>Cara pakai</h3>
+  <p>Klik kotak berwarna untuk membuka atau menutup cabang. Klik topik untuk membaca penjelasan, jebakan ujian, dan contoh kode. Centang “Sudah paham” untuk mengisi titiknya; progres tersimpan di browser ini saja.</p>`;
+  if(sel.type==='branch'){
+    const b=sel.b;
+    return `<button class="x" data-close="1" aria-label="Tutup">×</button>
+    <h2 style="color:var(--${b.c})">${esc(b.full)}</h2>
+    ${b.w?`<p><b>${b.w}%</b> dari ujian, sekitar ${b.q} soal.</p>`:''}
+    <p>${fmt(b.know).replace(/^/, b.can?'<b>Yang harus diketahui:</b> ':'')}</p>
+    ${b.can?`<p><b>Yang harus bisa dilakukan:</b> ${fmt(b.can)}</p>`:''}
+    ${b.anti?`<div class="trap"><b>Anti-pattern di domain ini</b>${fmt(b.anti)}</div>`:''}
+    <h3>Topik (${doneN(b)}/${b.L.length} dipahami)</h3>
+    <ul class="leafs" style="--k:var(--${b.c})">${b.L.map(l=>`<li><button data-l="${l.id}"><span class="dot ${st.done[l.id]?'f':''}"></span>${esc(l.t)}</button></li>`).join('')}</ul>`;
+  }
+  const l=sel.l,b=l.b,i=ALL.indexOf(l),pv=ALL[i-1],nx=ALL[i+1];
+  return `<button class="x" data-close="1" aria-label="Tutup">×</button>
+  <button class="crumb" data-bs="${b.id}" style="--k:var(--${b.c})">${esc(b.short)}${b.w?' · '+b.w+'%':''}</button>
+  <h2>${esc(l.t)}</h2>
+  <p>${fmt(l.d)}</p>
+  ${l.pts?`<ul>${l.pts.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>`:''}
+  ${l.trap?`<div class="trap"><b>${b.id==='sc'?'Yang biasanya diuji':'Jebakan ujian'}</b>${fmt(l.trap)}</div>`:''}
+  ${l.code?`<div class="codebox"><button class="copy" data-copy="1">Salin</button><pre><code>${esc(l.code)}</code></pre></div>`:''}
+  ${l.links?`<ul class="lk">${l.links.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}
+  <label class="done"><input type="checkbox" id="done" ${st.done[l.id]?'checked':''}> Sudah paham</label>
+  <div class="nav">${pv?`<button class="btn" data-l="${pv.id}">← ${esc(pv.t)}</button>`:''}${nx?`<button class="btn" data-l="${nx.id}">${esc(nx.t)} →</button>`:''}</div>`;
+}
+function btnB(id,t){return `<button class="crumb" data-bs="${id}" style="--k:var(--${bById(id).c})">${esc(t)}</button>`}
+
+function renderPanel(){panel.innerHTML=panelHtml();panel.scrollTop=0}
+function select(s,open){sel=s;renderPanel();draw(true);if(open!==false&&innerWidth<1100)document.body.classList.add('sheet')}
+
+function act(el){
+  if(!el)return false;
+  if(el.dataset.l){select({type:'leaf',l:byId(el.dataset.l)});return true}
+  if(el.dataset.b){const b=bById(el.dataset.b);if(!q){st.closed[b.id]=!st.closed[b.id];save()}sel={type:'branch',b};renderPanel();draw(true);return true}
+  if(el.dataset.bs){select({type:'branch',b:bById(el.dataset.bs)});return true}
+  if(el.dataset.r){select({type:'root'});return true}
+  return false;
+}
+map.addEventListener('click',e=>act(e.target.closest('[data-l],[data-b],[data-r]')));
+map.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-l],[data-b],[data-r]');if(el&&el.tagName!=='BUTTON'){e.preventDefault();act(el)}}});
+panel.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){document.body.classList.remove('sheet');return}
+  const cp=e.target.closest('[data-copy]');
+  if(cp){const t=sel.l&&sel.l.code;if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{cp.textContent='Tersalin'},()=>{cp.textContent='Gagal menyalin'});return}
+  act(e.target.closest('[data-l],[data-bs],[data-r]'));
+});
+panel.addEventListener('change',e=>{if(e.target.id==='done'&&sel.l){if(e.target.checked)st.done[sel.l.id]=1;else delete st.done[sel.l.id];save();draw(true);renderPanel();panel.querySelector('#done')?.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('sheet')});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw(true)});
+document.getElementById('openAll').addEventListener('click',()=>{st.closed={};save();draw(true)});
+document.getElementById('closeAll').addEventListener('click',()=>{B.forEach(b=>st.closed[b.id]=1);save();draw(true)});
+document.getElementById('overview').addEventListener('click',()=>select({type:'root'}));
+
+const ro=new ResizeObserver(()=>draw(false));
+ro.observe(map);
+renderPanel();
+draw(true);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(true));
+}
+</script>
+</body>
+</html>

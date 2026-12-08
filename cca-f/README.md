@@ -2,7 +2,27 @@
 
 Persiapan ujian **Claude Certified Architect – Foundations**. Kode resminya **CCAR-F**, tapi lebih dikenal sebagai CCA-F. Ujian ini menguji penilaian arsitektur saat membangun sistem produksi dengan Claude API, Claude Agent SDK, Claude Code, dan Model Context Protocol (MCP).
 
-**Mind map interaktif:** buka [`mindmap.html`](mindmap.html) di browser, atau versi online di <https://claude.ai/artifact/PEN4LE9SV2kSVUgj7ESLWL>. Isinya 51 topik dengan penjelasan, jebakan ujian, dan contoh kode.
+**Mind map interaktif:** buka [`mindmap.html`](mindmap.html) di browser, atau versi online di <https://claude.ai/artifact/PEN4LE9SV2kSVUgj7ESLWL>. Isinya 46 topik dengan penjelasan, jebakan ujian, dan contoh kode.
+
+## Materi per topik
+
+Materi lengkap setiap topik ditulis sebagai file markdown di [`topik/`](topik/), satu file per topik, dikelompokkan per domain (`topik/d1/01-agentic-loop.md`, ...). Setiap file punya struktur yang sama:
+
+- frontmatter `id` (id topik di peta, misalnya `d1-0`) dan `related` (1–2 topik terkait)
+- `# Judul` (harus sama persis dengan judul di peta)
+- `## Why This Matters`
+- `## Core Concepts`: 2–3 konsep, masing-masing `### Nama konsep`, paragraf definisi, lalu 2–4 poin `-`
+- `## Jebakan Ujian`
+- `## Worked Examples`: paragraf pengantar, lalu tepat 2 contoh `### Contoh N: Judul`, masing-masing dengan tepat 3 langkah `1. **Judul langkah:** isi`
+- `## Let's Keep Learning`
+
+Setelah menambah atau mengedit file markdown, jalankan perintah ini dari root repo:
+
+```bash
+node scripts/build-topics.mjs cca-f
+```
+
+Script ini memeriksa struktur setiap file, lalu menggabungkan semuanya ke `topik.js`, file yang dibaca peta. Kalau ada yang salah, script menyebut nama file dan masalahnya, dan `topik.js` tidak diubah. Jangan mengedit `topik.js` secara manual. Topik yang belum punya file markdown tetap menampilkan ringkasan singkat di peta.
 
 ## Format ujian
 

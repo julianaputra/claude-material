@@ -7,6 +7,7 @@ Repo pribadi untuk menyiapkan ujian sertifikasi Claude dari Anthropic. Isinya ca
 | Sertifikasi | Folder | Status |
 |---|---|---|
 | Claude Certified Architect – Foundations (CCA-F / CCAR-F) | [`cca-f/`](cca-f/) | Sedang dipelajari |
+| Claude Certified Associate – Foundations (CCAO-F) | [`ccao-f/`](ccao-f/) | Mind map tersedia |
 
 Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola yang sama.
 
@@ -15,9 +16,11 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
 ```
 .
 ├── README.md          # file ini
-└── cca-f/
-    ├── README.md      # info ujian, domain, rencana belajar, sumber
-    └── mindmap.html   # mind map interaktif (buka di browser)
+├── cca-f/
+│   ├── README.md      # info ujian, domain, rencana belajar, sumber
+│   └── mindmap.html   # mind map interaktif (buka di browser)
+└── ccao-f/
+    └── mindmap.html   # mind map CCAO-F
 ```
 
 ## Cara pakai
