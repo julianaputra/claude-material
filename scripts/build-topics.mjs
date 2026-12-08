@@ -19,6 +19,23 @@ function mapTopics(htmlPath) {
   const B = new Function('return ' + html.slice(s + 'const B='.length, e + 1))();
   const m = new Map();
   B.forEach(b => b.L.forEach((l, i) => m.set(`${b.id}-${i}`, l.t)));
+  // Jalur belajar: setiap topik peta harus muncul tepat satu kali.
+  const ps = html.indexOf('const PATH=[');
+  const pathErrs = [];
+  if (ps < 0) pathErrs.push('PATH (jalur belajar) tidak ditemukan di mindmap.html');
+  else {
+    const pe = html.indexOf('\n];', ps);
+    const PATH = new Function('return ' + html.slice(ps + 'const PATH='.length, pe + 2))();
+    const flat = PATH.flatMap(([, ids]) => ids);
+    const count = new Map();
+    flat.forEach(id => count.set(id, (count.get(id) || 0) + 1));
+    for (const id of m.keys()) if (!count.has(id)) pathErrs.push(`PATH tidak memuat topik ${id} (${m.get(id)})`);
+    for (const [id, n] of count) {
+      if (!m.has(id)) pathErrs.push(`PATH memuat id "${id}" yang tidak ada di peta`);
+      if (n > 1) pathErrs.push(`PATH memuat ${id} ${n} kali`);
+    }
+  }
+  m.pathErrs = pathErrs;
   return m;
 }
 
@@ -135,7 +152,8 @@ const mapIds = mapTopics(join(certDir, 'mindmap.html'));
 let files = [];
 try { files = walk(topicsDir).sort(); } catch { files = []; }
 
-const out = {}, fails = [], seen = new Map();
+const out = {}, seen = new Map();
+const fails = mapIds.pathErrs.map(e => `FAIL ${join(certDir, 'mindmap.html')}: ${e}`);
 for (const f of files) {
   const t = parseTopic(readFileSync(f, 'utf8'));
   const id = t.fm?.id;

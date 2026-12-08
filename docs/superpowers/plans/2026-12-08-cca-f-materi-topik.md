@@ -91,9 +91,31 @@ Hasil parser per topik: `{why, concepts:[{h,def,pts}], trap, exIntro, examples:[
   - `agent-browser errors` kosong
 - [ ] **Step 6:** Publish `index.html` + `topik.js`, perbarui `cca-f/README.md` (cara build), lalu **berhenti untuk review pengguna**.
 
-### Task 2–6: Tulis materi per domain
+### Task 1b: Cabang "Mulai di sini" + jalur belajar (status: selesai)
 
-Urutannya: **Task 2 = D1 (9 topik sisa)**, **Task 3 = D2 (7)**, **Task 4 = D4 (8)**, **Task 5 = D3 (8)**, **Task 6 = D5 (7)**.
+**Files:**
+- Modify: `cca-f/mindmap.html`
+  - cabang `ds` di awal `B`
+  - `const PATH=[[tahap,[id...]],...]`
+  - tombol sebelum/berikutnya mengikuti PATH, dengan nomor topik dan tahap di panel
+  - daftar tahap di panel ringkasan
+- Modify: `scripts/build-topics.mjs`. Build gagal jika PATH tidak memuat setiap id peta tepat satu kali.
+- Create: `cca-f/topik/ds/01-dasar-claude-api.md`, `02-apa-itu-tool.md`, `03-agent-vs-chatbot.md`
+- Modify: `cca-f/topik/d1/01-agentic-loop.md`, agar merujuk ke topik "Apa itu tool"
+
+- [ ] **RED:** hapus satu id dari PATH di salinan HTML, lalu jalankan build. Harapannya `FAIL ... PATH`, exit 1.
+- [ ] **GREEN:** build → `built 4/49`, exit 0. Cek di browser bahwa urutan tombol berikutnya adalah ds-0 → d1-8 → ds-1 → ds-2 → d1-0, lalu publish.
+
+### Task 2–6: Tulis materi mengikuti jalur belajar
+
+Kerjakan topik sesuai urutan `PATH`, tahap demi tahap. Satu task per kelompok:
+- **Task 2:** Agentic loop + Desain tool (d1-1, d1-2, d2-0 … d2-3, d1-9)
+- **Task 3:** Prompt & output terstruktur (D4, 8 topik)
+- **Task 4:** Multi-agent + MCP (d1-3 … d1-7, d2-4, d2-5)
+- **Task 5:** Claude Code (d2-6, D3)
+- **Task 6:** Context & reliability (D5)
+
+Ini menggantikan urutan per domain yang sebelumnya. Aturan menulis dari spec berlaku: sebuah topik hanya memakai istilah dari topik sebelumnya di jalur.
 
 **Files:** Create `cca-f/topik/<dN>/<nn>-<slug>.md` per topik. `nn` mengikuti urutan topik di peta (01 dan seterusnya). Regenerate `cca-f/topik.js`.
 

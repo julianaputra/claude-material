@@ -2,7 +2,7 @@
 
 Persiapan ujian **Claude Certified Architect – Foundations**. Kode resminya **CCAR-F**, tapi lebih dikenal sebagai CCA-F. Ujian ini menguji penilaian arsitektur saat membangun sistem produksi dengan Claude API, Claude Agent SDK, Claude Code, dan Model Context Protocol (MCP).
 
-**Mind map interaktif:** buka [`mindmap.html`](mindmap.html) di browser, atau versi online di <https://claude.ai/artifact/PEN4LE9SV2kSVUgj7ESLWL>. Isinya 46 topik dengan penjelasan, jebakan ujian, dan contoh kode.
+**Mind map interaktif:** buka [`mindmap.html`](mindmap.html) di browser, atau versi online di <https://claude.ai/artifact/PEN4LE9SV2kSVUgj7ESLWL>. Isinya 49 topik (46 topik domain dan skenario, ditambah 3 topik dasar di cabang "Mulai di sini"). Belajarlah mengikuti **jalur belajar** di panel "Ringkasan & cara pakai": topik diurutkan berdasarkan prasyarat, jadi setiap topik hanya memakai istilah yang sudah dijelaskan sebelumnya.
 
 ## Materi per topik
 

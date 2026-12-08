@@ -1,13 +1,13 @@
 ---
 id: d1-0
-related: [d1-1, d1-2]
+related: [ds-1, d1-1]
 ---
 
 # Agentic loop
 
 ## Why This Matters
 
-Agentic loop adalah mesin di balik setiap agent yang dibangun dengan Claude. Domain 1 berbobot 27%, bobot terbesar di ujian, dan hampir semua skenario (agent support, sistem riset multi-agent, alat produktivitas developer) berdiri di atas loop ini. Kalau loop-nya salah, misalnya berhenti terlalu cepat, berputar tanpa akhir, atau lupa mengembalikan hasil tool, agent akan terlihat "bodoh" padahal modelnya baik-baik saja.
+Di topik Agent vs. chatbot biasa, agent didefinisikan sebagai sistem di mana Claude memanggil tool berulang-ulang sampai tugas selesai. Agentic loop adalah kode yang menjalankan perulangan itu, yaitu mesin di balik setiap agent. Domain 1 berbobot 27%, bobot terbesar di ujian, dan hampir semua skenario (agent support, sistem riset multi-agent, alat produktivitas developer) berdiri di atas loop ini. Kalau loop-nya salah, misalnya berhenti terlalu cepat, berputar tanpa akhir, atau lupa mengembalikan hasil tool, agent akan terlihat "bodoh" padahal modelnya baik-baik saja.
 
 ## Core Concepts
 
@@ -21,7 +21,7 @@ Agentic loop adalah mesin di balik setiap agent yang dibangun dengan Claude. Dom
 
 ### Siklus loop: minta, jalankan, kembalikan
 
-**Agentic loop** adalah perulangan di kodemu: kirim riwayat ke Claude, baca responsnya, dan kalau Claude meminta tool, jalankan tool itu lalu kirim hasilnya kembali. Claude tidak menjalankan tool sendiri. Claude hanya meminta, kodemu yang mengeksekusi.
+**Agentic loop** adalah perulangan di kodemu yang mengulang satu putaran tool (dari topik Apa itu tool) sebanyak yang dibutuhkan: kirim riwayat ke Claude, baca responsnya, dan kalau Claude meminta tool, jalankan tool itu lalu kirim hasilnya kembali.
 
 - Permintaan tool muncul sebagai blok `tool_use` berisi nama tool, input, dan `id`
 - Kodemu menambahkan dua pesan ke riwayat: respons `assistant` apa adanya, lalu pesan `user` berisi blok `tool_result` dengan `tool_use_id` yang sama

@@ -37,6 +37,27 @@ Tambahan yang dipertahankan dari versi sekarang: kotak **Jebakan ujian**. Kotak 
   - centang "Sudah paham"
 - Cabang "6 Skenario Ujian" juga memakai format ini. Worked examples-nya berupa soal bergaya ujian beserta pembahasan.
 
+## Jalur belajar berurutan (revisi 2026-12-08)
+Pengguna menemukan bahwa topik "Agentic loop" (D1) memakai istilah *tool* yang baru dijelaskan di D2. Peta dikelompokkan per domain ujian, bukan per urutan belajar. Karena itu ada tiga perubahan:
+- **Cabang baru "Mulai di sini"** (id `ds`) dengan tiga topik dasar: *Dasar Claude API*, *Apa itu tool*, dan *Agent vs. chatbot biasa*. Cabang ini bukan domain ujian, melainkan fondasi untuk semua domain. Ditampilkan paling atas, dengan garis putus-putus dan tanpa bobot.
+- **Jalur belajar**: daftar berurutan berisi 49 topik, dikelompokkan dalam tahap-tahap:
+  1. Dasar
+  2. Agentic loop
+  3. Desain tool
+  4. Prompt & output terstruktur
+  5. Multi-agent
+  6. MCP
+  7. Claude Code
+  8. Context & reliability
+  9. Skenario
+
+  Peta tetap dikelompokkan per domain. Tombol sebelum/berikutnya mengikuti jalur, panel menampilkan "Tahap X · Topik N dari 49", dan panel ringkasan menampilkan daftar tahap.
+- **Dua tampilan peta (revisi 2026-12-08):** di atas peta ada tombol "Per jalur belajar" / "Per domain".
+  - Tampilan jalur menampilkan 9 cabang sesuai tahap. Topik diberi nomor urut, dan warnanya mengikuti domain asalnya.
+  - Tampilan domain adalah tampilan yang sudah ada.
+  - Pilihan terakhir diingat di browser. Tampilan default adalah jalur belajar.
+- **Aturan menulis:** sebuah topik hanya memakai istilah yang sudah dijelaskan di topik sebelumnya dalam jalur. Kalau terpaksa memakai istilah baru, istilah itu dijelaskan dalam satu kalimat di tempat.
+
 ## Format file markdown
 Setiap file memakai frontmatter `id` (id topik di peta, misalnya `d1-0`) dan `related` (1–2 id), lalu bagian-bagian berikut:
 - `# Judul`
