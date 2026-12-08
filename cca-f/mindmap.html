@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta Belajar CCA-F</title>
+<meta name="claude:search" content="Mind map interaktif untuk belajar ujian Claude Certified Architect – Foundations (CCA-F). Lima domain ujian, enam skenario, dan strategi ujian digambar sebagai cabang berwarna yang tebalnya sesuai bobot; klik topik untuk penjelasan Bahasa Indonesia, jebakan ujian, dan contoh kode. Bisa dicari dan dicentang sebagai progres belajar, mirip peta pikiran atau study map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study aid: calm, clear, a little bold
+   IDEA a revision mind map drawn on a study desk: one trunk, coloured branches, topic twigs
+   PICTURE the map itself; branch thickness = exam weight, filled dots = topics understood
+   COLOUR ice ground, deep ink, one colour per domain with hot pink leading the heaviest domain
+   TYPE Space Grotesk for titles and nodes, Inter for reading text
+   LAYOUT laptop: map left, sticky explanation panel right; under 1100px the panel becomes a bottom sheet; phone: outline list */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mute:light-dark(#3a5966,#9dbac4);--panel:light-dark(#ffffff,#0c3040);--line:light-dark(#b5d3dd,#1f4b5b);--on:light-dark(#ffffff,#06222e);--pink:#ff2e7e;
+--c1:light-dark(#d81b5c,#ff5c95);--c2:light-dark(#0a7684,#3cc6d6);--c3:light-dark(#5537d0,#a897ff);--c4:light-dark(#b45300,#ffa452);--c5:light-dark(#0a5ca3,#66b8ff);--c6:light-dark(#46636e,#a3bec8);--c7:light-dark(#06222e,#dff1f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px) 0}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px);text-wrap:balance}
+.lede{margin:8px 0 0;color:var(--mute);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
+.facts b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px;margin-right:4px;white-space:nowrap}
+.weights{display:flex;gap:3px;margin-top:18px;height:30px;border-radius:8px;overflow:hidden}
+.weights span{display:flex;align-items:center;padding:0 10px;color:var(--on);font:600 13px "Space Grotesk",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.wcap{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.tools input{font:16px Inter,system-ui,sans-serif;height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:min(320px,100%)}
+.tools input:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button{font:500 15px Inter,system-ui,sans-serif;color:inherit;cursor:pointer}
+.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent}
+.btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.tot{margin-left:auto;font-size:15px;color:var(--mute)}
+.tot b{color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px}
+.main{display:grid;gap:24px;padding:18px max(4vw,16px) 28px}
+.map{overflow-x:auto;min-height:420px}
+.map svg{display:block}
+.map text{font-family:Inter,system-ui,sans-serif;font-size:14px;fill:var(--ink)}
+.map .ed{fill:none;stroke-width:2;stroke-linecap:round}
+.map .hit{fill:transparent}
+.map .lf{cursor:pointer;outline:none}
+.map .lf:hover .hit{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
+.map .lf:focus-visible .hit,.map .br:focus-visible rect,.map .rt:focus-visible rect{stroke:var(--pink);stroke-width:3}
+.map .lf.on text{font-weight:600}
+.map .ck{font-weight:600}
+.map .br,.map .rt{cursor:pointer;outline:none}
+.map .br:hover rect{filter:brightness(1.08)}
+.map .bt{font:600 14px "Space Grotesk",system-ui,sans-serif;fill:var(--on)}
+.map .bs{font-size:12.5px;fill:var(--on);opacity:.88}
+.map .rt rect{fill:var(--ink)}
+.map .r1{font:600 22px "Space Grotesk",system-ui,sans-serif;fill:var(--bg)}
+.map .r2{font-size:12.5px;fill:var(--bg)}
+.dim{opacity:.22}
+.ob{margin-bottom:10px}
+.obh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;min-height:52px;padding:8px 14px;border:0;border-radius:12px;background:var(--k);color:var(--on)}
+.obh .obn{font:600 16px "Space Grotesk",system-ui,sans-serif}
+.obh .obs{grid-column:2;font-size:13px;opacity:.9}
+.obh .chev{grid-row:1/3;grid-column:3;font:600 20px "Space Grotesk",system-ui,sans-serif}
+.obh .dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--on)}
+.obl{display:grid;padding:4px 0 4px 18px;border-left:2px solid var(--k);margin-left:18px}
+.obi{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px}
+.obi .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
+.obi .dot.f{background:var(--k)}
+.obi.on{background:color-mix(in srgb,var(--k) 20%,transparent);font-weight:600}
+.rootbtn{width:100%;min-height:52px;margin-bottom:12px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:600 16px "Space Grotesk",system-ui,sans-serif}
+#panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 26px}
+#panel h2{font-size:clamp(24px,3vw,30px);margin:6px 0 12px}
+#panel h3{font-size:16px;margin:18px 0 6px}
+#panel p{margin:0 0 10px}
+#panel ul,#panel ol{margin:0 0 10px;padding-left:20px}
+#panel li{margin-bottom:5px}
+#panel code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.crumb{border:0;background:none;padding:4px 0;font:600 14px "Space Grotesk",system-ui,sans-serif;color:var(--k);min-height:32px}
+.trap{margin:14px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pink) 13%,transparent)}
+.trap b{display:block;font:600 14px "Space Grotesk",system-ui,sans-serif;color:light-dark(#b8004a,#ff7aa9);margin-bottom:2px}
+.codebox{position:relative;margin:14px 0}
+.codebox pre{margin:0;overflow-x:auto;padding:42px 14px 14px;border-radius:10px;background:light-dark(#06222e,#021118);color:#dff1f7;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.copy{position:absolute;top:6px;right:6px;height:32px;padding:0 10px;border-radius:7px;border:1px solid #2e5868;background:#0c3040;color:#dff1f7;font-size:13px}
+.done{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:500;cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--pink)}
+.nav{display:flex;gap:10px;margin-top:12px}
+.nav .btn{flex:1;font-size:14px}
+.lk{display:grid;gap:4px;padding-left:0!important;list-style:none}
+.lk a{color:var(--ink);text-underline-offset:3px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 6px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:500}
+.leafs{display:grid;gap:2px;padding:0!important;list-style:none}
+.leafs button{width:100%;text-align:left;border:0;background:none;min-height:40px;padding:6px 8px;border-radius:8px;display:flex;gap:10px;align-items:center}
+.leafs button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.leafs .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
+.leafs .dot.f{background:var(--k)}
+.x{position:sticky;top:0;float:right;width:44px;height:44px;margin:-10px -10px 0 0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:22px}
+footer{padding:8px max(4vw,16px) 40px;font-size:13.5px;color:var(--mute)}
+footer a{color:inherit}
+@media(min-width:1100px){.main{grid-template-columns:minmax(0,1fr) 400px;align-items:start}#panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.x{display:none}}
+@media(max-width:1099px){#panel{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:72vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s}body.sheet #panel{transform:none;visibility:visible}}
+@media(max-width:600px){.weights span{padding:0 6px;font-size:12px}.tot{margin-left:0;width:100%}.facts b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Peta Belajar CCA-F</h1>
+  <p class="lede">Claude Certified Architect – Foundations (kode resmi CCAR-F). Klik cabang untuk membuka atau menutupnya, klik topik untuk membaca penjelasan dan jebakan ujiannya.</p>
+  <ul class="facts">
+    <li><b>60</b>soal</li><li><b>120</b>menit</li><li><b>720</b>skor lulus (skala 100–1000)</li><li><b>4 dari 6</b>skenario, acak</li><li><b>$125</b>per percobaan</li>
+  </ul>
+  <div class="weights" id="weights" aria-label="Bobot domain ujian"></div>
+  <p class="wcap">Bobot tiap domain. Tebal cabang di peta mengikuti angka ini.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Cari topik, mis. hooks" aria-label="Cari topik">
+    <button class="btn" id="openAll">Buka semua</button>
+    <button class="btn" id="closeAll">Tutup semua</button>
+    <button class="btn" id="overview">Ringkasan & cara pakai</button>
+    <span class="tot" id="tot"></span>
+  </div>
+</header>
+<main class="main">
+  <div class="map" id="map"></div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<footer>
+  Ringkasan tidak resmi, disusun dari <a href="https://github.com/preporato/claude-certification-guide/blob/main/cca-f/guide.md">panduan Preporato</a> dan <a href="https://github.com/paullarionov/claude-certified-architect">panduan paullarionov</a> (keadaan per November 2026). Acuan utama tetap <a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification">exam guide resmi Anthropic</a>. Centang progres hanya tersimpan di browser ini.
+</footer>
+<script>
+{
+const B=[
+{id:'d1',c:'c1',short:'Arsitektur Agentic',full:'Domain 1 · Agentic Architecture & Orchestration',w:27,q:16,
+know:"Agentic loop dan `stop_reason`; aturan hub-and-spoke; paralel vs sekuensial vs hybrid; dekomposisi tetap vs dinamis; state machine; `--resume` vs `fork_session`; token budget (peringatan ~80%, hard stop di kode).",
+can:"Merancang loop yang berhenti karena sinyal semantik, bukan batas iterasi; menentukan konteks minimum untuk subagent; memilih paralel atau sekuensial dari ketergantungan data; mengenali dekomposisi berlebihan; menaruh token budget di luar kendali model.",
+anti:"Mem-parsing teks untuk tahu kapan berhenti; batas iterasi sebagai penghenti utama; membagikan seluruh konteks koordinator ke subagent; few-shot untuk memaksa urutan tool; satu kegagalan subagent menjalar ke semua.",
+L:[
+{t:'Agentic loop',d:"API Claude bersifat stateless: Claude tidak ingat apa pun di antara panggilan. Riwayat `messages` yang kamu kirim itulah ingatannya, termasuk setiap hasil tool. Loop agent: panggil API, kalau Claude minta tool maka jalankan tool-nya dan tambahkan hasilnya ke riwayat, lalu panggil lagi sampai Claude menyatakan selesai.",trap:"Mendeteksi 'selesai' dengan mencari kata seperti \"I'm done\" di teks jawaban. Batas iterasi (mis. maksimal 10 putaran) hanya jaring pengaman, bukan cara utama berhenti.",code:`while True:
+    resp = client.messages.create(model=..., max_tokens=4096,
+                                  messages=messages, tools=tools)
+    if resp.stop_reason == "end_turn":
+        break                      # tugas selesai
+    if resp.stop_reason == "tool_use":
+        result = execute_tool(resp.content)
+        messages.append({"role": "assistant", "content": resp.content})
+        messages.append({"role": "user", "content": result})`},
+{t:'stop_reason',d:"Setiap respons membawa `stop_reason`, kontrak antara Claude dan kodemu. Kodemu harus bercabang berdasarkan nilainya:",pts:["`end_turn`: selesai, hentikan loop","`tool_use`: jalankan tool, lanjutkan loop","`max_tokens`: jawaban terpotong, jangan dianggap lengkap","`refusal`: Claude menolak, tangani terpisah","`stop_sequence` dan `pause_turn` (tool sisi server seperti web search berhenti sejenak; kirim balik apa adanya)"],trap:"`response.content[0].text` tanpa memeriksa `stop_reason`. Aman di demo, gagal di produksi saat output terpotong, ditolak, atau ada blok thinking di depan."},
+{t:'Token budget',d:"Loop panjang butuh anggaran token yang ditegakkan dari luar model. Jumlahkan `usage.input_tokens + output_tokens` dari tiap respons (ingat: riwayat makin panjang, panggilan berikutnya makin mahal). Di ~80% sisipkan pesan agar Claude merangkum dan menutup (soft warning). Di 100% putus loop lewat kode (hard stop).",trap:"Mengandalkan Claude untuk berhenti sendiri saat anggaran habis."},
+{t:'Hub-and-spoke',d:"Arsitektur multi-agent utama di ujian. Satu koordinator (hub) mengatur semua komunikasi; subagent (spoke) tidak pernah bicara langsung satu sama lain.",pts:["Subagent punya jendela konteks terisolasi: tidak mewarisi riwayat koordinator","Semua yang dibutuhkan subagent harus dikirim eksplisit di prompt-nya","Kegagalan terisolasi: satu subagent crash tidak menjatuhkan yang lain","Cocok untuk pekerjaan multi-domain; tugas sederhana satu domain cukup satu agent"],trap:"Mengirim seluruh konteks koordinator ke setiap subagent. Jawaban yang benar hampir selalu: konteks minimum yang benar-benar dibutuhkan."},
+{t:'Subagent & tool Task',d:"Di Agent SDK, koordinator memanggil subagent lewat tool `Task`, jadi `allowedTools` koordinator harus memuat \"Task\". Subagent yang baik punya satu tanggung jawab, 4-5 tool yang relevan, kontrak input/output yang jelas, timeout, dan format hasil yang seragam supaya mudah digabung.",trap:"Prompt subagent yang mengandalkan konteks yang 'pasti sudah dia tahu'. Subagent hanya tahu isi prompt-nya."},
+{t:'Paralel, sekuensial, hybrid',d:"Pilih dari ketergantungan data.",pts:["Sekuensial: langkah N butuh output langkah sebelumnya (riset → analisis → rekomendasi)","Paralel: tugas saling lepas (scan 5 repo sekaligus); koordinator memanggil beberapa `Task` dalam satu respons","Hybrid: scan paralel → gabung berurutan → laporan akhir"],trap:"Menjalankan berurutan tugas yang sebenarnya independen, atau memparalelkan tugas yang saling bergantung."},
+{t:'Dekomposisi tugas',d:"Pipeline tetap (prompt chaining): urutan tahap sudah ditentukan; mudah diprediksi dan diuji, cocok kalau alurnya sudah diketahui. Dekomposisi dinamis: koordinator merencanakan subtugas saat berjalan berdasarkan temuannya; cocok untuk investigasi terbuka, tapi lebih boros token dan butuh anggaran ketat.",trap:"Over-decomposition: memecah pekerjaan kecil ke banyak subagent hanya menambah overhead tanpa manfaat isolasi."},
+{t:'State machine & sesi',d:"Alur kerja kompleks bisa dimodelkan sebagai state machine (planning, executing, waiting_for_tool, reviewing, escalating, complete, failed). Transisi digerakkan oleh `stop_reason`, hasil tool, dan hasil validasi. Simpan state-nya agar bisa lanjut setelah crash.",pts:["`--resume <sesi>`: melanjutkan sesi yang sama dengan riwayat utuh","`fork_session`: cabang independen dari titik yang sama; perubahan di cabang tidak kembali ke sesi asal"]},
+{t:'Gerbang terprogram',d:"Hook di Agent SDK menegakkan aturan bisnis secara pasti. Contoh: hook PreToolUse menolak `process_refund` di atas $500 dan mengarahkan ke eskalasi; hook PostToolUse menormalkan format tanggal dari berbagai tool MCP sebelum masuk ke konteks.",trap:"Menulis \"jangan pernah refund di atas $500\" di system prompt. Prompt itu probabilistik; aturan yang WAJIB berlaku butuh gerbang di kode."}
+]},
+{id:'d2',c:'c2',short:'Tool Design & MCP',full:'Domain 2 · Tool Design & MCP Integration',w:18,q:11,
+know:"Deskripsi tool sebagai mekanisme routing; sweet spot 4-5 tool (menurun di sekitar 18+); tiga nilai `tool_choice`; taksonomi error `isRetryable`; `.mcp.json` vs `~/.claude.json`; ekspansi `${ENV_VAR}`; MCP tools vs resources vs prompts; fungsi built-in tools.",
+can:"Menulis deskripsi tool lengkap; mengklasifikasi error retryable atau tidak; merancang respons error terstruktur dengan hasil parsial; membedakan gagal akses dari hasil kosong; memilih tipe kapabilitas MCP yang tepat.",
+anti:"Mengandalkan nama tool untuk routing; satu agent dengan 18+ tool; secret mentah di config yang di-commit; pesan \"error occurred\" generik; hasil kosong dianggap sukses.",
+L:[
+{t:'Deskripsi tool = routing',d:"Claude memilih tool dengan membaca deskripsinya, bukan namanya. Deskripsi yang baik berisi:",pts:["Satu kalimat tujuan","Parameter: tipe, format, batasan","Batas: apa yang TIDAK dilakukan dan tool mana penggantinya","Satu atau dua contoh pemanggilan","Bentuk hasil kosong dan error"],trap:"Memperbaiki salah pilih tool dengan mengganti nama tool atau menambah petunjuk di system prompt. Perbaiki deskripsinya.",code:`{
+  "name": "search_customers",
+  "description": "Mencari pelanggan yang SUDAH ADA berdasarkan nama atau email. Untuk membuat pelanggan baru, gunakan create_customer. Mengembalikan {\\"matches\\": []} jika tidak ada hasil, {\\"error\\": \\"permission_denied\\"} jika tidak punya akses.",
+  "input_schema": {
+    "type": "object",
+    "properties": { "query": { "type": "string" } },
+    "required": ["query"]
+  }
+}`},
+{t:'Jumlah tool per agent',d:"4-5 tool per agent adalah rentang yang andal. Akurasi pemilihan menurun seiring bertambahnya tool, dan sekitar 18+ tool Claude mulai salah pilih. Butuh kemampuan lebih banyak? Pecah menjadi subagent dengan set tool masing-masing.",trap:"\"Everything agent\": semua tool dimuat ke satu agent."},
+{t:'tool_choice',d:"Mengatur apakah Claude wajib memanggil tool:",pts:["`auto`: boleh menjawab teks atau memanggil tool (default)","`any`: WAJIB memanggil salah satu tool","`{\"type\": \"tool\", \"name\": \"extract_data\"}`: WAJIB memanggil tool itu; cara klasik memaksa output terstruktur"],trap:"\"Tambahkan 'selalu jawab dalam JSON' ke system prompt\". Jawaban yang benar adalah mekanisme: tool dengan skema plus `tool_choice`, atau structured outputs (`strict: true`). Beberapa model terbaru menolak forced tool use, tapi prinsipnya tetap: format dijamin oleh mekanisme, bukan instruksi."},
+{t:'Error terstruktur',d:"Cara tool melaporkan kegagalan menentukan apakah agent bisa pulih. Kembalikan jenis error, apa yang dicoba, hasil parsial, dan alternatif. Di MCP, error tool ditandai flag `isError: true` pada hasilnya.",pts:["Transient (timeout, rate limit, layanan down): `isRetryable: true`","Validasi, logika bisnis, izin, not found: `isRetryable: false`","Bedakan \"tidak punya izin\" dari \"memang tidak ada hasil\""],trap:"Mengembalikan list kosong saat sebenarnya gagal akses. Agent mengira datanya memang tidak ada.",code:`{
+  "status": "partial_failure",
+  "completed": ["repo_scan", "dependency_check"],
+  "failed": {
+    "tool": "security_scan",
+    "error_type": "timeout",
+    "isRetryable": true,
+    "partial_results": "47 dari 120 file sudah discan",
+    "alternatives": ["Ulangi dengan cakupan lebih kecil"]
+  }
+}`},
+{t:'MCP: tools, resources, prompts',d:"MCP (Model Context Protocol) adalah protokol terbuka agar model bisa menemukan dan memakai tool serta data eksternal. Satu server MCP bisa menyediakan tiga jenis kapabilitas:",pts:["Tools: aksi yang dipanggil Claude (create_issue, search_documents)","Resources: data read-only yang bisa dijelajah (dokumen, skema database, daftar issue)","Prompts: template prompt siap pakai dari server"],trap:"Soal menggambarkan kebutuhan lalu bertanya primitif mana yang cocok. Kuncinya: aksi → tool, data → resource, instruksi yang dipakai ulang → prompt."},
+{t:'Konfigurasi & secret MCP',d:"`.mcp.json` di root proyek: lingkup proyek, di-commit, untuk server yang dipakai seluruh tim. `~/.claude.json`: lingkup user, tidak di-commit, untuk eksperimen pribadi. Secret dimasukkan lewat ekspansi `${ENV_VAR}` dan tidak pernah ditulis mentah.",trap:"Token asli ditulis langsung di `.mcp.json` yang di-commit.",code:`{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_TOKEN": "\${GITHUB_TOKEN}" }
+    }
+  }
+}`},
+{t:'Built-in tools',d:"Tool bawaan Claude Code dan Agent SDK:",pts:["Grep: mencari isi file (regex)","Glob: mencari path file (`**/*.ts`)","Read: membaca file (bisa rentang baris, gambar, PDF)","Edit: mengubah bagian tertentu; butuh teks jangkar yang unik","Write: membuat atau menimpa file","Bash: perintah shell"],trap:"Membaca file besar utuh ke konteks padahal Grep atau Glob bisa menemukan bagian yang relevan. Investigasi bertahap: cari, baca bagian itu, lalu edit."}
+]},
+{id:'d3',c:'c3',short:'Claude Code',full:'Domain 3 · Claude Code Configuration & Workflows',w:20,q:12,
+know:"Hirarki CLAUDE.md dan mana yang di-commit; jebakan standar tim di config user; `.claude/rules/` dengan `paths`; frontmatter skill (`context: fork`, `allowed-tools`, `argument-hint`); event hook dan sintaks `settings.json`; kapan memakai Plan Mode; flag headless.",
+can:"Menaruh aturan di level hirarki yang tepat; mengubah syarat \"Claude harus selalu/tidak boleh\" menjadi hook; membatasi tool sebuah skill; memilih Plan Mode atau eksekusi langsung; menyusun review CI yang non-interaktif dan hanya melaporkan temuan baru.",
+anti:"Standar tim di `~/.claude/CLAUDE.md`; instruksi CLAUDE.md padahal butuh hook; skill dengan tool tak terbatas; CI tanpa `-p`; review di sesi yang sama dengan pembuatan kode.",
+L:[
+{t:'Hirarki CLAUDE.md',d:"CLAUDE.md berisi instruksi yang otomatis dibaca Claude Code. Ada tiga level:",pts:["`~/.claude/CLAUDE.md`: pribadi, untuk semua proyek, tidak di-commit","`CLAUDE.md` atau `.claude/CLAUDE.md` di root proyek: untuk tim, di-commit","`subfolder/CLAUDE.md`: hanya dimuat saat bekerja di folder itu"],trap:"Developer menaruh standar tim di `~/.claude/CLAUDE.md` lalu heran rekan setim tidak mengikutinya. File level user tidak ikut ke repo."},
+{t:'CLAUDE.local.md & @import',d:"`CLAUDE.local.md` berisi instruksi pribadi khusus proyek ini (URL sandbox, data tes pilihanmu); dimuat bersama CLAUDE.md proyek dan dimasukkan ke `.gitignore`. Sintaks `@path/ke/file` di CLAUDE.md mengimpor file lain: relatif terhadap file pengimpor, maksimal 4 lapis, dan diabaikan di dalam code block.",pts:["Untuk tim: CLAUDE.md proyek (di-commit)","Pribadi di semua proyek: `~/.claude/CLAUDE.md`","Pribadi di proyek ini saja: `CLAUDE.local.md`"]},
+{t:'.claude/rules/ per path',d:"File aturan di `.claude/rules/` dengan daftar glob `paths:` di frontmatter. Aturan hanya dimuat saat Claude menyentuh file yang cocok, jadi konteks tetap ramping.",code:`---
+paths:
+  - "src/api/**/*.ts"
+---
+Semua endpoint API wajib memvalidasi input dengan skema zod.`},
+{t:'Skills & slash commands',d:"Skill adalah ekstensi berbasis prompt yang bisa dipakai ulang, dengan frontmatter YAML. Field yang sering diuji:",pts:["`context: fork`: dijalankan di subagent terisolasi, jadi output panjangnya tidak mengotori percakapan utama","`allowed-tools`: least privilege, hanya tool yang diperlukan","`argument-hint`: petunjuk argumen untuk pengguna"],trap:"Skill tanpa pembatasan tool.",code:`---
+name: review-security
+description: Review kode berfokus keamanan
+context: fork
+allowed-tools: [Read, Grep, Glob]
+argument-hint: "path file atau folder"
+---`},
+{t:'Hooks',d:"Hook menjalankan perintah shell di titik tertentu dalam siklus kerja Claude Code. Ini contoh utama penegakan terprogram. Exit 0 berarti izinkan, exit 2 berarti blokir (alasan lewat stderr atau JSON `permissionDecision`).",pts:["PreToolUse: sebelum tool jalan (memblokir perintah berbahaya)","PostToolUse: sesudah tool (linter, formatter)","UserPromptSubmit, Stop, SubagentStop, PreCompact, SessionStart/SessionEnd","Tidak ada event commit: \"tes wajib sebelum commit\" = PreToolUse pada Bash dengan `if` untuk git commit","Hook di `.claude/settings.json` proyek berlaku untuk tim; di `~/.claude/settings.json` hanya pribadi"],trap:"Kalau soal menyebut JAMIN, SELALU, atau TIDAK PERNAH, jawabannya hook, bukan instruksi di CLAUDE.md.",code:`{
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{ "type": "command", "command": "npx eslint --fix" }]
+    }]
+  }
+}`},
+{t:'Plan Mode vs langsung',d:"Di Plan Mode, Claude menyelidiki dan menyusun rencana dulu sebelum mengubah apa pun.",pts:["Plan Mode: perubahan multi-file, beberapa pendekatan arsitektur yang sama-sama masuk akal, codebase asing, refactor lintas modul","Eksekusi langsung: perbaikan satu file, stack trace yang jelas, tambahan kecil di file yang sudah dikenal, typo"]},
+{t:'Perintah sesi',d:"Perintah yang mengatur konteks dan memori sesi Claude Code:",pts:["`/compact`: merangkum riwayat untuk menghemat konteks. CLAUDE.md proyek dibaca ulang sehingga tetap berlaku; instruksi yang hanya diketik di chat bisa hilang","`/init`: membuat CLAUDE.md awal dari analisis codebase","`/memory`: membuka file memori untuk diedit","`/context`: melihat apa saja yang dimuat; langkah pertama saat Claude mengabaikan instruksi"],trap:"Aturan permanen yang hanya diketik di chat. Simpan di file."},
+{t:'CI/CD (headless)',d:"Menjalankan Claude Code di pipeline tanpa interaksi:",pts:["`-p` / `--print`: mode non-interaktif; tanpanya pipeline menggantung menunggu input","`--output-format json`: output yang bisa diparse mesin","`--tools \"Read,Grep,Glob\"`: membatasi tool yang tersedia","`--allowedTools`: menyetujui tool di muka agar tidak ada prompt izin (berbeda dari `--tools`)","Sertakan temuan sebelumnya di prompt agar review ulang hanya melaporkan yang baru"],trap:"Review oleh sesi yang sama yang menulis kodenya. Sesi itu bias menyetujui; pakai sesi review terpisah.",code:`claude -p "Review PR ini untuk masalah keamanan" \\
+  --output-format json --tools "Read,Grep,Glob"`}
+]},
+{id:'d4',c:'c4',short:'Prompt & Structured Output',full:'Domain 4 · Prompt Engineering & Structured Output',w:20,q:12,
+know:"Kriteria eksplisit yang bisa diuji; batas few-shot (format dan penalaran ya, kepatuhan tidak); prompt chaining; skema dengan nullable, \"unclear\", dan \"other\"; isi prompt retry; error eksekusi vs celah informasi; Batch vs real-time; review multi-instance.",
+can:"Menulis ulang instruksi samar jadi kriteria terukur; menyusun 2-4 contoh few-shot termasuk contoh negatif; merancang skema yang tahan data hilang dan ambigu; menyusun prompt retry; memilih Batch atau real-time dengan tepat.",
+anti:"\"Be conservative/thorough\" sebagai instruksi; few-shot untuk urutan; retry untuk memunculkan data yang tidak ada; Batch untuk pengguna yang sedang menunggu; JSON hanya lewat prompt; enum tanpa nilai cadangan.",
+L:[
+{t:'Kriteria eksplisit',d:"\"Be conservative\" tidak mengurangi false positive dan \"be thorough\" tidak menambah cakupan. Instruksi yang bekerja menyebut kriteria yang bisa diverifikasi, misalnya \"Hanya tandai masalah severity high ke atas yang berdampak langsung pada keamanan.\" Urutan system prompt: peran, kriteria bernomor, batas (\"JANGAN sarankan perubahan gaya\"), lalu format output.",trap:"Pilihan jawaban yang hanya menambah kata sifat ke prompt."},
+{t:'Few-shot',d:"Gunakan 2-4 contoh terarah yang menunjukkan format dan cara bernalar, termasuk minimal satu contoh yang TIDAK boleh ditandai dan satu kasus tepi.",trap:"Few-shot untuk memaksa urutan pemanggilan tool atau kepatuhan. Contoh itu probabilistik; urutan wajib ditegakkan lewat hook, gerbang, atau orkestrasi."},
+{t:'Prompt chaining',d:"Pecah pekerjaan kompleks menjadi rantai prompt yang masing-masing fokus pada satu tugas: ekstrak → validasi → perkaya → format. Tiap tahap punya instruksi dan validasinya sendiri, sehingga lebih andal dan lebih mudah di-debug daripada satu prompt raksasa."},
+{t:'Interview & self-correction',d:"Interview pattern: suruh Claude bertanya dulu (\"Sebelum menyusun rencana migrasi, ajukan maksimal 5 pertanyaan tentang batasan yang tidak bisa kamu simpulkan dari repo\"). Cocok saat kebutuhannya ada di kepala manusia. Self-correction: langkah terpisah yang memeriksa output terhadap kriteria eksplisit.",trap:"Menyisipkan \"double-check your work\" ke prompt awal. Pemeriksaan harus jadi langkah terpisah dengan kriteria yang disebut jelas."},
+{t:'Desain skema',d:"Paksa ekstraksi lewat skema, dan rancang skemanya untuk dunia nyata: setiap field butuh jalan keluar \"tidak tahu\".",pts:["Field nullable untuk data yang mungkin tidak ada di sumber","Nilai enum `\"unclear\"` untuk yang benar-benar ambigu","`\"other\"` plus string detail untuk kategori di luar daftar"],trap:"Field wajib dan non-nullable untuk informasi yang kadang tidak ada. Validasi pasti gagal dan retry tidak akan menolong.",code:`"revenue":         { "type": ["number", "null"] },
+"category":        { "enum": ["invoice", "receipt", "contract", "other"] },
+"category_detail": { "type": ["string", "null"] }`},
+{t:'Validasi & retry',d:"Saat output gagal validasi, prompt retry membawa tiga hal: dokumen asli, output yang gagal, dan pesan error validasi yang spesifik, dengan instruksi memperbaiki error itu saja.",pts:["Error sintaks (JSON rusak, field hilang, tipe salah): hilang dengan skema","Error semantik (nilai salah, halusinasi, salah klasifikasi): hanya tertangkap lewat evaluasi atau review manusia"],trap:"Retry memperbaiki error eksekusi, bukan celah informasi. Kalau angkanya memang tidak ada di dokumen, retry berapa kali pun tidak akan memunculkannya."},
+{t:'Batch API',d:"Message Batches API untuk pekerjaan massal yang tidak ditunggu pengguna:",pts:["Biaya 50% lebih murah","Diproses hingga 24 jam, tanpa SLA latensi","Tidak bisa menjalankan loop tool di tengah request","`custom_id` per request untuk mencocokkan hasil","Cocok untuk laporan malam, audit mingguan, ekstraksi massal"],trap:"Jebakan dua arah: Batch untuk alur yang ditunggu pengguna (salah), atau membayar harga real-time untuk pekerjaan massal semalam (boros)."},
+{t:'Review multi-instance',d:"Review dalam konteks yang sama itu bias, karena model masih membawa penalaran yang menghasilkan output tersebut. Pakai instance independen yang hanya melihat hasilnya. Untuk kode: satu pass per file (masalah lokal) ditambah pass integrasi lintas file (masalah sistemik)."}
+]},
+{id:'d5',c:'c5',short:'Context & Reliability',full:'Domain 5 · Context Management & Reliability',w:15,q:9,
+know:"Lost-in-the-middle dan mitigasinya; trimming, ringkasan progresif, blok fakta kunci, scratchpad, offloading ke subagent; tanda degradasi; pemicu dan bukan-pemicu eskalasi; recovery berbasis manifest; idempotensi, circuit breaker, graceful degradation; provenance; stratified sampling.",
+can:"Menyusun ulang prompt agar fakta penting di depan; mendeteksi degradasi dari perilaku model; menulis kebijakan eskalasi; merancang manifest checkpoint; menampilkan kualitas per strata yang tersembunyi di angka rata-rata.",
+anti:"\"Perbesar context window\" untuk masalah atensi; tidak menyimpan state di alur panjang; akurasi agregat tanpa stratifikasi; membuang hasil parsial; diam-diam memilih satu sumber saat sumber bertentangan.",
+L:[
+{t:'Lost-in-the-middle',d:"Model memperhatikan awal dan akhir konteks dengan baik, tapi kurang memperhatikan bagian tengah. Taruh informasi kritis di awal (atau akhir): misalnya blok CASE FACTS di paling atas, lalu tugas, lalu materi pendukung.",trap:"\"Perbesar context window\" bukan solusi masalah atensi. Susun ulang atau pecah menjadi beberapa pass terfokus."},
+{t:'Konteks tetap ramping',d:"Cara menjaga konteks tidak membengkak dan tetap fokus:",pts:["Trim output tool ke field yang dibutuhkan langkah berikutnya","Buang pesan seremonial seperti \"file saved successfully\"","Ringkasan progresif setiap N pemanggilan tool","Blok fakta kunci (nama, angka, tanggal, keputusan) di atas prompt","File scratchpad di luar konteks, dibaca ulang secara selektif","Offload ke subagent: 10 file menjadi 10 konteks terfokus yang mengembalikan ringkasan"]},
+{t:'Tanda degradasi konteks',d:"Gejala model mulai kehilangan benang:",pts:["Jawaban tidak konsisten untuk pertanyaan yang sama dalam satu sesi","Menyebut \"pola umum\" alih-alih temuan spesifik dari percakapan ini","Menjalankan ulang tool yang hasilnya sudah ada di riwayat","Mengutip informasi yang tidak pernah diberikan"],trap:"Perbaikannya adalah scratchpad, offload ke subagent, dan compaction yang menjaga hal penting, bukan model atau jendela yang lebih besar."},
+{t:'Eskalasi ke manusia',d:"Kompleksitas adalah tugas agent; ambiguitas adalah tugas manusia.",pts:["Eskalasi jika: pelanggan minta manusia secara eksplisit; kebijakan ambigu; tidak ada kemajuan setelah beberapa percobaan; aksi tidak bisa dibatalkan (hapus, refund di atas batas); sumber bertentangan","BUKAN alasan eskalasi: pelanggan terdengar frustrasi (sentimen); skor kepercayaan diri model rendah; tugasnya rumit tapi kebijakannya jelas","Handoff terstruktur: alasan, ringkasan, apa yang sudah dicoba, pertanyaan yang menghambat"],trap:"Eskalasi berdasarkan confidence score yang dilaporkan model sendiri. Skor itu tidak terkalibrasi; gunakan ambang dan aturan deterministik."},
+{t:'Crash recovery',d:"Agent yang berjalan lama menyimpan checkpoint ke file manifest: langkah selesai, langkah tertunda, hasil antara, dan timestamp. Saat restart, manifest dimuat ke prompt baru dan pekerjaan dilanjutkan dari checkpoint.",pts:["Idempotensi: tool aman diulang tanpa efek ganda","Circuit breaker: setelah N kegagalan beruntun, berhenti mencoba, pakai fallback, reset setelah jeda","Graceful degradation: tool non-kritis gagal maka hasil dipersempit dan diberi catatan, alur tidak dibatalkan"]},
+{t:'Coverage & provenance',d:"Coverage annotation: laporan wajib menyebut apa yang direview, apa yang dilewati beserta alasannya, dan cakupannya (\"3 dari 4 file\"). Tanpa itu, \"tidak ada masalah\" tidak bisa dibedakan dari \"tidak ada masalah di 60% yang sempat diperiksa\". Provenance: setiap klaim dipetakan ke sumbernya (URL, dokumen, kutipan, tanggal).",trap:"Saat sumber bertentangan, diam-diam memilih salah satu. Yang benar: tampilkan kedua nilai dengan atribusinya masing-masing."},
+{t:'Stratified sampling',d:"Akurasi agregat 97% bisa menyembunyikan kegagalan total pada jenis dokumen yang jarang. Ambil sampel per jenis dokumen DAN per field, pasang ambang per strata, dan arahkan ekstraksi yang meragukan ke review manusia.",trap:"\"Akurasi 97% membuktikan sistemnya bekerja.\""}
+]},
+{id:'sc',c:'c6',short:'6 Skenario Ujian',full:'Skenario produksi: 4 dari 6 keluar acak',w:0,
+know:"Setiap sesi ujian memuat 4 dari 6 skenario ini secara acak, jadi siapkan semuanya. Tiap skenario memberi konteks sistem produksi, lalu diikuti beberapa soal.",
+L:[
+{t:'Customer Support Agent',d:"Agent berbasis Agent SDK menangani retur, sengketa tagihan, dan masalah akun lewat tool MCP (`get_customer`, `lookup_order`, `process_refund`, `escalate_to_human`), dengan target 80%+ selesai di kontak pertama. Domain utama: 1, 2, 5.",trap:"Aturan eskalasi (ambiguitas ya, sentimen tidak), gerbang terprogram sebelum refund, error tool terstruktur, handoff terstruktur."},
+{t:'Code Generation',d:"Tim memakai Claude Code untuk membuat kode, refactor, debug, dan dokumentasi, dengan slash command kustom dan konfigurasi CLAUDE.md. Domain utama: 3, 5.",trap:"Hirarki CLAUDE.md, rules per path, skills dan commands, Plan Mode vs eksekusi langsung, `--resume` dan `fork_session`."},
+{t:'Multi-Agent Research',d:"Koordinator mendelegasikan ke subagent yang mencari di web, menganalisis dokumen, menyintesis temuan, dan menulis laporan bersitasi. Domain utama: 1, 2, 5.",trap:"Aturan hub-and-spoke, konteks eksplisit, `Task` paralel, kegagalan parsial, provenance dan sumber yang bertentangan."},
+{t:'Developer Productivity',d:"Tool berbasis Agent SDK untuk menjelajah codebase asing, menjelaskan sistem lama, membuat boilerplate, dan mengotomasi pekerjaan rutin dengan built-in tools serta server MCP. Domain utama: 2, 3, 1.",trap:"Memilih built-in tool yang tepat, investigasi bertahap, scope dan secret MCP, pembatasan tool."},
+{t:'Claude Code untuk CI',d:"Claude Code di pipeline CI/CD: review kode, membuat tes, dan berkomentar di PR. Feedback harus actionable dan minim false positive. Domain utama: 3, 4.",trap:"`-p` dan flag output, hooks, kriteria review eksplisit, sesi review independen, Batch vs real-time."},
+{t:'Structured Data Extraction',d:"Mengekstrak data dari dokumen tak terstruktur, memvalidasinya dengan JSON schema, lalu mengirimnya ke sistem hilir. Domain utama: 4, 5.",trap:"Skema dengan nullable dan \"unclear\", `tool_use` dengan skema dan `tool_choice`, loop validasi-retry, Batch API, stratified sampling."}
+]},
+{id:'st',c:'c7',short:'Strategi Ujian',full:'Strategi dan pola pikir ujian',w:0,
+know:"Aturan emas, model mental, dan anti-pattern yang muncul berulang di semua domain. Kuasai ini dulu: banyak soal terjawab hanya dengan mengenali polanya.",
+L:[
+{t:'Aturan emas',d:"Penegakan terprogram mengalahkan instruksi di prompt. Kalau ada pilihan mekanisme (hook, gerbang, validasi skema, loop retry, hard stop) dan pilihan instruksi, mekanisme yang menang. Prompt itu probabilistik; mekanisme itu deterministik.",trap:"Kalau sebuah perilaku HARUS SELALU terjadi, jawabannya tidak pernah \"tambahkan ke system prompt\"."},
+{t:'5 model mental',d:"Lima pertanyaan untuk menilai setiap pilihan jawaban:",pts:["Determinism: bisakah ini gagal diam-diam? Kalau ya, butuh penegakan terprogram","Isolation: apakah subagent butuh semua konteks ini? Pilih konteks minimum","Recovery: kalau gagal jam 3 pagi tanpa pengawasan, bisakah pulih? Pilih error terstruktur, hasil parsial, checkpoint","Attention budget: apakah info penting terkubur di tengah? Pilih pass terfokus","Calibration: apakah mengandalkan penilaian diri Claude? Ganti dengan validasi eksternal dan ambang deterministik"]},
+{t:'7 anti-pattern',d:"Pilihan jawaban yang hampir selalu salah, dan penggantinya:",pts:["Few-shot untuk urutan tool → hook atau gerbang","Confidence score untuk eskalasi → ambang deterministik","Batch API untuk alur yang ditunggu pengguna → real-time","Konteks lebih besar untuk masalah atensi → pass terfokus, fakta di depan","Hasil kosong diam-diam saat gagal → error terstruktur plus hasil parsial","Semua tool di satu agent → 4-5 tool per subagent","JSON hanya lewat prompt → skema yang ditegakkan plus validasi nilai"]},
+{t:'Pemilihan model',d:"Haiku: tercepat dan termurah, untuk tugas sederhana bervolume tinggi (klasifikasi, routing). Sonnet: seimbang, pilihan aman untuk beban produksi standar. Opus: paling mampu, untuk penalaran tersulit dan kerja agentic jangka panjang.",trap:"Soal menggambarkan beban produksi rutin tapi menawarkan model teratas. Biasanya Sonnet yang benar, karena disiplin biaya."},
+{t:'Strategi hari-H',d:"60 soal dalam 120 menit berarti rata-rata 2 menit per soal. Alokasikan sekitar 25 menit per skenario dan sisakan 15 menit terakhir untuk soal yang ditandai. Ganti jawaban hanya kalau yakin salah.",pts:["Cek berapa jawaban yang diminta (satu atau lebih)","Sebelum membaca opsi: domain apa yang diuji? Diminta pendekatan yang benar atau anti-pattern? Apakah aturan emas berlaku?","Waspadai frasa: \"update system prompt agar selalu…\", \"perbesar context window\", \"pakai confidence score\", \"tambah contoh few-shot\", \"akurasi 97% berarti berhasil\""]},
+{t:'Sumber belajar resmi',d:"Halaman ujian resmi memuat exam guide PDF (berisi contoh soal) dan pendaftaran lewat Pearson VUE. Practice exam resmi sudah dihentikan. Pendaftaran butuh email perusahaan anggota Claude Partner Network.",links:[["Halaman ujian di Partner Academy","https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification"],["Minta akses kursus","https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request"],["Kursus persiapan resmi","https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses"],["Dokumentasi Claude Developer Platform","https://platform.claude.com/docs"],["Dokumentasi Claude Code","https://code.claude.com/docs"],["Kursus: Claude Code in Action","https://anthropic.skilljar.com/claude-code-in-action"],["Kursus: Introduction to MCP","https://anthropic.skilljar.com/introduction-to-model-context-protocol"],["Kursus: Building with the Claude API","https://anthropic.skilljar.com/claude-with-the-anthropic-api"]]}
+]}
+];
+const ALL=[];
+B.forEach(b=>b.L.forEach((l,i)=>{l.id=b.id+'-'+i;l.b=b;ALL.push(l)}));
+const KEY='ccaf-map-v1';
+const st={done:{},closed:{d2:1,d3:1,d4:1,d5:1,sc:1,st:1}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s.done)st.done=s.done;if(s.closed)st.closed=s.closed}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
+const ctx=document.createElement('canvas').getContext('2d');
+const tw=(t,f)=>{ctx.font=f;return ctx.measureText(t).width};
+const FL='14px Inter, system-ui, sans-serif',FS='600 14px Inter, system-ui, sans-serif',FB='600 14px "Space Grotesk", system-ui, sans-serif',FX='12.5px Inter, system-ui, sans-serif';
+let q='',sel={type:'root'},lastW=-1;
+const hay=l=>(l.t+' '+(l.d||'')+' '+(l.pts||[]).join(' ')+' '+(l.trap||'')+' '+(l.code||'')).toLowerCase();
+const match=l=>!q||hay(l).includes(q);
+const bMatch=b=>!q||b.L.some(match);
+const isOpen=b=>q?bMatch(b):!st.closed[b.id];
+const doneN=b=>b.L.filter(l=>st.done[l.id]).length;
+const sub=b=>b.w?`${b.w}% · ~${b.q} soal · ${doneN(b)}/${b.L.length}`:`${doneN(b)}/${b.L.length} dipahami`;
+const map=document.getElementById('map'),panel=document.getElementById('panel');
+const byId=id=>ALL.find(l=>l.id===id);
+const bById=id=>B.find(b=>b.id===id);
+
+document.getElementById('weights').innerHTML=B.filter(b=>b.w).map((b,i)=>`<span style="flex:${b.w};background:var(--${b.c})" title="${esc(b.full)}">D${i+1} · ${b.w}%</span>`).join('');
+
+function drawSvg(W){
+  const ROW=30,GAP=18,PAD=20,RX=4,RW=112,RH=62,BX=RX+RW+44;
+  const bws=B.map(b=>Math.ceil(Math.max(tw(b.short,FB),tw(sub(b),FX)))+48);
+  const LX=BX+Math.max(...bws)+52;
+  let y=PAD;
+  B.forEach(b=>{
+    if(isOpen(b)){const ys=b.L.map(()=>{const v=y+ROW/2;y+=ROW;return v});b.ly=ys;b.y=(ys[0]+ys[ys.length-1])/2}
+    else{b.ly=null;b.y=y+22;y+=44}
+    y+=GAP;
+  });
+  const H=y-GAP+PAD;
+  const rootY=(B[0].y+B[B.length-1].y)/2;
+  const maxLeaf=Math.max(...ALL.map(l=>tw(l.t,FS)))+48;
+  const SW=Math.max(W,LX+maxLeaf);
+  let s=`<svg width="${SW}" height="${H}" viewBox="0 0 ${SW} ${H}" role="img" aria-label="Mind map CCA-F: lima domain ujian, enam skenario, dan strategi ujian">`;
+  B.forEach(b=>{
+    const sw=b.w?2+b.w*.34:3,x1=RX+RW,x2=BX,mx=(x1+x2)/2;
+    s+=`<path d="M${x1} ${rootY}C${mx} ${rootY} ${mx} ${b.y} ${x2} ${b.y}" class="ed ${bMatch(b)?'':'dim'}" style="stroke:var(--${b.c});stroke-width:${sw}"${b.w?'':' stroke-dasharray="2 7"'}/>`;
+  });
+  B.forEach((b,i)=>{
+    if(!b.ly)return;
+    const x1=BX+bws[i];
+    b.L.forEach((l,j)=>{
+      const y2=b.ly[j],mx=(x1+LX)/2,on=sel.type==='leaf'&&sel.l===l,m=match(l),d=st.done[l.id];
+      s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--${b.c})"/>`;
+      const w=tw(l.t,on?FS:FL)+(d?20:0)+22;
+      s+=`<g class="lf ${m?'':'dim'} ${on?'on':''}" data-l="${l.id}" tabindex="0" role="button" aria-label="${esc(l.t)}${d?' (sudah dipahami)':''}">`
+       +`<rect class="hit" x="${LX-10}" y="${y2-13}" width="${w+10}" height="26" rx="13"${on?` style="fill:color-mix(in srgb,var(--${b.c}) 22%,transparent)"`:''}/>`
+       +`<circle cx="${LX}" cy="${y2}" r="4.5" style="fill:${d?`var(--${b.c})`:'var(--bg)'};stroke:var(--${b.c});stroke-width:2"/>`
+       +`<text x="${LX+12}" y="${y2}" dy=".35em">${esc(l.t)}${d?`<tspan class="ck" style="fill:var(--${b.c})"> ✓</tspan>`:''}</text></g>`;
+    });
+  });
+  B.forEach((b,i)=>{
+    const bw=bws[i],open=isOpen(b);
+    s+=`<g class="br ${bMatch(b)?'':'dim'}" data-b="${b.id}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.short)}">`
+     +`<rect x="${BX}" y="${b.y-22}" width="${bw}" height="44" rx="10" style="fill:var(--${b.c})"/>`
+     +`<text x="${BX+12}" y="${b.y-5}" class="bt">${esc(b.short)}</text>`
+     +`<text x="${BX+12}" y="${b.y+14}" class="bs">${esc(sub(b))}</text>`
+     +`<text x="${BX+bw-16}" y="${b.y}" dy=".35em" text-anchor="middle" class="bt">${open?'−':'+'}</text></g>`;
+  });
+  s+=`<g class="rt" data-r="1" tabindex="0" role="button" aria-label="Ringkasan ujian"><rect x="${RX}" y="${rootY-RH/2}" width="${RW}" height="${RH}" rx="14"/>`
+   +`<text x="${RX+RW/2}" y="${rootY-4}" text-anchor="middle" class="r1">CCA-F</text>`
+   +`<text x="${RX+RW/2}" y="${rootY+17}" text-anchor="middle" class="r2">ringkasan ujian</text></g></svg>`;
+  map.innerHTML=s;
+}
+
+function drawList(){
+  map.innerHTML=`<button class="rootbtn" data-r="1">CCA-F · ringkasan ujian</button>`+B.map(b=>{
+    const open=isOpen(b);
+    return `<section class="ob" style="--k:var(--${b.c})"><button class="obh" data-b="${b.id}" aria-expanded="${open}"><span class="dot"></span><span class="obn">${esc(b.short)}</span><span class="obs">${esc(sub(b))}</span><span class="chev">${open?'−':'+'}</span></button>`
+     +(open?`<div class="obl">${b.L.map(l=>{const d=st.done[l.id],on=sel.type==='leaf'&&sel.l===l;return `<button class="obi ${match(l)?'':'dim'} ${on?'on':''}" data-l="${l.id}"><span class="dot ${d?'f':''}"></span><span>${esc(l.t)}${d?' ✓':''}</span></button>`}).join('')}</div>`:'')+`</section>`;
+  }).join('');
+}
+
+function draw(force){
+  const W=map.clientWidth;
+  if(!force&&W===lastW)return;
+  lastW=W;
+  const f=document.activeElement,inMap=f&&map.contains(f),key=inMap&&(f.dataset?.l?'l:'+f.dataset.l:f.dataset?.b?'b:'+f.dataset.b:f.dataset?.r?'r':null);
+  if(W<640)drawList();else drawSvg(W);
+  if(key){const [k,v]=key.split(':');const el=map.querySelector(k==='r'?'[data-r]':`[data-${k}="${v}"]`);if(el)el.focus({preventScroll:true})}
+  const n=ALL.filter(l=>st.done[l.id]).length;
+  document.getElementById('tot').innerHTML=`<b>${n}</b> dari ${ALL.length} topik dipahami`;
+}
+
+function panelHtml(){
+  if(sel.type==='root')return `<button class="x" data-close="1" aria-label="Tutup">×</button>
+  <h2>Ringkasan ujian</h2>
+  <dl class="kv"><dt>Kode</dt><dd>CCAR-F (dikenal sebagai CCA-F)</dd><dt>Soal</dt><dd>60, pilihan ganda dan multi-respons</dd><dt>Waktu</dt><dd>120 menit</dd><dt>Lulus</dt><dd>720 pada skala 100–1000</dd><dt>Format</dt><dd>4 dari 6 skenario, dipilih acak</dd><dt>Tempat</dt><dd>Pearson VUE, test center atau online; tanpa Claude, dokumen, atau browser</dd><dt>Biaya</dt><dd>$125 per percobaan</dd><dt>Bahasa</dt><dd>Inggris atau Jepang</dd><dt>Berlaku</dt><dd>12 bulan</dd></dl>
+  <h3>Urutan belajar untuk pemula</h3>
+  <ol><li>${btnB('st','Strategi Ujian')}: aturan emas dan 5 model mental dulu</li><li>${btnB('d1','Arsitektur Agentic')}: mulai dari agentic loop</li><li>${btnB('d2','Tool Design & MCP')}</li><li>${btnB('d4','Prompt & Structured Output')}</li><li>${btnB('d3','Claude Code')}: sambil praktik langsung</li><li>${btnB('d5','Context & Reliability')}</li><li>${btnB('sc','6 Skenario Ujian')}: menyatukan semuanya</li></ol>
+  <h3>Cara pakai</h3>
+  <p>Klik kotak berwarna untuk membuka atau menutup cabang. Klik topik untuk membaca penjelasan, jebakan ujian, dan contoh kode. Centang “Sudah paham” untuk mengisi titiknya; progres tersimpan di browser ini saja.</p>`;
+  if(sel.type==='branch'){
+    const b=sel.b;
+    return `<button class="x" data-close="1" aria-label="Tutup">×</button>
+    <h2 style="color:var(--${b.c})">${esc(b.full)}</h2>
+    ${b.w?`<p><b>${b.w}%</b> dari ujian, sekitar ${b.q} soal.</p>`:''}
+    <p>${fmt(b.know).replace(/^/, b.can?'<b>Yang harus diketahui:</b> ':'')}</p>
+    ${b.can?`<p><b>Yang harus bisa dilakukan:</b> ${fmt(b.can)}</p>`:''}
+    ${b.anti?`<div class="trap"><b>Anti-pattern di domain ini</b>${fmt(b.anti)}</div>`:''}
+    <h3>Topik (${doneN(b)}/${b.L.length} dipahami)</h3>
+    <ul class="leafs" style="--k:var(--${b.c})">${b.L.map(l=>`<li><button data-l="${l.id}"><span class="dot ${st.done[l.id]?'f':''}"></span>${esc(l.t)}</button></li>`).join('')}</ul>`;
+  }
+  const l=sel.l,b=l.b,i=ALL.indexOf(l),pv=ALL[i-1],nx=ALL[i+1];
+  return `<button class="x" data-close="1" aria-label="Tutup">×</button>
+  <button class="crumb" data-bs="${b.id}" style="--k:var(--${b.c})">${esc(b.short)}${b.w?' · '+b.w+'%':''}</button>
+  <h2>${esc(l.t)}</h2>
+  <p>${fmt(l.d)}</p>
+  ${l.pts?`<ul>${l.pts.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>`:''}
+  ${l.trap?`<div class="trap"><b>${b.id==='sc'?'Yang biasanya diuji':'Jebakan ujian'}</b>${fmt(l.trap)}</div>`:''}
+  ${l.code?`<div class="codebox"><button class="copy" data-copy="1">Salin</button><pre><code>${esc(l.code)}</code></pre></div>`:''}
+  ${l.links?`<ul class="lk">${l.links.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}
+  <label class="done"><input type="checkbox" id="done" ${st.done[l.id]?'checked':''}> Sudah paham</label>
+  <div class="nav">${pv?`<button class="btn" data-l="${pv.id}">← ${esc(pv.t)}</button>`:''}${nx?`<button class="btn" data-l="${nx.id}">${esc(nx.t)} →</button>`:''}</div>`;
+}
+function btnB(id,t){return `<button class="crumb" data-bs="${id}" style="--k:var(--${bById(id).c})">${esc(t)}</button>`}
+
+function renderPanel(){panel.innerHTML=panelHtml();panel.scrollTop=0}
+function select(s,open){sel=s;renderPanel();draw(true);if(open!==false&&innerWidth<1100)document.body.classList.add('sheet')}
+
+function act(el){
+  if(!el)return false;
+  if(el.dataset.l){select({type:'leaf',l:byId(el.dataset.l)});return true}
+  if(el.dataset.b){const b=bById(el.dataset.b);if(!q){st.closed[b.id]=!st.closed[b.id];save()}sel={type:'branch',b};renderPanel();draw(true);return true}
+  if(el.dataset.bs){select({type:'branch',b:bById(el.dataset.bs)});return true}
+  if(el.dataset.r){select({type:'root'});return true}
+  return false;
+}
+map.addEventListener('click',e=>act(e.target.closest('[data-l],[data-b],[data-r]')));
+map.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-l],[data-b],[data-r]');if(el&&el.tagName!=='BUTTON'){e.preventDefault();act(el)}}});
+panel.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){document.body.classList.remove('sheet');return}
+  const cp=e.target.closest('[data-copy]');
+  if(cp){const t=sel.l&&sel.l.code;if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{cp.textContent='Tersalin'},()=>{cp.textContent='Gagal menyalin'});return}
+  act(e.target.closest('[data-l],[data-bs],[data-r]'));
+});
+panel.addEventListener('change',e=>{if(e.target.id==='done'&&sel.l){if(e.target.checked)st.done[sel.l.id]=1;else delete st.done[sel.l.id];save();draw(true);renderPanel();panel.querySelector('#done')?.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('sheet')});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw(true)});
+document.getElementById('openAll').addEventListener('click',()=>{st.closed={};save();draw(true)});
+document.getElementById('closeAll').addEventListener('click',()=>{B.forEach(b=>st.closed[b.id]=1);save();draw(true)});
+document.getElementById('overview').addEventListener('click',()=>select({type:'root'}));
+
+const ro=new ResizeObserver(()=>draw(false));
+ro.observe(map);
+renderPanel();
+draw(true);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(true));
+}
+</script>
+</body>
+</html>
