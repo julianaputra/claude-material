@@ -8,149 +8,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/mindmap.css">
 <style>
-/* VOICE everyday study aid: calm, clear, a little bold
-   IDEA a revision mind map drawn on a study desk: one trunk, coloured branches, topic twigs
-   PICTURE the map itself; branch thickness = exam weight, filled dots = topics understood
-   COLOUR ice ground, deep ink, one colour per domain with hot pink leading the heaviest domain
-   TYPE Space Grotesk for titles and nodes, Inter for reading text
-   LAYOUT laptop: map left, sticky explanation panel right; under 1100px the panel becomes a bottom sheet; phone: outline list */
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mute:light-dark(#3a5966,#9dbac4);--panel:light-dark(#ffffff,#0c3040);--line:light-dark(#b5d3dd,#1f4b5b);--on:light-dark(#ffffff,#06222e);--pink:#ff2e7e;
---c1:light-dark(#d81b5c,#ff5c95);--c2:light-dark(#0a7684,#3cc6d6);--c3:light-dark(#5537d0,#a897ff);--c4:light-dark(#b45300,#ffa452);--c5:light-dark(#0a5ca3,#66b8ff);--c6:light-dark(#46636e,#a3bec8);--c7:light-dark(#06222e,#dff1f7)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px) 0}
-h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
-h1{font-size:clamp(30px,4.6vw,46px);text-wrap:balance}
-.lede{margin:8px 0 0;color:var(--mute);max-width:62ch}
-.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:15px}
-.facts b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px;margin-right:4px;white-space:nowrap}
-.weights{display:flex;gap:3px;margin-top:18px;height:30px;border-radius:8px;overflow:hidden}
-.weights span{display:flex;align-items:center;padding:0 10px;color:var(--on);font:600 13px "Space Grotesk",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
-.wcap{margin:6px 0 0;font-size:13px;color:var(--mute)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.tools input{font:16px Inter,system-ui,sans-serif;height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);width:min(320px,100%)}
-.tools input:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-button{font:500 15px Inter,system-ui,sans-serif;color:inherit;cursor:pointer}
-.btn{height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent}
-.btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.seg{display:flex}
-.seg .btn{border-radius:0}
-.seg .btn:first-child{border-radius:10px 0 0 10px}
-.seg .btn:last-child{border-radius:0 10px 10px 0;margin-left:-1.5px}
-.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tot{margin-left:auto;font-size:15px;color:var(--mute)}
-.tot b{color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px}
-.main{display:grid;gap:24px;padding:18px max(4vw,16px) 28px}
-.map{overflow-x:auto;min-height:420px}
-.map svg{display:block}
-.map text{font-family:Inter,system-ui,sans-serif;font-size:14px;fill:var(--ink)}
-.map .ed{fill:none;stroke-width:2;stroke-linecap:round}
-.map .hit{fill:transparent}
-.map .lf{cursor:pointer;outline:none}
-.map .lf:hover .hit{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
-.map .lf:focus-visible .hit,.map .br:focus-visible rect,.map .rt:focus-visible rect{stroke:var(--pink);stroke-width:3}
-.map .lf.on text{font-weight:600}
-.map .ck{font-weight:600}
-.map .br,.map .rt{cursor:pointer;outline:none}
-.map .br:hover rect{filter:brightness(1.08)}
-.map .bt{font:600 14px "Space Grotesk",system-ui,sans-serif;fill:var(--on)}
-.map .bs{font-size:12.5px;fill:var(--on);opacity:.88}
-.map .rt rect{fill:var(--ink)}
-.map .r1{font:600 22px "Space Grotesk",system-ui,sans-serif;fill:var(--bg)}
-.map .r2{font-size:12.5px;fill:var(--bg)}
-.dim{opacity:.22}
-.ob{margin-bottom:10px}
-.obh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;min-height:52px;padding:8px 14px;border:0;border-radius:12px;background:var(--k);color:var(--on)}
-.obh .obn{font:600 16px "Space Grotesk",system-ui,sans-serif}
-.obh .obs{grid-column:2;font-size:13px;opacity:.9}
-.obh .chev{grid-row:1/3;grid-column:3;font:600 20px "Space Grotesk",system-ui,sans-serif}
-.obh .dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--on)}
-.obl{display:grid;padding:4px 0 4px 18px;border-left:2px solid var(--k);margin-left:18px}
-.obi{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px}
-.obi .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
-.obi .dot.f{background:var(--k)}
-.obi.on{background:color-mix(in srgb,var(--k) 20%,transparent);font-weight:600}
-.rootbtn{width:100%;min-height:52px;margin-bottom:12px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:600 16px "Space Grotesk",system-ui,sans-serif}
-#panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 26px}
-#panel h2{font-size:clamp(24px,3vw,30px);margin:6px 0 12px}
-#panel h3{font-size:16px;margin:18px 0 6px}
-#panel p{margin:0 0 10px}
-#panel ul,#panel ol{margin:0 0 10px;padding-left:20px}
-#panel li{margin-bottom:5px}
-#panel code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
-.crumb{border:0;background:none;padding:4px 0;font:600 14px "Space Grotesk",system-ui,sans-serif;color:var(--k);min-height:32px}
-.trap{margin:14px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pink) 13%,transparent)}
-.trap b{display:block;font:600 14px "Space Grotesk",system-ui,sans-serif;color:light-dark(#b8004a,#ff7aa9);margin-bottom:2px}
-.codebox{position:relative;margin:14px 0}
-.codebox pre{margin:0;overflow-x:auto;padding:42px 14px 14px;border-radius:10px;background:light-dark(#06222e,#021118);color:#dff1f7;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
-.copy{position:absolute;top:6px;right:6px;height:32px;padding:0 10px;border-radius:7px;border:1px solid #2e5868;background:#0c3040;color:#dff1f7;font-size:13px}
-.done{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:500;cursor:pointer}
-.done input{width:20px;height:20px;accent-color:var(--pink)}
-.nav{display:flex;gap:10px;margin-top:12px}
-.nav .btn{flex:1;font-size:14px}
-.lk{display:grid;gap:4px;padding-left:0!important;list-style:none}
-.lk a{color:var(--ink);text-underline-offset:3px}
-.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 6px}
-.kv dt{color:var(--mute)}
-.kv dd{margin:0;font-weight:500}
-.leafs{display:grid;gap:2px;padding:0!important;list-style:none}
-.leafs button{width:100%;text-align:left;border:0;background:none;min-height:40px;padding:6px 8px;border-radius:8px;display:flex;gap:10px;align-items:center}
-.leafs button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.leafs .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
-.leafs .dot.f{background:var(--k)}
-.x{position:sticky;top:0;float:right;width:44px;height:44px;margin:-10px -10px 0 0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:22px}
-footer{padding:8px max(4vw,16px) 40px;font-size:13.5px;color:var(--mute)}
-footer a{color:inherit}
-#panel h4{font:600 17px "Space Grotesk",system-ui,sans-serif;margin:16px 0 4px}
+/* Palet cabang CCA-F dan lebar panel. Gaya lainnya ada di ../shared/mindmap.css */
+:root{--c1:light-dark(#d81b5c,#ff5c95);--c2:light-dark(#0a7684,#3cc6d6);--c3:light-dark(#5537d0,#a897ff);--c4:light-dark(#b45300,#ffa452);--c5:light-dark(#0a5ca3,#66b8ff);--c6:light-dark(#46636e,#a3bec8);--c7:light-dark(#06222e,#dff1f7)}
+/* materi topik panjang: tiap bagian (Why This Matters, Core Concepts, ...) diberi garis pemisah */
 #panel h3{font-size:20px;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
-#panel .path{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
-.ex{margin:12px 0 4px}
-.ext{font:600 16px "Space Grotesk",system-ui,sans-serif;margin-bottom:4px!important}
-.qz{margin:14px 0 6px}
-.qz:focus{outline:none}
-.qz .qq{font-weight:600;margin:0 0 8px}
-.qo{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font:inherit;color:inherit;cursor:pointer}
-.qo:not(:disabled):hover{border-color:var(--ink)}
-.qo:disabled{cursor:default}
-.qo .lt{font-weight:700;margin-right:8px}
-.qo.ok{border-color:#1a9a5b;background:color-mix(in srgb,#1a9a5b 14%,transparent)}
-.qo.bad{border-color:#d93a3a;background:color-mix(in srgb,#d93a3a 14%,transparent)}
-.qo.ok::after{content:" ✓";font-weight:700}.qo.bad::after{content:" ✗";font-weight:700}
-.qw{margin:4px 0 6px;padding:8px 12px;border-left:3px solid var(--line);font-size:14.5px}
-.qs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 0;font-weight:600}
-.rel{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
-.rel .btn{height:auto;min-height:44px;padding:6px 14px;font-size:14px;border-color:var(--k);text-align:left}
-@media(min-width:1100px){.main{grid-template-columns:minmax(0,1fr) 520px;align-items:start}#panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.x{display:none}}
-@media(max-width:1099px){#panel{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:72vh;overflow:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s}body.sheet #panel{transform:none;visibility:visible}}
-@media(max-width:600px){.weights span{padding:0 6px;font-size:12px}.tot{margin-left:0;width:100%}.facts b{font-size:18px}}
-@media(prefers-reduced-motion:reduce){#panel{transition:none}}
 </style>
 </head>
 <body>
 <header class="band">
   <h1>Peta Belajar CCA-F</h1>
-  <p class="lede">Claude Certified Architect – Foundations (kode resmi CCAR-F). Klik cabang untuk membuka atau menutupnya, klik topik untuk membaca penjelasan dan jebakan ujiannya.</p>
+  <p class="lede">Claude Certified Architect – Foundations (kode resmi CCAR-F). <span class="vk"></span> cabang berwarna untuk membuka atau menutupnya, <span class="vk lc"></span> topik untuk membaca penjelasan dan jebakan ujiannya.</p>
   <ul class="facts">
-    <li><b>60</b>soal</li><li><b>120</b>menit</li><li><b>720</b>skor lulus (skala 100–1000)</li><li><b>4 dari 6</b>skenario, acak</li><li><b>$125</b>per percobaan</li>
+    <li><b>60</b>soal</li><li><b>120</b>menit</li><li><b>720</b>skor lulus (skala 100–1000)</li><li><b>$125</b>per percobaan</li><li><b>4 dari 6</b>skenario, acak</li>
   </ul>
   <div class="weights" id="weights" aria-label="Bobot domain ujian"></div>
   <p class="wcap">Bobot tiap domain. Tebal cabang di peta mengikuti angka ini.</p>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Cari topik, mis. hooks" aria-label="Cari topik">
-    <div class="seg" role="group" aria-label="Tampilan peta"><button class="btn" data-view="path" aria-pressed="true">Per jalur belajar</button><button class="btn" data-view="domain" aria-pressed="false">Per domain</button></div>
-    <button class="btn" id="openAll">Buka semua</button>
-    <button class="btn" id="closeAll">Tutup semua</button>
-    <button class="btn" id="overview">Ringkasan & cara pakai</button>
-    <span class="tot" id="tot"></span>
-  </div>
 </header>
+<div class="tools" id="tools">
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Cari topik, mis. hooks" aria-label="Cari topik" autocomplete="off" enterkeyhint="search">
+    <button class="qx" id="qx" aria-label="Hapus pencarian" hidden>×</button>
+  </div>
+  <div class="seg" role="group" aria-label="Tampilan peta"><button class="btn" data-view="path" aria-pressed="true"><span class="ll">Per jalur belajar</span><span class="ls" aria-hidden="true">Jalur</span></button><button class="btn" data-view="domain" aria-pressed="false"><span class="ll">Per domain</span><span class="ls" aria-hidden="true">Domain</span></button></div>
+  <div class="acts">
+    <button class="btn" id="openAll">Buka<span class="lg"> semua</span></button>
+    <button class="btn" id="closeAll">Tutup<span class="lg"> semua</span></button>
+    <button class="btn" id="overview">Ringkasan</button>
+    <button class="btn ic" id="theme" aria-label="Ganti tema terang/gelap" title="Ganti tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+  <div class="prog"><span class="tot" id="tot" aria-live="polite"></span><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+</div>
 <main class="main">
   <div class="map" id="map"></div>
-  <aside id="panel" aria-live="polite"></aside>
+  <aside id="panel" aria-label="Penjelasan topik"><div class="ph" id="ph"><span class="grab" aria-hidden="true"></span><button class="x" data-close="1" aria-label="Tutup panel">×</button></div><div id="pc" aria-live="polite"></div></aside>
 </main>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
 <footer>
   Ringkasan tidak resmi, disusun dari <a href="https://github.com/preporato/claude-certification-guide/blob/main/cca-f/guide.md">panduan Preporato</a> dan <a href="https://github.com/paullarionov/claude-certified-architect">panduan paullarionov</a> (keadaan per November 2026). Acuan utama tetap <a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification">exam guide resmi Anthropic</a>. Centang progres hanya tersimpan di browser ini.
 </footer>
@@ -338,20 +233,23 @@ const sub=b=>b.w?`${b.w}% · ~${b.q} soal · ${doneN(b)}/${b.L.length}`:`${doneN
 const map=document.getElementById('map'),panel=document.getElementById('panel');
 const byId=id=>ALL.find(l=>l.id===id);
 // Dua tampilan peta: per jalur belajar (tahap) atau per domain ujian.
-const PG=PATH.map(([s,ids],si)=>({id:'p'+si,c:'c7',short:`${si+1}. ${s}`,full:`Tahap ${si+1} jalur belajar: ${s}`,w:0,path:true,
-  know:'Topik di tahap ini, berurutan sesuai jalur belajar. Warna titik menunjukkan domain asal topik.',L:ids.map(byId)}));
+// Warna cabang tahap = warna domain yang paling banyak muncul di tahap itu.
+const topC=ids=>{const n={};ids.forEach(id=>{const c=byId(id).b.c;n[c]=(n[c]||0)+1});return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]};
+const PG=PATH.map(([s,ids],si)=>({id:'p'+si,c:topC(ids),short:`${si+1}. ${s}`,full:`Tahap ${si+1} jalur belajar: ${s}`,w:0,path:true,
+  know:'Topik di tahap ini, berurutan sesuai jalur belajar. Warna cabang mengikuti domain yang paling banyak di tahap ini; warna titik menunjukkan domain asal tiap topik.',L:ids.map(byId)}));
 const G=()=>st.view==='domain'?B:PG;
 const bById=id=>B.find(b=>b.id===id)||PG.find(b=>b.id===id);
 const num=l=>ORDER.findIndex(o=>o.id===l.id)+1;
 const lab=l=>st.view==='domain'?l.t:`${num(l)}. ${l.t}`;
 
-document.getElementById('weights').innerHTML=B.filter(b=>b.w).map((b,i)=>`<span style="flex:${b.w};background:var(--${b.c})" title="${esc(b.full)}">D${i+1} · ${b.w}%</span>`).join('');
+document.getElementById('weights').innerHTML=B.filter(b=>b.w).map((b,i)=>`<span style="flex:${b.w};background:var(--${b.c})" title="${esc(b.full)}"><span class="wd">D${i+1} · </span>${b.w}%</span>`).join('');
 
+const coarse=matchMedia('(pointer:coarse)');
 function drawSvg(W){
   const B=G();
-  const ROW=30,GAP=18,PAD=20,RX=4,RW=112,RH=62,BX=RX+RW+44;
-  const bws=B.map(b=>Math.ceil(Math.max(tw(b.short,FB),tw(sub(b),FX)))+48);
-  const LX=BX+Math.max(...bws)+52;
+  const ROW=coarse.matches?40:30,GAP=18,PAD=20,RX=4,RW=112,RH=62,BX=RX+RW+36,HH=ROW-4;
+  const bws=B.map(b=>Math.ceil(Math.max(tw(b.short,FB),tw(sub(b),FX)))+62);
+  const lxs=bws.map(w=>BX+w+40);
   let y=PAD;
   B.forEach(b=>{
     if(isOpen(b)){const ys=b.L.map(()=>{const v=y+ROW/2;y+=ROW;return v});b.ly=ys;b.y=(ys[0]+ys[ys.length-1])/2}
@@ -359,9 +257,9 @@ function drawSvg(W){
     y+=GAP;
   });
   const H=y-GAP+PAD;
-  const rootY=(B[0].y+B[B.length-1].y)/2;
-  const maxLeaf=Math.max(...ALL.map(l=>tw(lab(l),FS)))+48;
-  const SW=Math.max(W,LX+maxLeaf);
+  // keep the root near the top so it stays on screen when many branches are open
+  const rootY=Math.min((B[0].y+B[B.length-1].y)/2,240);
+  const SW=Math.max(W,...B.map((b,i)=>lxs[i]+Math.max(...b.L.map(l=>tw(lab(l),FS)))+28));
   let s=`<svg width="${SW}" height="${H}" viewBox="0 0 ${SW} ${H}" role="img" aria-label="Mind map CCA-F ${st.view==='domain'?'per domain ujian':'per tahap jalur belajar'}">`;
   B.forEach(b=>{
     const sw=b.w?2+b.w*.34:3,x1=RX+RW,x2=BX,mx=(x1+x2)/2;
@@ -369,13 +267,13 @@ function drawSvg(W){
   });
   B.forEach((b,i)=>{
     if(!b.ly)return;
-    const x1=BX+bws[i];
+    const x1=BX+bws[i],LX=lxs[i];
     b.L.forEach((l,j)=>{
       const y2=b.ly[j],mx=(x1+LX)/2,on=sel.type==='leaf'&&sel.l===l,m=match(l),d=st.done[l.id];
       s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--${l.b.c})"/>`;
       const w=tw(lab(l),on?FS:FL)+(d?20:0)+22;
       s+=`<g class="lf ${m?'':'dim'} ${on?'on':''}" data-l="${l.id}" tabindex="0" role="button" aria-label="${esc(l.t)}${d?' (sudah dipahami)':''}">`
-       +`<rect class="hit" x="${LX-10}" y="${y2-13}" width="${w+10}" height="26" rx="13"${on?` style="fill:color-mix(in srgb,var(--${l.b.c}) 22%,transparent)"`:''}/>`
+       +`<rect class="hit" x="${LX-10}" y="${y2-HH/2}" width="${w+10}" height="${HH}" rx="${HH/2}"${on?` style="fill:color-mix(in srgb,var(--${l.b.c}) 22%,transparent)"`:''}/>`
        +`<circle cx="${LX}" cy="${y2}" r="4.5" style="fill:${d?`var(--${l.b.c})`:'var(--bg)'};stroke:var(--${l.b.c});stroke-width:2"/>`
        +`<text x="${LX+12}" y="${y2}" dy=".35em">${esc(lab(l))}${d?`<tspan class="ck" style="fill:var(--${l.b.c})"> ✓</tspan>`:''}</text></g>`;
     });
@@ -386,7 +284,8 @@ function drawSvg(W){
      +`<rect x="${BX}" y="${b.y-22}" width="${bw}" height="44" rx="10" style="fill:var(--${b.c})"/>`
      +`<text x="${BX+12}" y="${b.y-5}" class="bt">${esc(b.short)}</text>`
      +`<text x="${BX+12}" y="${b.y+14}" class="bs">${esc(sub(b))}</text>`
-     +`<text x="${BX+bw-16}" y="${b.y}" dy=".35em" text-anchor="middle" class="bt">${open?'−':'+'}</text></g>`;
+     +`<g class="tg" aria-hidden="true"><circle cx="${BX+bw-22}" cy="${b.y}" r="12"/><path d="M${BX+bw-28} ${b.y}h12${open?'':`M${BX+bw-22} ${b.y-6}v12`}"/></g>`
+     +`<title>${open?'Klik untuk menutup':'Klik untuk membuka'} cabang</title></g>`;
   });
   s+=`<g class="rt" data-r="1" tabindex="0" role="button" aria-label="Ringkasan ujian"><rect x="${RX}" y="${rootY-RH/2}" width="${RW}" height="${RH}" rx="14"/>`
    +`<text x="${RX+RW/2}" y="${rootY-4}" text-anchor="middle" class="r1">CCA-F</text>`
@@ -408,15 +307,18 @@ function draw(force){
   if(!force&&W===lastW)return;
   lastW=W;
   const f=document.activeElement,inMap=f&&map.contains(f),key=inMap&&(f.dataset?.l?'l:'+f.dataset.l:f.dataset?.b?'b:'+f.dataset.b:f.dataset?.r?'r':null);
-  if(W<640)drawList();else drawSvg(W);
+  if(W<600)drawList();else drawSvg(W);
+  const hits=q?ALL.filter(match).length:-1;
+  if(hits===0)map.insertAdjacentHTML('afterbegin',`<p class="empty" role="status">Tidak ada topik yang cocok dengan <b>“${esc(q)}”</b>. Coba kata lain, mis. <i>hooks</i>, <i>subagent</i>, atau <i>stop_reason</i>.</p>`);
+  else if(hits>0)map.insertAdjacentHTML('afterbegin',`<p class="empty hit" role="status"><b>${hits}</b> topik cocok dengan “${esc(q)}”.</p>`);
   if(key){const [k,v]=key.split(':');const el=map.querySelector(k==='r'?'[data-r]':`[data-${k}="${v}"]`);if(el)el.focus({preventScroll:true})}
   const n=ALL.filter(l=>st.done[l.id]).length;
-  document.getElementById('tot').innerHTML=`<b>${n}</b> dari ${ALL.length} topik dipahami`;
+  document.getElementById('tot').innerHTML=`<b>${n}</b>/${ALL.length}<span class="tl"> topik dipahami</span>`;
+  document.getElementById('bar').style.width=(n/ALL.length*100)+'%';
 }
 
 function panelHtml(){
-  if(sel.type==='root')return `<button class="x" data-close="1" aria-label="Tutup">×</button>
-  <h2>Ringkasan ujian</h2>
+  if(sel.type==='root')return `<h2 tabindex="-1">Ringkasan ujian</h2>
   <dl class="kv"><dt>Kode</dt><dd>CCAR-F (dikenal sebagai CCA-F)</dd><dt>Soal</dt><dd>60, pilihan ganda dan multi-respons</dd><dt>Waktu</dt><dd>120 menit</dd><dt>Lulus</dt><dd>720 pada skala 100–1000</dd><dt>Format</dt><dd>4 dari 6 skenario, dipilih acak</dd><dt>Tempat</dt><dd>Pearson VUE, test center atau online; tanpa Claude, dokumen, atau browser</dd><dt>Biaya</dt><dd>$125 per percobaan</dd><dt>Bahasa</dt><dd>Inggris atau Jepang</dd><dt>Berlaku</dt><dd>12 bulan</dd></dl>
   <div class="trap"><b>Aturan emas</b>Penegakan terprogram mengalahkan instruksi di prompt. Kalau sebuah perilaku HARUS SELALU terjadi, jawabannya mekanisme (hook, gerbang di kode, validasi skema, retry, hard stop), bukan “tambahkan ke system prompt”.</div>
   <h3>Jalur belajar</h3>
@@ -430,11 +332,10 @@ function panelHtml(){
   <h3>Sumber resmi</h3>
   <ul class="lk"><li><a href="https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification" target="_blank" rel="noopener">Halaman ujian di Partner Academy</a></li><li><a href="https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request" target="_blank" rel="noopener">Minta akses kursus</a></li><li><a href="https://anthropic-partners.skilljar.com/page/claude-certified-architect-foundations-prep-courses" target="_blank" rel="noopener">Kursus persiapan resmi</a></li><li><a href="https://platform.claude.com/docs" target="_blank" rel="noopener">Dokumentasi Claude Developer Platform</a></li><li><a href="https://code.claude.com/docs" target="_blank" rel="noopener">Dokumentasi Claude Code</a></li><li><a href="https://anthropic.skilljar.com/claude-code-in-action" target="_blank" rel="noopener">Kursus: Claude Code in Action</a></li><li><a href="https://anthropic.skilljar.com/introduction-to-model-context-protocol" target="_blank" rel="noopener">Kursus: Introduction to MCP</a></li><li><a href="https://anthropic.skilljar.com/claude-with-the-anthropic-api" target="_blank" rel="noopener">Kursus: Building with the Claude API</a></li></ul>
   <h3>Cara pakai</h3>
-  <p>Klik kotak berwarna untuk membuka atau menutup cabang. Klik topik untuk membaca penjelasan, jebakan ujian, dan contoh kode. Centang “Sudah paham” untuk mengisi titiknya; progres tersimpan di browser ini saja.</p>`;
+  <p><span class="vk"></span> kotak berwarna untuk membuka atau menutup cabang. <span class="vk"></span> topik untuk membaca penjelasan, jebakan ujian, dan contoh kode. Centang “Sudah paham” untuk mengisi titiknya; progres tersimpan di browser ini saja.</p>`;
   if(sel.type==='branch'){
     const b=sel.b;
-    return `<button class="x" data-close="1" aria-label="Tutup">×</button>
-    <h2 style="color:var(--${b.c})">${esc(b.full)}</h2>
+    return `<h2 tabindex="-1" style="color:var(--${b.c})">${esc(b.full)}</h2>
     ${b.w?`<p><b>${b.w}%</b> dari ujian, sekitar ${b.q} soal.</p>`:''}
     <p>${fmt(b.know).replace(/^/, b.can?'<b>Yang harus diketahui:</b> ':'')}</p>
     ${b.can?`<p><b>Yang harus bisa dilakukan:</b> ${fmt(b.can)}</p>`:''}
@@ -455,13 +356,12 @@ function quizHtml(l){
 const codeBox=c=>`<div class="codebox"><button class="copy" data-copy="1">Salin</button><pre><code>${esc(c)}</code></pre></div>`;
 const trapBox=(l,b)=>l.trap?`<div class="trap"><b>${b.id==='sc'?'Yang biasanya diuji':'Jebakan ujian'}</b>${fmt(l.trap)}</div>`:'';
 const navHtml=(l,pv,nx)=>`<label class="done"><input type="checkbox" id="done" ${st.done[l.id]?'checked':''}> Sudah paham</label>
-  <div class="nav">${pv?`<button class="btn" data-l="${pv.id}">← ${esc(pv.t)}</button>`:''}${nx?`<button class="btn" data-l="${nx.id}">${esc(nx.t)} →</button>`:''}</div>`;
+  <div class="nav">${pv?`<button class="btn" data-l="${pv.id}"><small>← Sebelumnya</small>${esc(pv.t)}</button>`:''}${nx?`<button class="btn nx" data-l="${nx.id}"><small>Berikutnya →</small>${esc(nx.t)}</button>`:''}</div>`;
 function leafHtml(l){
   const b=l.b,i=ORDER.findIndex(o=>o.id===l.id),o=ORDER[i],pv=i>0?byId(ORDER[i-1].id):null,nx=i<ORDER.length-1?byId(ORDER[i+1].id):null;
-  const head=`<button class="x" data-close="1" aria-label="Tutup">×</button>
-  <button class="crumb" data-bs="${b.id}" style="--k:var(--${b.c})">${esc(b.short)}${b.w?' · '+b.w+'%':''}</button>
+  const head=`<button class="crumb" data-bs="${b.id}" style="--k:var(--${b.c})">${esc(b.short)}${b.w?' · '+b.w+'%':''}</button>
   ${o?`<p class="path">Jalur belajar · Tahap ${o.si+1}: ${esc(o.stage)} · Topik ${i+1} dari ${ORDER.length}</p>`:''}
-  <h2>${esc(l.t)}</h2>`;
+  <h2 tabindex="-1">${esc(l.t)}</h2>`;
   if(l.why){
     const rel=(l.related||[]).map(byId).filter(Boolean);
     return `${head}
@@ -487,8 +387,25 @@ function leafHtml(l){
 }
 function btnB(id,t){return `<button class="crumb" data-bs="${id}" style="--k:var(--${bById(id).c})">${esc(t)}</button>`}
 
-function renderPanel(){panel.innerHTML=panelHtml();panel.scrollTop=0}
-function select(s,open){sel=s;renderPanel();draw(true);if(open!==false&&innerWidth<1100)document.body.classList.add('sheet')}
+const pc=document.getElementById('pc'),scrim=document.getElementById('scrim'),tools=document.getElementById('tools');
+const isSheet=()=>innerWidth<1200;
+let opener=null;
+function renderPanel(){pc.innerHTML=panelHtml();panel.scrollTop=0}
+function openSheet(){
+  if(!isSheet())return;
+  if(!document.body.classList.contains('sheet'))opener=document.activeElement;
+  document.body.classList.add('sheet');
+  pc.querySelector('h2')?.focus({preventScroll:true});
+}
+function closeSheet(){
+  if(!document.body.classList.contains('sheet'))return;
+  document.body.classList.remove('sheet');
+  panel.style.transform='';
+  const k=opener&&(opener.dataset?.l?`[data-l="${opener.dataset.l}"]`:opener.dataset?.r?'[data-r]':null);
+  (k&&map.querySelector(k)||opener)?.focus?.({preventScroll:true});
+  opener=null;
+}
+function select(s,open){sel=s;renderPanel();draw(true);if(open!==false)openSheet()}
 
 function act(el){
   if(!el)return false;
@@ -501,7 +418,7 @@ function act(el){
 map.addEventListener('click',e=>act(e.target.closest('[data-l],[data-b],[data-r]')));
 map.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-l],[data-b],[data-r]');if(el&&el.tagName!=='BUTTON'){e.preventDefault();act(el)}}});
 panel.addEventListener('click',e=>{
-  const c=e.target.closest('[data-close]');if(c){document.body.classList.remove('sheet');return}
+  const c=e.target.closest('[data-close]');if(c){closeSheet();return}
   const cp=e.target.closest('[data-copy]');
   if(cp){const t=cp.parentElement.querySelector('pre')?.textContent;if(t&&navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{cp.textContent='Tersalin'},()=>{cp.textContent='Gagal menyalin'});return}
   const qo=e.target.closest('[data-q]'),qr=e.target.closest('[data-qreset]');
@@ -512,8 +429,16 @@ panel.addEventListener('click',e=>{
   act(e.target.closest('[data-l],[data-bs],[data-r]'));
 });
 panel.addEventListener('change',e=>{if(e.target.id==='done'&&sel.l){if(e.target.checked)st.done[sel.l.id]=1;else delete st.done[sel.l.id];save();draw(true);renderPanel();panel.querySelector('#done')?.focus()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('sheet')});
-document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();draw(true)});
+const qi=document.getElementById('q'),qx=document.getElementById('qx');
+function setQ(v){q=v.trim().toLowerCase();qx.hidden=!v;draw(true)}
+qi.addEventListener('input',()=>setQ(qi.value));
+qi.addEventListener('keydown',e=>{if(e.key==='Enter')qi.blur();if(e.key==='Escape'&&qi.value){e.stopPropagation();qi.value='';setQ('')}});
+qx.addEventListener('click',()=>{qi.value='';setQ('');qi.focus()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeSheet();
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();qi.focus()}
+});
+scrim.addEventListener('click',closeSheet);
 document.getElementById('openAll').addEventListener('click',()=>{st.closed={};save();draw(true)});
 document.getElementById('closeAll').addEventListener('click',()=>{G().forEach(b=>st.closed[b.id]=1);save();draw(true)});
 const viewBtns=[...document.querySelectorAll('[data-view]')];
@@ -521,6 +446,40 @@ const syncView=()=>viewBtns.forEach(v=>v.setAttribute('aria-pressed',String(v.da
 viewBtns.forEach(v=>v.addEventListener('click',()=>{st.view=v.dataset.view;save();syncView();draw(true);if(sel.type==='leaf')renderPanel()}));
 syncView();
 document.getElementById('overview').addEventListener('click',()=>select({type:'root'}));
+
+// theme toggle (follows the device until the user picks one)
+const TK='ccaf-theme',root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)');
+try{const t=localStorage.getItem(TK);if(t)root.dataset.theme=t}catch(e){}
+document.getElementById('theme').addEventListener('click',()=>{
+  const cur=root.dataset.theme||(dark.matches?'dark':'light'),nx=cur==='dark'?'light':'dark';
+  root.dataset.theme=nx;try{localStorage.setItem(TK,nx)}catch(e){}
+});
+
+// swipe the sheet down by its handle to close it
+{
+  const ph=document.getElementById('ph');let y0=null,dy=0;
+  ph.addEventListener('pointerdown',e=>{if(!isSheet()||e.target.closest('button'))return;y0=e.clientY;dy=0;panel.classList.add('drag');ph.setPointerCapture(e.pointerId)});
+  ph.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);panel.style.transform=`translateY(${dy}px)`});
+  const end=()=>{if(y0===null)return;y0=null;panel.classList.remove('drag');panel.style.transform='';if(dy>80)closeSheet()};
+  ph.addEventListener('pointerup',end);ph.addEventListener('pointercancel',end);
+}
+
+// keep the sticky panel below the sticky toolbar
+new ResizeObserver(()=>root.style.setProperty('--th',tools.offsetHeight+'px')).observe(tools);
+addEventListener('resize',()=>{if(!isSheet())document.body.classList.remove('sheet')});
+// phone: hide the toolbar while scrolling down, bring it back on scroll up
+{
+  let lastY=scrollY;const band=document.querySelector('.band');
+  addEventListener('scroll',()=>{
+    const y=scrollY,d=y-lastY;
+    if(innerWidth>760||y<band.offsetHeight+tools.offsetHeight||document.activeElement===qi)tools.classList.remove('away');
+    else if(d>6)tools.classList.add('away');
+    else if(d<-6)tools.classList.remove('away');
+    if(Math.abs(d)>6)lastY=y;
+  },{passive:true});
+  qi.addEventListener('focus',()=>tools.classList.remove('away'));
+}
+coarse.addEventListener?.('change',()=>draw(true));
 
 const ro=new ResizeObserver(()=>draw(false));
 ro.observe(map);

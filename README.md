@@ -16,6 +16,8 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
 ```
 .
 ├── README.md          # file ini
+├── shared/
+│   └── mindmap.css    # gaya bersama semua mind map (layout, toolbar, panel, mode gelap, responsif)
 ├── cca-f/
 │   ├── README.md      # info ujian, domain, rencana belajar, sumber
 │   └── mindmap.html   # mind map interaktif (buka di browser)
@@ -23,10 +25,12 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
     └── mindmap.html   # mind map CCAO-F
 ```
 
+Setiap `mindmap.html` memuat `../shared/mindmap.css` dan hanya menyimpan palet warna domainnya sendiri (`--c1` … `--c8`) plus lebar panel opsional (`--pw`). Ubah tampilan di `shared/mindmap.css` supaya semua peta ikut berubah. Saat dipublish sebagai artifact, CSS ini ikut dikirim sebagai file `mindmap.css` di samping `index.html`.
+
 ## Cara pakai
 
 - Buka README di setiap folder sertifikasi untuk info ujian dan rencana belajarnya.
-- File `.html` bisa dibuka langsung di browser tanpa perlu instalasi apa pun.
+- File `.html` bisa dibuka langsung di browser tanpa perlu instalasi apa pun, selama folder `shared/` ikut ada di sampingnya.
 
 ## Catatan
 

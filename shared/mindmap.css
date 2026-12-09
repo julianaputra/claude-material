@@ -1,0 +1,226 @@
+/* Gaya bersama untuk semua Peta Belajar (cca-f/, ccao-f/, dan sertifikasi berikutnya).
+   Setiap halaman cukup menambahkan di <style> sendiri:
+   - palet cabang --c1 … --c8 (satu warna per domain)
+   - opsional --pw: lebar panel penjelasan di laptop
+
+   VOICE everyday study aid: calm, clear, a little bold
+   IDEA a revision mind map drawn on a study desk: one trunk, coloured branches, topic twigs
+   PICTURE the map itself; branch thickness = exam weight, filled dots = topics understood
+   COLOUR ice ground, deep ink, one colour per domain with hot pink leading the heaviest domain
+   TYPE Space Grotesk for titles and nodes, Inter for reading text
+   LAYOUT laptop: map left, sticky explanation panel right; under 1200px the panel becomes a
+          bottom sheet; under 600px map width the tree becomes an outline list */
+
+/* ---------- tokens ---------- */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--mute:light-dark(#3a5966,#9dbac4);--panel:light-dark(#ffffff,#0c3040);--line:light-dark(#b5d3dd,#1f4b5b);--on:light-dark(#ffffff,#06222e);--pink:#ff2e7e;--pw:clamp(340px,28vw,520px);--gut:max(4vw,16px,calc((100vw - 1440px)/2))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+button{font:500 15px Inter,system-ui,sans-serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* ---------- header ---------- */
+.band{padding:clamp(20px,3vw,40px) var(--gut) 0}
+h1{font-size:clamp(28px,4.2vw,44px);text-wrap:balance}
+.lede{margin:8px 0 0;color:var(--mute);max-width:62ch;text-wrap:pretty}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+.facts b{font-family:"Space Grotesk",system-ui,sans-serif;font-size:20px;margin-right:4px;white-space:nowrap}
+.weights{display:flex;gap:3px;margin-top:16px;height:30px;border-radius:8px;overflow:hidden}
+.weights span{display:flex;align-items:center;justify-content:center;padding:0 8px;color:var(--on);font:600 13px "Space Grotesk",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.wcap{margin:6px 0 0;font-size:13px;color:var(--mute)}
+
+/* "Klik" with a mouse, "Ketuk" on touch screens */
+.vk::before{content:"Ketuk"}.vk.lc::before{content:"ketuk"}
+@media(hover:hover) and (pointer:fine){.vk::before{content:"Klik"}.vk.lc::before{content:"klik"}}
+
+/* ---------- sticky toolbar: search, actions and progress stay reachable while scrolling ---------- */
+.tools{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:18px;padding:12px var(--gut);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.search{position:relative;flex:1 1 200px;max-width:360px}
+.search svg{position:absolute;left:13px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2;pointer-events:none}
+.search input{font:16px Inter,system-ui,sans-serif;width:100%;height:44px;padding:0 44px 0 40px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input:focus{border-color:var(--pink)}
+.qx{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;border-radius:8px;background:none;font-size:22px;line-height:1;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;white-space:nowrap}
+.btn.ic{width:44px;padding:0;display:grid;place-items:center}
+.btn.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.btn:active{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+@media(hover:hover){.btn:hover,.qx:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}}
+/* segmented toggle (e.g. "Per jalur belajar / Per domain") */
+.seg{display:flex}
+.seg .btn{border-radius:0}
+.seg .btn:first-child{border-radius:10px 0 0 10px}
+.seg .btn:last-child{border-radius:0 10px 10px 0;margin-left:-1.5px}
+.seg .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg .ls{display:none}
+@media(min-width:761px) and (max-width:1439px){.seg .ll{display:none}.seg .ls{display:inline}}
+.prog{margin-left:auto;display:grid;gap:5px;width:min(200px,100%)}
+.tot{font-size:14px;color:var(--mute);text-align:right}
+.tot b{color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;font-size:17px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:3px;transition:width .3s ease}
+.empty{margin:0 0 12px;padding:14px 16px;border-radius:12px;border:1.5px dashed var(--line);color:var(--mute)}
+.empty.hit{border-style:solid}
+.empty b{color:var(--ink)}
+
+/* ---------- map (SVG tree) ---------- */
+.main{display:grid;gap:24px;padding:18px var(--gut) 28px}
+.map{overflow-x:auto;min-height:420px;-webkit-overflow-scrolling:touch}
+.map svg{display:block}
+.map text{font-family:Inter,system-ui,sans-serif;font-size:14px;fill:var(--ink)}
+.map .ed{fill:none;stroke-width:2;stroke-linecap:round}
+.map .hit{fill:transparent}
+.map .lf{cursor:pointer;outline:none}
+.map .lf:hover .hit{fill:color-mix(in srgb,var(--ink) 8%,transparent)}
+.map .lf:focus-visible .hit,.map .br:focus-visible rect,.map .rt:focus-visible rect{stroke:var(--pink);stroke-width:3}
+.map .lf.on text{font-weight:600}
+.map .ck{font-weight:600}
+.map .br,.map .rt{cursor:pointer;outline:none}
+.map .br:hover>rect{filter:brightness(1.1)}
+.map .tg circle{fill:var(--on);fill-opacity:.2;transition:fill-opacity .15s}
+.map .tg path{stroke:var(--on);stroke-width:2.4;stroke-linecap:round;fill:none}
+.map .br:hover .tg circle{fill-opacity:.38}
+.map .bt{font:600 14px "Space Grotesk",system-ui,sans-serif;fill:var(--on)}
+.map .bs{font-size:12.5px;fill:var(--on);opacity:.88}
+.map .rt rect{fill:var(--ink)}
+.map .r1{font:600 22px "Space Grotesk",system-ui,sans-serif;fill:var(--bg)}
+.map .r2{font-size:12.5px;fill:var(--bg)}
+.dim{opacity:.22}
+
+/* ---------- map (outline list on narrow screens) ---------- */
+.ob{margin-bottom:10px}
+.obh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;width:100%;text-align:left;min-height:52px;padding:8px 14px;border:0;border-radius:12px;background:var(--k);color:var(--on)}
+.obh .obn{font:600 16px "Space Grotesk",system-ui,sans-serif}
+.obh .obs{grid-column:2;font-size:13px;opacity:.9}
+.obh .chev{grid-row:1/3;grid-column:3;font:600 20px "Space Grotesk",system-ui,sans-serif}
+.obh .dot{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--on)}
+.obl{display:grid;padding:4px 0 4px 18px;border-left:2px solid var(--k);margin-left:18px}
+.obi{display:flex;align-items:center;gap:10px;min-height:44px;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px}
+.obi .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
+.obi .dot.f{background:var(--k)}
+.obi.on{background:color-mix(in srgb,var(--k) 20%,transparent);font-weight:600}
+.rootbtn{width:100%;min-height:52px;margin-bottom:12px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:600 16px "Space Grotesk",system-ui,sans-serif}
+
+/* ---------- explanation panel ---------- */
+#panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 22px 26px}
+#panel h2{font-size:clamp(24px,3vw,30px);margin:6px 0 12px}
+#panel h2:focus{outline:none}
+#panel h3{font-size:16px;margin:18px 0 6px}
+#panel h4{font-size:17px;margin:16px 0 4px}
+#panel p{margin:0 0 10px}
+#panel ul,#panel ol{margin:0 0 10px;padding-left:20px}
+#panel li{margin-bottom:5px}
+#panel code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+#panel .path{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+.crumb{border:0;background:none;padding:4px 0;font:600 14px "Space Grotesk",system-ui,sans-serif;color:var(--k);min-height:32px}
+.trap{margin:14px 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--pink) 13%,transparent)}
+.trap b{display:block;font:600 14px "Space Grotesk",system-ui,sans-serif;color:light-dark(#b8004a,#ff7aa9);margin-bottom:2px}
+.codebox{position:relative;margin:14px 0}
+.codebox pre{margin:0;overflow-x:auto;padding:42px 14px 14px;border-radius:10px;background:light-dark(#06222e,#021118);color:#dff1f7;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.copy{position:absolute;top:6px;right:6px;height:32px;padding:0 10px;border-radius:7px;border:1px solid #2e5868;background:#0c3040;color:#dff1f7;font-size:13px}
+.done{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);font-weight:500;cursor:pointer}
+.done input{width:20px;height:20px;accent-color:var(--pink)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.nav .btn{height:auto;min-height:56px;padding:8px 12px;display:grid;gap:1px;text-align:left;white-space:normal;font-size:14px;line-height:1.3}
+.nav .btn small{font-size:12px;color:var(--mute)}
+.nav .btn.nx{grid-column:2;text-align:right}
+.lk{display:grid;gap:4px;padding-left:0!important;list-style:none}
+.lk a{color:var(--ink);text-underline-offset:3px}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0 0 6px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:500}
+.leafs{display:grid;gap:2px;padding:0!important;list-style:none}
+.leafs button{width:100%;text-align:left;border:0;background:none;min-height:44px;padding:6px 8px;border-radius:8px;display:flex;gap:10px;align-items:center}
+.leafs button:active{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.leafs .dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--k)}
+.leafs .dot.f{background:var(--k)}
+@media(hover:hover){.leafs button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}}
+/* worked examples, related topics, quiz (used by pages with full topic material) */
+.ex{margin:12px 0 4px}
+.ext{font:600 16px "Space Grotesk",system-ui,sans-serif;margin-bottom:4px!important}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.rel .btn{height:auto;min-height:44px;padding:6px 14px;font-size:14px;border-color:var(--k);text-align:left;white-space:normal}
+.qz{margin:14px 0 6px}
+.qz:focus{outline:none}
+.qz .qq{font-weight:600;margin:0 0 8px}
+.qo{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font:inherit;color:inherit;cursor:pointer}
+@media(hover:hover){.qo:not(:disabled):hover{border-color:var(--ink)}}
+.qo:disabled{cursor:default}
+.qo .lt{font-weight:700;margin-right:8px}
+.qo.ok{border-color:#1a9a5b;background:color-mix(in srgb,#1a9a5b 14%,transparent)}
+.qo.bad{border-color:#d93a3a;background:color-mix(in srgb,#d93a3a 14%,transparent)}
+.qo.ok::after{content:" ✓";font-weight:700}.qo.bad::after{content:" ✗";font-weight:700}
+.qw{margin:4px 0 6px;padding:8px 12px;border-left:3px solid var(--line);font-size:14.5px}
+.qs{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0 0;font-weight:600}
+/* sheet chrome (hidden on laptop) */
+.ph{display:none}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:24px;line-height:1}
+.scrim{display:none}
+
+footer{padding:8px var(--gut) 40px;font-size:13.5px;color:var(--mute)}
+footer a{color:inherit}
+
+/* ---------- laptop/desktop: explanation panel sits beside the map ---------- */
+@media(min-width:1200px){
+.band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"t f" "l w" "l c";column-gap:clamp(32px,4vw,64px);align-items:start;padding-top:28px}
+.band h1{grid-area:t;align-self:end}
+.lede{grid-area:l}
+.facts{grid-area:f;align-self:end;margin:0;gap:4px 18px}
+.weights{grid-area:w;margin-top:12px}
+.wcap{grid-area:c}
+.tools{margin-top:16px}
+.main{grid-template-columns:minmax(0,1fr) var(--pw);align-items:start}
+#panel{position:sticky;top:calc(var(--th,72px) + 16px);max-height:calc(100dvh - var(--th,72px) - 32px);overflow:auto;overscroll-behavior:contain}
+}
+/* ---------- tablet/phone: panel becomes a bottom sheet with backdrop, drag handle and swipe-to-close ---------- */
+@media(max-width:1199px){
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:6;max-width:760px;margin:0 auto;max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding-top:0;padding-bottom:calc(26px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
+body.sheet #panel{transform:none;visibility:visible}
+#panel.drag{transition:none}
+.ph{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;align-items:center;margin:0 -22px 4px;padding:8px 12px 4px;background:var(--panel);touch-action:none;cursor:grab}
+.grab{position:absolute;left:50%;top:10px;translate:-50% 0;width:44px;height:5px;border-radius:3px;background:var(--line)}
+.scrim{display:block;position:fixed;inset:0;z-index:5;background:rgba(2,17,24,.45);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+body.sheet .scrim{opacity:1;visibility:visible}
+body.sheet{overflow:hidden}
+}
+/* ---------- tablet: search gets its own row ---------- */
+@media(max-width:979px){
+.tools{gap:8px 12px;padding-top:10px;padding-bottom:10px}
+.search{flex-basis:100%;max-width:none}
+.prog{width:min(220px,100%);min-width:84px;flex:0 1 auto}
+}
+/* ---------- phone ---------- */
+@media(max-width:760px){
+.band{padding-top:18px}
+.lede{font-size:15px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13.5px}
+.facts li{padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--panel) 70%,transparent);line-height:1.3}
+.facts b{display:block;font-size:18px}
+.facts li:nth-child(odd):last-child{grid-column:1/-1}
+.weights{height:26px}
+.weights span{padding:0 2px;font-size:11.5px}
+.weights .wd{display:none}
+.tools{gap:8px}
+.seg{flex-basis:100%}
+.seg .btn{flex:1;height:38px;padding:0 8px;font-size:14px}
+.acts{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
+.acts .btn{height:38px;padding:0 11px;font-size:14px}
+.acts .btn.ic{width:38px}
+.lg{display:none}
+/* progress: count sits in the actions row, bar runs along the toolbar's bottom edge */
+.prog{display:contents}
+.tot{margin-left:auto;font-size:13px;white-space:nowrap}.tot b{font-size:15px}.tot .tl{display:none}
+.bar{position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:0}
+.bar i{border-radius:0}
+/* toolbar slides away while scrolling down, comes back on scroll up (class set by the page script) */
+.tools{transition:transform .25s ease}
+.tools.away{transform:translateY(calc(-100% - 2px))}
+.nav{grid-template-columns:1fr}
+.nav .btn.nx{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){#panel,.scrim,.bar i,.tools{transition:none}}
