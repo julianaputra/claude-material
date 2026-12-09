@@ -64,9 +64,9 @@ Pelanggan menulis: "Pesanan saya rusak, saya mau uang kembali."
 ### Soal 1
 Apa ciri utama yang membedakan agent dari chatbot biasa?
 
-- [ ] Agent memakai model yang lebih besar
+- [ ] Agent memakai model yang lebih besar dan lebih pintar, sehingga bisa mengerjakan tugas yang lebih rumit
   > Salah. Yang berbeda adalah bentuk sistemnya, bukan modelnya.
-- [ ] Agent selalu terdiri dari beberapa subagent
+- [ ] Agent selalu terdiri dari beberapa subagent yang bekerja bersama, sedangkan chatbot hanya satu model
   > Salah. Satu Claude dengan tool di dalam loop sudah termasuk agent.
 - [x] Claude memutuskan sendiri tool apa yang dipanggil dan kapan, berulang sampai tugas selesai
   > Benar. Inilah yang membuat jumlah langkahnya tidak bisa diketahui di awal.
@@ -76,7 +76,7 @@ Apa ciri utama yang membedakan agent dari chatbot biasa?
 ### Soal 2
 Kapan workflow tetap lebih tepat daripada agent?
 
-- [x] Saat langkahnya selalu sama untuk setiap input
+- [x] Saat langkahnya selalu sama untuk setiap input yang masuk
   > Benar. Urutan yang tetap lebih mudah diprediksi, diuji, dan di-debug.
 - [ ] Saat langkah bergantung pada temuan di tengah jalan
   > Salah. Situasi seperti itu justru cocok untuk agent.
@@ -88,11 +88,11 @@ Kapan workflow tetap lebih tepat daripada agent?
 ### Soal 3
 Bagaimana sebaiknya chatbot FAQ jam buka toko dibangun?
 
-- [ ] Agent dengan tool `get_store_hours`
+- [ ] Agent dengan tool `get_store_hours` yang membaca jadwal toko dari database
   > Salah. Informasinya statis, jadi tool dan loop hanya menambah biaya dan risiko.
 - [ ] Sistem multi-agent
   > Salah. Ini jauh berlebihan untuk menjawab pertanyaan sederhana.
-- [ ] Workflow tetap tiga tahap
+- [ ] Workflow tetap tiga tahap: klasifikasi pertanyaan, cari jawaban, lalu format
   > Salah. Tidak ada tahap yang perlu dipisah, karena satu jawaban sudah cukup.
 - [x] Chatbot sederhana dengan informasi toko di system prompt
   > Benar. Ini bentuk paling sederhana yang sudah cukup.
@@ -102,7 +102,7 @@ Dalam sebuah agent, siapa yang memegang kendali kapan loop berhenti dan berapa a
 
 - [ ] Sepenuhnya Claude
   > Salah. Claude memberi sinyal, tapi kendali dan batasnya ada di kodemu.
-- [x] Kodemu, yang menjalankan loop
+- [x] Kodemu, yang menjalankan loop-nya
   > Benar. Detailnya dibahas di topik Agentic loop dan Token budget.
 - [ ] Pengguna akhir
   > Salah. Pengguna tidak mengatur jalannya loop.
@@ -116,9 +116,9 @@ Kenapa permintaan refund untuk pesanan rusak cocok ditangani oleh agent?
   > Salah. Emosi pelanggan tidak menentukan bentuk sistem.
 - [x] Karena langkahnya bergantung pada temuan, misalnya batas 30 hari menentukan refund atau eskalasi
   > Benar. Langkahnya tidak bisa ditentukan di awal, jadi Claude perlu memutuskan berdasarkan hasil tool.
-- [ ] Karena refund selalu butuh beberapa model sekaligus
+- [ ] Karena refund selalu butuh beberapa model sekaligus, satu untuk memeriksa dan satu untuk memproses
   > Salah. Satu model dengan tool yang tepat sudah cukup.
-- [ ] Karena chatbot tidak bisa menulis dengan sopan
+- [ ] Karena chatbot tidak bisa menulis jawaban yang sopan dan empatik kepada pelanggan yang sedang kesal
   > Salah. Gaya bahasa tidak ada hubungannya dengan pilihan antara agent dan chatbot.
 
 ## Let's Keep Learning

@@ -85,11 +85,11 @@ messages = [
 ### Soal 1
 Apa fungsi `system` prompt dalam sebuah request?
 
-- [ ] Menyimpan riwayat percakapan di antara request
+- [ ] Menyimpan riwayat percakapan di server, sehingga request berikutnya tidak perlu mengirimnya lagi
   > Salah. Riwayat ada di `messages`, dan aplikasimu yang harus mengirimnya ulang setiap kali.
 - [x] Memberi instruksi umum (peran, aturan, gaya) untuk seluruh percakapan
   > Benar. System prompt berlaku untuk semua giliran dalam percakapan itu.
-- [ ] Membatasi panjang jawaban Claude
+- [ ] Membatasi panjang jawaban Claude agar tidak melebihi jumlah token tertentu
   > Salah. Panjang jawaban dibatasi oleh `max_tokens`.
 - [ ] Memilih model yang dipakai
   > Salah. Model dipilih lewat parameter `model`.
@@ -109,11 +109,11 @@ Pesan pertama di array `messages` harus memakai peran apa?
 ### Soal 3
 Setelah mendapat ringkasan, kamu mengirim request baru yang hanya berisi "Poin kedua maksudnya apa?". Apa yang terjadi?
 
-- [ ] Claude menjawab dengan tepat karena masih ingat ringkasan sebelumnya
+- [ ] Claude menjawab dengan tepat karena masih ingat ringkasan dari request sebelumnya
   > Salah. API bersifat stateless, jadi Claude tidak menyimpan apa pun di antara request.
 - [ ] API menolak request karena tidak ada riwayat
   > Salah. Request-nya tetap valid. Masalahnya, Claude tidak punya konteks.
-- [ ] Claude otomatis mengambil riwayat dari server Anthropic
+- [ ] Claude otomatis mengambil riwayat percakapan yang tersimpan di server Anthropic
   > Salah. Riwayat tidak disimpan di server; aplikasimu yang harus mengirimnya.
 - [x] Claude tidak tahu "poin kedua" yang mana, karena riwayatnya tidak dikirim
   > Benar. Riwayat yang dikirim adalah satu-satunya ingatan Claude.
@@ -127,7 +127,7 @@ Sebuah respons berisi `stop_reason: "max_tokens"`. Artinya apa?
   > Benar. Jangan perlakukan jawaban ini sebagai jawaban yang lengkap.
 - [ ] Claude meminta tool
   > Salah. Permintaan tool ditandai dengan `tool_use` (dibahas di topik Apa itu tool).
-- [ ] Request melebihi kuota akun
+- [ ] Request melebihi kuota token harian milik akun
   > Salah. Masalah kuota muncul sebagai error dari API, bukan sebagai `stop_reason`.
 
 ### Soal 5

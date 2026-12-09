@@ -90,7 +90,7 @@ Siapa yang menjalankan fungsi sebuah tool?
 
 - [ ] Claude, di server Anthropic
   > Salah. Claude hanya meminta tool lewat blok `tool_use`; ia tidak menjalankan apa pun.
-- [x] Kode aplikasimu, setelah Claude memintanya
+- [x] Kode aplikasimu, setelah Claude memintanya lewat `tool_use`
   > Benar. Karena kodemu yang menjalankan, kodemu juga bisa memeriksa atau menolak permintaannya.
 - [ ] Database, yang diakses langsung oleh Claude
   > Salah. Claude tidak punya akses langsung ke sistemmu. Semua akses lewat kodemu.
@@ -124,11 +124,11 @@ Respons Claude berisi blok `tool_use`. Apa nilai `stop_reason`-nya?
 ### Soal 4
 Bagaimana Claude tahu sebuah `tool_result` milik permintaan yang mana?
 
-- [ ] Dari urutan pesan saja
+- [ ] Dari urutan pesan saja: hasil pertama untuk tool pertama, dan seterusnya
   > Salah. Satu respons bisa berisi beberapa `tool_use`, jadi urutan saja tidak cukup.
 - [x] Dari `tool_use_id` yang sama dengan `id` blok `tool_use`
   > Benar. Id inilah yang menghubungkan hasil dengan permintaannya.
-- [ ] Dari nama tool yang ditulis di dalam `tool_result`
+- [ ] Dari nama tool yang ditulis di dalam blok `tool_result` sebagai penanda
   > Salah. `tool_result` tidak memakai nama tool sebagai pengenal.
 - [ ] Dari system prompt
   > Salah. System prompt berisi instruksi umum, bukan pasangan permintaan dan hasil.
@@ -142,7 +142,7 @@ Tool `process_refund` gagal karena layanan pembayaran sedang down. Apa yang seba
   > Salah. Claude akan mengira refund berhasil dan menyampaikan informasi yang keliru.
 - [x] `tool_result` berisi keterangan error dengan `is_error: true`
   > Benar. Claude jadi tahu tool-nya gagal dan bisa menanggapinya dengan tepat.
-- [ ] Pesan `assistant` buatan yang mengatakan refund berhasil
+- [ ] Pesan `assistant` buatan yang mengatakan refund berhasil, supaya percakapan tetap lancar
   > Salah. Memalsukan jawaban Claude merusak riwayat dan menyesatkan pelanggan.
 
 ## Let's Keep Learning

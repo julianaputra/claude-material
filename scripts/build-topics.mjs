@@ -75,14 +75,32 @@ function parseBlock(text) {
   return out;
 }
 
+// Memecah teks per baris judul (re, mis. /^## (.+)$/m). Judul di dalam code fence (```) diabaikan,
+// supaya contoh markdown di dalam kode tidak dianggap bagian baru.
 const splitBy = (text, re) => {
-  const parts = text.split(re); // [sebelum, judul1, isi1, judul2, isi2, ...]
-  const items = [];
-  for (let i = 1; i < parts.length; i += 2) items.push({ h: parts[i].trim(), body: parts[i + 1] || '' });
-  return [parts[0], items];
+  const lineRe = new RegExp(re.source);
+  const pre = [], items = [];
+  let cur = null, inFence = false;
+  for (const line of text.split('\n')) {
+    const fence = /^\s*```/.test(line);
+    const m = !inFence && !fence && line.match(lineRe);
+    if (fence) inFence = !inFence;
+    if (m) { cur = { h: m[1].trim(), lines: [] }; items.push(cur); continue; }
+    (cur ? cur.lines : pre).push(line);
+  }
+  return [pre.join('\n'), items.map(i => ({ h: i.h, body: '\n' + i.lines.join('\n') }))];
 };
 
 const SECTIONS = ['Why This Matters', 'Core Concepts', 'Jebakan Ujian', 'Worked Examples', 'Kuis', "Let's Keep Learning"];
+
+// Pola tebakan kuis: jawaban benar = opsi terpanjang, atau menumpuk di satu posisi.
+const MAX_LONGEST_PER_TOPIC = 2;
+const POS_SHARE = [0.2, 0.3]; // porsi tiap posisi A-D dari semua soal
+const RANK_SHARE = [0.15, 0.4]; // porsi minimal "benar = terpanjang", porsi maksimal tiap peringkat panjang
+const longestIsRight = k => {
+  const L = k.opts.map(o => o.t.length), r = k.opts.findIndex(o => o.ok);
+  return r >= 0 && L.every((x, j) => j === r || x < L[r]);
+};
 
 // Kuis: "### Soal N", paragraf pertanyaan, opsi "- [ ]" / "- [x]", penjelasan "  > ..." di bawah opsi.
 function parseQuiz(text) {
@@ -164,6 +182,9 @@ function validate(t, mapIds, isScenario) {
     if (right !== 1) errs.push(`${n} harus punya tepat 1 jawaban benar [x] (ada ${right})`);
     k.opts.forEach((o, j) => { if (!nonEmpty(o.why)) errs.push(`${n} opsi ${'ABCD'[j] || j + 1} tidak punya penjelasan "  > ..."`); });
   });
+  // Jawaban benar tidak boleh bisa ditebak dari panjangnya.
+  const longest = t.quiz.map((k, i) => longestIsRight(k) ? i + 1 : 0).filter(Boolean);
+  if (longest.length > MAX_LONGEST_PER_TOPIC) errs.push(`jawaban benar adalah opsi terpanjang di ${longest.length} soal (${longest.join(', ')}); maksimal ${MAX_LONGEST_PER_TOPIC}. Panjangkan opsi yang salah`);
   const order = t.sectionNames.filter(x => SECTIONS.includes(x));
   if (order.join('|') !== SECTIONS.filter(x => order.includes(x)).join('|')) errs.push(`urutan bagian harus: ${SECTIONS.join(' → ')}`);
   if (!nonEmpty(t.keep)) errs.push("Let's Keep Learning kosong");
@@ -190,6 +211,20 @@ for (const f of files) {
   if (errs.length) { errs.forEach(e => fails.push(`FAIL ${relative(process.cwd(), f)}: ${e}`)); continue; }
   const { fm, title, sectionNames, ...rest } = t;
   out[id] = { ...rest, related: fm.related, file: relative(certDir, f) };
+}
+
+const allQ = Object.values(out).flatMap(t => t.quiz);
+if (allQ.length) {
+  const pos = [0, 0, 0, 0];
+  allQ.forEach(k => { const r = k.opts.findIndex(o => o.ok); if (r >= 0) pos[r]++; });
+  const [lo, hi] = POS_SHARE.map(s => Math.round(s * allQ.length));
+  pos.forEach((c, j) => { if (c < lo || c > hi) fails.push(`FAIL kuis: jawaban benar di posisi ${'ABCD'[j]} ada ${c} dari ${allQ.length} soal; harus ${lo}-${hi}`); });
+  // Peringkat panjang jawaban benar (1 = terpanjang). Tidak boleh ada peringkat yang menonjol.
+  const rank = [0, 0, 0, 0];
+  allQ.forEach(k => { const L = k.opts.map(o => o.t.length), r = k.opts.findIndex(o => o.ok); if (r >= 0) rank[L.filter(x => x > L[r]).length]++; });
+  const [rLo, rHi] = RANK_SHARE.map(s => Math.round(s * allQ.length));
+  if (rank[0] < rLo) fails.push(`FAIL kuis: jawaban benar jadi opsi terpanjang hanya di ${rank[0]} soal; minimal ${rLo}, supaya "hindari opsi terpanjang" juga bukan trik`);
+  rank.forEach((c, j) => { if (c > rHi) fails.push(`FAIL kuis: jawaban benar jadi opsi terpanjang ke-${j + 1} di ${c} dari ${allQ.length} soal; maksimal ${rHi}`); });
 }
 
 if (fails.length) { fails.forEach(m => console.log(m)); console.log(`build dibatalkan: ${fails.length} masalah, topik.js tidak ditulis`); process.exit(1); }

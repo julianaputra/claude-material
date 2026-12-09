@@ -82,12 +82,12 @@ Tim melaporkan agent kadang menjawab "Baik, saya akan memproses refund Anda" lal
 ### Soal 1
 Apa sinyal resmi untuk memutuskan loop berlanjut atau berhenti?
 
-- [ ] Kata "selesai" di teks jawaban
-  > Salah. Pemeriksaan teks itu rapuh: Claude bisa menulisnya di tengah pekerjaan, atau tidak menulisnya sama sekali.
-- [ ] Jumlah putaran yang sudah berjalan
-  > Salah. Batas iterasi hanya jaring pengaman, bukan sinyal utama.
 - [x] Field `stop_reason` di setiap respons
   > Benar. `stop_reason` adalah kontrak resmi antara Claude dan kodemu.
+- [ ] Jumlah putaran yang sudah berjalan
+  > Salah. Batas iterasi hanya jaring pengaman, bukan sinyal utama.
+- [ ] Kata "selesai" atau "done" di teks jawaban terakhir Claude
+  > Salah. Pemeriksaan teks itu rapuh: Claude bisa menulisnya di tengah pekerjaan, atau tidak menulisnya sama sekali.
 - [ ] Panjang jawaban Claude
   > Salah. Panjang jawaban tidak menunjukkan apakah tugasnya sudah selesai.
 
@@ -96,9 +96,9 @@ Sebuah respons memiliki `stop_reason: "tool_use"`. Apa yang harus dilakukan kode
 
 - [x] Jalankan tool yang diminta, tambahkan respons dan `tool_result` ke riwayat, lalu panggil API lagi
   > Benar. Ini satu putaran loop.
-- [ ] Hentikan loop karena Claude sudah menjawab
+- [ ] Hentikan loop dan tampilkan teks yang ada, karena Claude dianggap sudah menjawab pertanyaannya
   > Salah. Claude belum selesai; ia sedang menunggu hasil tool.
-- [ ] Kirim ulang request yang sama tanpa perubahan
+- [ ] Kirim ulang request yang sama tanpa perubahan, supaya Claude mendapat kesempatan menjawab dengan teks biasa
   > Salah. Tanpa hasil tool, Claude hanya akan meminta hal yang sama lagi.
 - [ ] Tampilkan blok `tool_use` kepada pengguna
   > Salah. Blok itu permintaan untuk kodemu, bukan jawaban untuk pengguna.
@@ -112,7 +112,7 @@ Apa peran batas iterasi, misalnya maksimal 25 putaran?
   > Salah. Batas iterasi melengkapi `stop_reason`, bukan menggantikannya.
 - [ ] Menentukan jumlah tool yang boleh dimiliki agent
   > Salah. Jumlah tool adalah soal desain tool, bukan soal loop.
-- [x] Jaring pengaman untuk menangkap loop yang macet
+- [x] Jaring pengaman untuk menangkap loop yang macet atau berputar terus
   > Benar. Batas ini hanya terpakai kalau ada yang salah.
 
 ### Soal 4
@@ -122,17 +122,17 @@ Dalam contoh agent customer support, kenapa satu pertanyaan pelanggan butuh tiga
   > Salah. Tidak ada batasan seperti itu.
 - [x] Karena setiap putaran tool butuh satu panggilan: `lookup_order`, `process_refund`, lalu jawaban akhir
   > Benar. Dua putaran tool ditambah satu putaran untuk jawaban akhir.
-- [ ] Karena Claude selalu memeriksa ulang jawabannya tiga kali
+- [ ] Karena Claude selalu memeriksa ulang jawabannya tiga kali sebelum mengirim jawaban akhir ke pengguna
   > Salah. Claude tidak punya aturan seperti itu.
-- [ ] Karena riwayat harus dikirim tiga kali agar Claude ingat
+- [ ] Karena riwayat harus dikirim tiga kali berturut-turut agar Claude ingat isi percakapan sebelumnya
   > Salah. Riwayat memang dikirim di setiap panggilan, tapi jumlah panggilan ditentukan oleh kebutuhan tool.
 
 ### Soal 5
 Loop berhenti sebelum refund diproses karena kodenya memeriksa `if "refund" in text: break`. Apa perbaikan terbaiknya?
 
-- [ ] Mengganti kata yang dicari menjadi "selesai"
+- [ ] Mengganti kata yang dicari menjadi "selesai" atau kata penutup lain yang lebih jarang muncul
   > Salah. Ini masih pemeriksaan teks yang rapuh.
-- [ ] Menambah instruksi di system prompt agar Claude tidak menulis kata "refund"
+- [ ] Menambah instruksi di system prompt agar Claude tidak pernah menulis kata "refund" di tengah jawabannya
   > Salah. Ini hanya mengakali gejalanya, dan Claude belum tentu patuh.
 - [x] Memutuskan berdasarkan `stop_reason`: lanjut saat `tool_use`, berhenti saat `end_turn`
   > Benar. Sinyal resmi menghilangkan masalahnya dari akarnya.

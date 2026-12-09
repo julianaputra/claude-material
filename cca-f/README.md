@@ -6,15 +6,15 @@ Persiapan ujian **Claude Certified Architect – Foundations**. Kode resminya **
 
 ## Materi per topik
 
-Materi lengkap setiap topik ditulis sebagai file markdown di [`topik/`](topik/), satu file per topik, dikelompokkan per domain (`topik/d1/01-agentic-loop.md`, ...). Setiap file punya struktur yang sama:
+Materi lengkap ke-49 topik sudah ditulis sebagai file markdown di [`topik/`](topik/), satu file per topik, dikelompokkan per domain (`topik/d1/01-agentic-loop.md`, ...). Setiap topik punya kuis 5 soal. Setiap file punya struktur yang sama:
 
 - frontmatter `id` (id topik di peta, misalnya `d1-0`) dan `related` (1–2 topik terkait)
 - `# Judul` (harus sama persis dengan judul di peta)
 - `## Why This Matters`
 - `## Core Concepts`: 2–3 konsep, masing-masing `### Nama konsep`, paragraf definisi, lalu 2–4 poin `-`
-- `## Jebakan Ujian`
+- `## Jebakan Ujian` (di topik skenario `sc/`, bagian ini ditampilkan sebagai "Yang biasanya diuji")
 - `## Worked Examples`: paragraf pengantar, lalu tepat 2 contoh `### Contoh N: Judul`, masing-masing dengan tepat 3 langkah `1. **Judul langkah:** isi`
-- `## Kuis`: tepat 5 soal `### Soal N`. Tiap soal punya pertanyaan dan 4 opsi `- [ ]` / `- [x]` dengan tepat satu jawaban benar. Setiap opsi diikuti penjelasan berawalan `  > `.
+- `## Kuis`: tepat 5 soal `### Soal N`. Tiap soal punya pertanyaan dan 4 opsi `- [ ]` / `- [x]` dengan tepat satu jawaban benar. Setiap opsi diikuti penjelasan berawalan `  > `. Supaya jawaban tidak bisa ditebak dari bentuknya, build juga memeriksa tiga hal: di setiap topik, jawaban benar paling banyak 2 kali jadi opsi terpanjang; di seluruh kuis, setiap posisi A–D dipakai 20–30% dari jumlah soal; dan peringkat panjang jawaban benar tersebar, yaitu minimal 15% soal jawabannya opsi terpanjang dan tidak ada satu peringkat yang melebihi 40%.
 - `## Let's Keep Learning`
 
 Setelah menambah atau mengedit file markdown, jalankan perintah ini dari root repo:
@@ -23,7 +23,7 @@ Setelah menambah atau mengedit file markdown, jalankan perintah ini dari root re
 node scripts/build-topics.mjs cca-f
 ```
 
-Script ini memeriksa struktur setiap file, lalu menggabungkan semuanya ke `topik.js`, file yang dibaca peta. Kalau ada yang salah, script menyebut nama file dan masalahnya, dan `topik.js` tidak diubah. Jangan mengedit `topik.js` secara manual. Topik yang belum punya file markdown tetap menampilkan ringkasan singkat di peta.
+Script ini memeriksa struktur setiap file, lalu menggabungkan semuanya ke `topik.js`, file yang dibaca peta. Kalau ada yang salah, script menyebut nama file dan masalahnya, dan `topik.js` tidak diubah. Jangan mengedit `topik.js` secara manual. Kalau `topik.js` tidak ada, peta tetap jalan dengan ringkasan singkat bawaan. Judul (`#`) di dalam code block tidak dianggap bagian baru, jadi contoh markdown aman ditulis di dalam kode.
 
 ## Format ujian
 
