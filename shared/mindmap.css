@@ -58,6 +58,11 @@ color-scheme:light;
 [data-c=c6]{--k:var(--c6);--kt:var(--c6t);--ke:var(--c6e);--kb:var(--c6b,transparent)}
 [data-c=c7]{--k:var(--c7);--kt:var(--c7t);--ke:var(--c7e);--kb:var(--c7b,transparent)}
 [data-c=c8]{--k:var(--c8);--kt:var(--c8t);--ke:var(--c8e);--kb:var(--c8b,transparent)}
+/* kartu cabang (peta + daftar mobile) satu warna: cobalt; garis cabang juga cobalt (--edge) */
+.map .br,.ob,.ob .obi{--k:var(--jds-cobalt);--kt:var(--jds-paper);--kb:transparent}
+.ob{--ke:var(--jds-cobalt)}
+.map .br{--ke:var(--jds-cobalt)}
+.map{--edge:var(--jds-cobalt)}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box;min-width:0}

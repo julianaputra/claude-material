@@ -121,19 +121,19 @@ function drawSvg(W){
   const SW=Math.max(W,ox+cur);
   let s=`<svg class="${big?'big':''}" width="${SW}" height="${H}" viewBox="0 0 ${SW} ${H}" role="img" aria-label="Mind map ${esc(P.code)} ${pathView()?'per tahap jalur belajar':'per domain ujian'}"><g transform="translate(${ox} 0)">`;
   B.forEach(b=>{
-    const sw=b.w?2+b.w*.34:3,x1=RX+RW,x2=BX,mx=(x1+x2)/2;
-    s+=`<path d="M${x1} ${rootY}C${mx} ${rootY} ${mx} ${b.y} ${x2} ${b.y}" class="ed ${bMatch(b)?'':'dim'}" style="stroke:var(--${b.c}e);stroke-width:${sw}"${b.w||b.path?'':' stroke-dasharray="2 7"'}/>`;
+    const sw=3,x1=RX+RW,x2=BX,mx=(x1+x2)/2;
+    s+=`<path d="M${x1} ${rootY}C${mx} ${rootY} ${mx} ${b.y} ${x2} ${b.y}" class="ed ${bMatch(b)?'':'dim'}" style="stroke:var(--edge);stroke-width:${sw}"${b.w||b.path?'':' stroke-dasharray="2 7"'}/>`;
   });
   B.forEach(b=>{
     if(!b.ly)return;
     const x1=BX+BW;
     b.L.forEach((l,j)=>{
       const c=l.b.c,y2=b.ly[j],mx=(x1+LX)/2,on=sel.type==='leaf'&&sel.l===l,m=match(l),d=st.done[l.id];
-      s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--${c}e);stroke-dasharray:var(--${c}d,none)"/>`;
+      s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--edge);stroke-dasharray:var(--${c}d,none)"/>`;
       const w=tw(lab(l),on?FS:FL)+(d?20:0)+24;
       s+=`<g class="lf ${m?'':'dim'} ${on?'on':''}" data-l="${l.id}" tabindex="0" role="button" aria-label="${esc(l.t)}${d?' (sudah dipahami)':''}">`
        +`<rect class="hit" x="${LX-11}" y="${y2-HH/2}" width="${w+11}" height="${HH}" rx="2"/>`
-       +`<circle class="dt" cx="${LX}" cy="${y2}" r="5" style="fill:${d?`var(--${c}e)`:'var(--bg)'}"/>`
+       +`<circle class="dt" cx="${LX}" cy="${y2}" r="5" style="fill:${d?`var(--edge)`:'var(--bg)'}"/>`
        +`<text x="${LX+13}" y="${y2}" dy=".35em">${esc(lab(l))}${d?'<tspan font-weight="700"> ✓</tspan>':''}</text></g>`;
     });
   });
