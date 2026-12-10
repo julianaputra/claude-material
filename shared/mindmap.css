@@ -150,6 +150,13 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.22em}
 .map .rt .nb{fill:var(--jds-cobalt)}
 .map .r1{font:400 30px var(--jds-font-display);letter-spacing:.01em;fill:var(--jds-lemon)}
 .map .r1s{font:400 30px var(--jds-font-display);letter-spacing:.01em;fill:var(--jds-brick)}
+/* kartu besar (svg.big): judul 21px, meta 12px, bilah kemajuan per cabang */
+.map .big .bt{font-size:21px}
+.map .big .bs{font-size:12px}
+.map .big .r1,.map .big .r1s{font-size:34px}
+.map .big .r2{font-size:11.5px}
+.map .pt{fill:var(--bg);stroke:var(--fg);stroke-width:1.5}
+.map .pf{fill:var(--ke);stroke:var(--fg);stroke-width:1.5}
 .map .r2{font:700 10.5px var(--jds-font-label);letter-spacing:var(--jds-tracking-label);text-transform:uppercase;fill:var(--jds-paper)}
 .dim{opacity:.22}
 
@@ -312,3 +319,28 @@ body.sheet{overflow:hidden}
 .nav .nx{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){#panel,.scrim,.bar i,.tools,.btn,.qo,.nav .pn,.rel .pn,.sw input,.sw input::before,.done input::before,.done input::after,.map .br .g0{transition:none}}
+
+/* ---------- mode baca (hanya halaman yang punya tombol #fsr) ----------
+   body.readfs: panel penjelasan menutupi layar, teks selebar ~70 karakter */
+.fsr{display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid var(--fg);border-radius:var(--jds-radius);background:var(--bg);color:var(--fg)}
+.fsr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}
+@media(hover:hover){.fsr:hover{background:var(--jds-lemon);color:var(--jds-ink);box-shadow:2px 2px 0 var(--fg)}}
+.ph:has(.fsr){display:flex;justify-content:flex-end;align-items:center;gap:8px}
+@media(min-width:1200px){
+.ph:has(.fsr){position:relative;z-index:2;float:right;margin:-10px -12px 4px 12px}
+#ph .x{display:none}
+}
+body.readfs{overflow:hidden}
+body.readfs #panel{--rp:clamp(20px,5vw,64px);position:fixed;inset:0;z-index:20;width:auto;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;transform:none;visibility:visible;transition:none;overflow:auto;overscroll-behavior:contain;padding:0 var(--rp) calc(56px + env(safe-area-inset-bottom));font-size:17.5px}
+body.readfs #ph{position:sticky;top:0;z-index:1;float:none;margin:0 calc(-1*var(--rp)) 24px;padding:12px var(--rp);background:var(--panel);border-bottom:2px dashed var(--fg);cursor:auto}
+body.readfs .grab,body.readfs #ph .x{display:none}
+body.readfs #ph::before{content:"Mode baca";margin-right:auto;font:700 12px var(--jds-font-label);letter-spacing:var(--jds-tracking-label);text-transform:uppercase}
+@media(hover:hover) and (pointer:fine){body.readfs #ph::before{content:"Mode baca · Esc untuk keluar"}}
+body.readfs #pc{max-width:70ch;margin:0 auto}
+
+/* tooltip untuk tombol ikon: <button aria-label="…" data-tip="…">; muncul saat hover atau fokus keyboard */
+:where([data-tip]){position:relative}
+[data-tip]::after{content:attr(data-tip);position:absolute;z-index:30;top:calc(100% + 8px);right:0;padding:6px 9px 5px;white-space:nowrap;background:var(--fg);color:var(--bg);border-radius:var(--jds-radius);box-shadow:3px 3px 0 var(--jds-brick);font:700 11.5px/1 var(--jds-font-label);letter-spacing:var(--jds-tracking-label);text-transform:uppercase;opacity:0;visibility:hidden;translate:0 -3px;pointer-events:none;transition:opacity .15s,translate .15s var(--jds-ease),visibility .15s}
+[data-tip]:focus-visible::after{opacity:1;visibility:visible;translate:0 0}
+@media(hover:hover){[data-tip]:hover::after{opacity:1;visibility:visible;translate:0 0;transition-delay:.35s}}
+@media(prefers-reduced-motion:reduce){[data-tip]::after{transition:none;translate:none}}

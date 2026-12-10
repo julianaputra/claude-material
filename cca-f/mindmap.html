@@ -36,7 +36,7 @@
   <div class="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Cari topik, mis. hooks" aria-label="Cari topik" autocomplete="off" enterkeyhint="search">
-    <button class="qx" id="qx" aria-label="Hapus pencarian" hidden>×</button>
+    <button class="qx" id="qx" aria-label="Hapus pencarian" data-tip="Hapus pencarian" hidden>×</button>
   </div>
   <div class="seg" role="group" aria-label="Tampilan peta"><button data-view="path" aria-pressed="true"><span class="ll">Per jalur belajar</span><span class="ls" aria-hidden="true">Jalur</span></button><button data-view="domain" aria-pressed="false"><span class="ll">Per domain</span><span class="ls" aria-hidden="true">Domain</span></button></div>
   <div class="acts">
@@ -49,7 +49,7 @@
 </div>
 <main class="main">
   <div class="map" id="map"></div>
-  <aside id="panel" aria-label="Penjelasan topik"><div class="ph" id="ph"><span class="grab" aria-hidden="true"></span><button class="x" data-close="1" aria-label="Tutup panel">×</button></div><div id="pc" aria-live="polite"></div></aside>
+  <aside id="panel" aria-label="Penjelasan topik"><div class="ph" id="ph"><span class="grab" aria-hidden="true"></span><button class="fsr" id="fsr" aria-pressed="false" aria-label="Baca layar penuh" data-tip="Baca layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button class="x" data-close="1" aria-label="Tutup panel" data-tip="Tutup">×</button></div><div id="pc" aria-live="polite"></div></aside>
 </main>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 <footer>
@@ -228,7 +228,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
 const ctx=document.createElement('canvas').getContext('2d');
 const tw=(t,f)=>{ctx.font=f;return ctx.measureText(t).width};
-const FL='500 14.5px "Zen Kaku Gothic New", system-ui, sans-serif',FS='700 14.5px "Zen Kaku Gothic New", system-ui, sans-serif',FB='17px Anton, Impact, sans-serif',FX='700 11px "Archivo Narrow", "Arial Narrow", sans-serif';
+const FL='500 14.5px "Zen Kaku Gothic New", system-ui, sans-serif',FS='700 14.5px "Zen Kaku Gothic New", system-ui, sans-serif',FBB='21px Anton, Impact, sans-serif',FBS='17px Anton, Impact, sans-serif',FXB='700 12px "Archivo Narrow", "Arial Narrow", sans-serif',FXS='700 11px "Archivo Narrow", "Arial Narrow", sans-serif';
 let q='',sel={type:'root'},lastW=-1;
 const hay=l=>(l.t+' '+(l.d||'')+' '+(l.pts||[]).join(' ')+' '+(l.trap||'')+' '+(l.code||'')+' '+(l.why||'')+' '+(l.concepts||[]).map(k=>k.h+' '+k.def).join(' ')).toLowerCase();
 const match=l=>!q||hay(l).includes(q);
@@ -253,29 +253,42 @@ document.getElementById('weights').innerHTML=B.filter(b=>b.w).map((b,i)=>`<span 
 const coarse=matchMedia('(pointer:coarse)');
 function drawSvg(W){
   const B=G();
-  const ROW=coarse.matches?40:30,GAP=20,PAD=24,RX=4,RW=132,RH=74,BX=RX+RW+40,HH=ROW-4,NH=52,TS=30;
-  const up=t=>t.toUpperCase(),lw=t=>tw(up(t),FX)+t.length*1.6;
-  const bws=B.map(b=>Math.ceil(Math.max(tw(up(b.short),FB)+4,lw(sub(b))))+64);
-  const lxs=bws.map(w=>BX+w+44);
+  const ROW=coarse.matches?40:30,GAP=18,PAD=28,RX=4,HH=ROW-4;
+  const up=t=>t.toUpperCase(),meta=b=>b.w?`${b.w}% · ~${b.q} soal`:'',cnt=b=>`${doneN(b)}/${b.L.length}`;
+  const lwid=l=>tw(lab(l),FS)+24,leafMax=Math.max(...B.flatMap(b=>b.L.map(lwid)));
+  // kartu besar bila seluruh pohon (semua cabang terbuka) muat; kalau tidak, kartu ringkas
+  let big,FB,FX,lw,RW,RH,BX,NH,TS,BW,LX,full;
+  for(big of [true,false]){
+    FB=big?FBB:FBS;FX=big?FXB:FXS;lw=t=>tw(up(t),FX)+t.length*(big?1.7:1.55);
+    RW=big?150:132;RH=big?86:74;BX=RX+RW+(big?44:36);NH=big?66:56;TS=big?36:31;
+    // satu lebar untuk semua kartu: judul terpanjang, atau meta + bilah kemajuan minimal + hitungan
+    BW=Math.ceil(Math.max(...B.map(b=>Math.max(tw(up(b.short),FB)+b.short.length*(big?.42:.34)+12,(b.w?lw(meta(b))+12:0)+(big?80:56)+10+lw(cnt(b))))))+66;
+    LX=BX+BW+(big?44:34);
+    full=LX+leafMax+24;
+    if(full<=W)break;
+  }
+  // pusatkan pohon terhadap lebarnya saat SEMUA cabang terbuka, supaya peta tidak bergeser saat cabang dibuka/ditutup
+  const ox=Math.max(0,Math.floor((W-full)/2)),cntW=Math.max(...B.map(b=>lw(cnt(b))));
   let y=PAD;
   B.forEach(b=>{
-    const n=b.L.length,open=isOpen(b),h=open?Math.max(n*ROW,NH+8):NH+8;
+    const n=b.L.length,open=isOpen(b),h=open?Math.max(n*ROW,NH+10):NH+10;
     b.y=y+h/2;
     if(open){const o=y+(h-n*ROW)/2;b.ly=b.L.map((_,j)=>o+j*ROW+ROW/2)}else b.ly=null;
     y+=h+GAP;
   });
   const H=y-GAP+PAD;
   // keep the root near the top so it stays on screen when many branches are open
-  const rootY=Math.max(PAD+RH/2,Math.min((B[0].y+B[B.length-1].y)/2,260));
-  const SW=Math.max(W,...B.map((b,i)=>lxs[i]+Math.max(...b.L.map(l=>tw(lab(l),FS)))+40));
-  let s=`<svg width="${SW}" height="${H}" viewBox="0 0 ${SW} ${H}" role="img" aria-label="Mind map CCA-F ${st.view==='domain'?'per domain ujian':'per tahap jalur belajar'}">`;
+  const rootY=Math.max(PAD+RH/2,Math.min((B[0].y+B[B.length-1].y)/2,280));
+  const cur=Math.max(BX+BW+12,...B.filter(b=>b.ly).map(b=>LX+Math.max(...b.L.map(lwid))+24));
+  const SW=Math.max(W,ox+cur);
+  let s=`<svg class="${big?'big':''}" width="${SW}" height="${H}" viewBox="0 0 ${SW} ${H}" role="img" aria-label="Mind map CCA-F ${st.view==='domain'?'per domain ujian':'per tahap jalur belajar'}"><g transform="translate(${ox} 0)">`;
   B.forEach(b=>{
     const sw=b.w?2+b.w*.34:3,x1=RX+RW,x2=BX,mx=(x1+x2)/2;
     s+=`<path d="M${x1} ${rootY}C${mx} ${rootY} ${mx} ${b.y} ${x2} ${b.y}" class="ed ${bMatch(b)?'':'dim'}" style="stroke:var(--${b.c}e);stroke-width:${sw}"${b.w||b.path?'':' stroke-dasharray="2 7"'}/>`;
   });
-  B.forEach((b,i)=>{
+  B.forEach(b=>{
     if(!b.ly)return;
-    const x1=BX+bws[i],LX=lxs[i];
+    const x1=BX+BW;
     b.L.forEach((l,j)=>{
       const c=l.b.c,y2=b.ly[j],mx=(x1+LX)/2,on=sel.type==='leaf'&&sel.l===l,m=match(l),d=st.done[l.id];
       s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--${c}e);stroke-dasharray:var(--${c}d,none)"/>`;
@@ -286,24 +299,28 @@ function drawSvg(W){
        +`<text x="${LX+13}" y="${y2}" dy=".35em">${esc(lab(l))}${d?'<tspan font-weight="700"> ✓</tspan>':''}</text></g>`;
     });
   });
-  B.forEach((b,i)=>{
-    const bw=bws[i],open=isOpen(b),x=BX,t=b.y-NH/2,k=BX+bw-34;
-    s+=`<g class="br ${bMatch(b)?'':'dim'}" data-b="${b.id}" data-c="${b.c}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.short)}">`
-     +`<rect class="ns" x="${x+4}" y="${t+4}" width="${bw}" height="${NH}"/><g class="g0">`
-     +`<rect class="nb" x="${x}" y="${t}" width="${bw}" height="${NH}"/>`
-     +`<rect x="${x+1}" y="${t+1}" width="${bw-2}" height="${TS-1}" style="fill:var(--k)"/>`
+  B.forEach(b=>{
+    const open=isOpen(b),x=BX,t=b.y-NH/2,k=BX+BW-38,cy=t+TS+(NH-TS)/2,n=b.L.length,dn=doneN(b);
+    const m=meta(b),bx=x+14+(m?lw(m)+12:0),be=k-14-cntW-10,bw=Math.max(0,be-bx);
+    s+=`<g class="br ${bMatch(b)?'':'dim'}" data-b="${b.id}" data-c="${b.c}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.short)}, ${dn} dari ${n} topik dipahami">`
+     +`<rect class="ns" x="${x+5}" y="${t+5}" width="${BW}" height="${NH}"/><g class="g0">`
+     +`<rect class="nb" x="${x}" y="${t}" width="${BW}" height="${NH}"/>`
+     +`<rect x="${x+1}" y="${t+1}" width="${BW-2}" height="${TS-1}" style="fill:var(--k)"/>`
      +`<rect x="${x+1}" y="${t+1}" width="6" height="${TS-1}" style="fill:var(--kb)"/>`
-     +`<path d="M${x} ${t+TS}h${bw}" style="stroke:var(--fg);stroke-width:2"/>`
-     +`<text class="bt" transform="translate(${x+14} ${t+TS-8}) skewX(-6)" style="fill:var(--kt)">${esc(b.short)}</text>`
-     +`<text class="bs" x="${x+14}" y="${t+NH-7}">${esc(sub(b))}</text>`
+     +`<path d="M${x} ${t+TS}h${BW}" style="stroke:var(--fg);stroke-width:2"/>`
+     +`<text class="bt" transform="translate(${x+14} ${t+TS-(big?9:8)}) skewX(-6)" style="fill:var(--kt)">${esc(b.short)}</text>`
+     +(m?`<text class="bs" x="${x+14}" y="${cy}" dy=".35em">${esc(m)}</text>`:'')
+     +`<rect class="pt" x="${bx}" y="${cy-4}" width="${bw}" height="8"/>`
+     +(dn?`<rect class="pf" x="${bx}" y="${cy-4}" width="${bw*dn/n}" height="8"/>`:'')
+     +`<text class="bs" x="${k-14}" y="${cy}" dy=".35em" text-anchor="end">${cnt(b)}</text>`
      +`<g class="tg" aria-hidden="true"><rect x="${k}" y="${b.y-12}" width="24" height="24"/><path d="M${k+6} ${b.y}h12${open?'':`M${k+12} ${b.y-6}v12`}"/></g>`
      +`</g><title>${open?'Klik untuk menutup':'Klik untuk membuka'} cabang</title></g>`;
   });
   const cx=RX+RW/2,rt=rootY-RH/2;
   s+=`<g class="rt" data-r="1" tabindex="0" role="button" aria-label="Ringkasan ujian">`
-   +`<rect class="ns" x="${RX+4}" y="${rt+4}" width="${RW}" height="${RH}"/><rect class="nb" x="${RX}" y="${rt}" width="${RW}" height="${RH}"/>`
-   +`<g transform="translate(${cx} ${rootY+6}) skewX(-6)"><text class="r1s" x="2" y="2" text-anchor="middle">CCA-F</text><text class="r1" text-anchor="middle">CCA-F</text></g>`
-   +`<text x="${cx}" y="${rootY+26}" text-anchor="middle" class="r2">ringkasan ujian</text></g></svg>`;
+   +`<rect class="ns" x="${RX+5}" y="${rt+5}" width="${RW}" height="${RH}"/><rect class="nb" x="${RX}" y="${rt}" width="${RW}" height="${RH}"/>`
+   +`<g transform="translate(${cx} ${rootY+(big?8:6)}) skewX(-6)"><text class="r1s" x="2" y="2" text-anchor="middle">CCA-F</text><text class="r1" text-anchor="middle">CCA-F</text></g>`
+   +`<text x="${cx}" y="${rootY+(big?30:26)}" text-anchor="middle" class="r2">ringkasan ujian</text></g></g></svg>`;
   map.innerHTML=s;
 }
 
@@ -449,9 +466,19 @@ function setQ(v){q=v.trim().toLowerCase();qx.hidden=!v;draw(true)}
 qi.addEventListener('input',()=>setQ(qi.value));
 qi.addEventListener('keydown',e=>{if(e.key==='Enter')qi.blur();if(e.key==='Escape'&&qi.value){e.stopPropagation();qi.value='';setQ('')}});
 qx.addEventListener('click',()=>{qi.value='';setQ('');qi.focus()});
+// mode baca: panel penjelasan layar penuh
+const fsr=document.getElementById('fsr'),bc=document.body.classList;
+const ICO_IN='<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',ICO_OUT='<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>';
+function setReadFs(on){
+  bc.toggle('readfs',on);fsr.setAttribute('aria-pressed',String(on));
+  const t=on?'Keluar dari mode baca':'Baca layar penuh';fsr.setAttribute('aria-label',t);fsr.dataset.tip=t;
+  fsr.querySelector('svg').innerHTML=on?ICO_OUT:ICO_IN;fsr.focus({preventScroll:true});
+}
+fsr.addEventListener('click',()=>setReadFs(!bc.contains('readfs')));
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeSheet();
-  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.preventDefault();qi.focus()}
+  if(e.key==='Escape'){if(bc.contains('readfs'))setReadFs(false);else closeSheet()}
+  const typing=/INPUT|TEXTAREA/.test(document.activeElement?.tagName||'');
+  if(e.key==='/'&&!typing){e.preventDefault();qi.focus()}
 });
 scrim.addEventListener('click',closeSheet);
 document.getElementById('openAll').addEventListener('click',()=>{st.closed={};save();draw(true)});
@@ -476,7 +503,7 @@ tsw.addEventListener('change',()=>{
 // swipe the sheet down by its handle to close it
 {
   const ph=document.getElementById('ph');let y0=null,dy=0;
-  ph.addEventListener('pointerdown',e=>{if(!isSheet()||e.target.closest('button'))return;y0=e.clientY;dy=0;panel.classList.add('drag');ph.setPointerCapture(e.pointerId)});
+  ph.addEventListener('pointerdown',e=>{if(!isSheet()||bc.contains('readfs')||e.target.closest('button'))return;y0=e.clientY;dy=0;panel.classList.add('drag');ph.setPointerCapture(e.pointerId)});
   ph.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);panel.style.transform=`translateY(${dy}px)`});
   const end=()=>{if(y0===null)return;y0=null;panel.classList.remove('drag');panel.style.transform='';if(dy>80)closeSheet()};
   ph.addEventListener('pointerup',end);ph.addEventListener('pointercancel',end);
