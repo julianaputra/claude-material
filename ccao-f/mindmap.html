@@ -7,16 +7,25 @@
 <meta name="claude:search" content="Mind map interaktif untuk belajar ujian Claude Certified Associate – Foundations (CCAO-F), sertifikasi memakai claude.ai di pekerjaan tanpa coding. Enam domain ujian dan kerangka AI Fluency 4D digambar sebagai cabang berwarna yang tebalnya sesuai bobot; klik topik untuk penjelasan Bahasa Indonesia, jebakan ujian, dan contoh prompt. Bisa dicari dan dicentang sebagai progres belajar, mirip peta pikiran atau study map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Narrow:wght@700&family=Dela+Gothic+One&family=Instrument+Serif:ital@0;1&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/mindmap.css">
 <style>
-/* Palet cabang CCAO-F: satu warna per domain. Gaya lainnya ada di ../shared/mindmap.css */
-:root{--c1:light-dark(#d81b5c,#ff5c95);--c2:light-dark(#0a7684,#3cc6d6);--c3:light-dark(#5537d0,#a897ff);--c4:light-dark(#b45300,#ffa452);--c5:light-dark(#0a5ca3,#66b8ff);--c6:light-dark(#2b7a34,#6fd07a);--c7:light-dark(#46636e,#a3bec8);--c8:light-dark(#06222e,#dff1f7)}
+/* Palet cabang (token Julian Design System). Gaya lainnya ada di ../shared/mindmap.css */
+:root{
+--c1:var(--jds-cobalt);--c1t:var(--jds-paper);--c1e:var(--jds-cobalt);
+--c2:var(--jds-sky);--c2t:var(--jds-ink);--c2e:var(--jds-sky);
+--c3:var(--jds-mustard);--c3t:var(--jds-ink);--c3e:var(--jds-mustard);
+--c4:color-mix(in srgb,var(--jds-brick),var(--jds-ink) 25%);--c4t:var(--jds-paper-hi);--c4e:var(--jds-brick);
+--c5:var(--jds-ink);--c5t:var(--jds-lemon);--c5e:var(--fg);
+--c6:var(--jds-lemon);--c6t:var(--jds-ink);--c6e:var(--jds-mustard);--c6d:7 5;
+--c7:var(--bg);--c7t:var(--fg);--c7e:var(--fg);--c7d:2 6}
 </style>
 </head>
 <body>
 <header class="band">
   <h1>Peta Belajar CCAO-F</h1>
+  <p class="sub">catatan belajar menuju ujian sertifikasi.</p>
+  <p class="vert" aria-hidden="true">学習地図</p>
   <p class="lede">Claude Certified Associate – Foundations: memakai claude.ai sebagai alat kerja, tanpa coding dan tanpa API. <span class="vk"></span> cabang berwarna untuk membuka atau menutupnya, <span class="vk lc"></span> topik untuk membaca penjelasan dan jebakan ujiannya.</p>
   <ul class="facts">
     <li><b>70</b>soal (60 dinilai)</li><li><b>120</b>menit</li><li><b>720</b>skor lulus (skala 100–1000)</li><li><b>$99</b>per percobaan</li><li><b>6</b>domain, minimal 15% tiap domain</li>
@@ -34,9 +43,9 @@
     <button class="btn" id="openAll">Buka<span class="lg"> semua</span></button>
     <button class="btn" id="closeAll">Tutup<span class="lg"> semua</span></button>
     <button class="btn" id="overview">Ringkasan</button>
-    <button class="btn ic" id="theme" aria-label="Ganti tema terang/gelap" title="Ganti tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <label class="sw"><input type="checkbox" role="switch" id="theme"><span>Gelap</span></label>
   </div>
-  <div class="prog"><span class="tot" id="tot" aria-live="polite"></span><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+  <div class="prog"><span class="tot" id="tot" aria-live="polite"></span><div class="bar" aria-hidden="true"><i id="bar"></i></div><span class="pv" id="pv" aria-hidden="true"></span></div>
 </div>
 <main class="main">
   <div class="map" id="map"></div>
@@ -159,7 +168,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
 const ctx=document.createElement('canvas').getContext('2d');
 const tw=(t,f)=>{ctx.font=f;return ctx.measureText(t).width};
-const FL='14px Inter, system-ui, sans-serif',FS='600 14px Inter, system-ui, sans-serif',FB='600 14px "Space Grotesk", system-ui, sans-serif',FX='12.5px Inter, system-ui, sans-serif';
+const FL='500 14.5px "Zen Kaku Gothic New", system-ui, sans-serif',FS='700 14.5px "Zen Kaku Gothic New", system-ui, sans-serif',FB='17px Anton, Impact, sans-serif',FX='700 11px "Archivo Narrow", "Arial Narrow", sans-serif';
 let q='',sel={type:'root'},lastW=-1;
 const hay=l=>(l.t+' '+(l.d||'')+' '+(l.pts||[]).join(' ')+' '+(l.trap||'')+' '+(l.code||'')).toLowerCase();
 const match=l=>!q||hay(l).includes(q);
@@ -171,60 +180,68 @@ const map=document.getElementById('map'),panel=document.getElementById('panel');
 const byId=id=>ALL.find(l=>l.id===id);
 const bById=id=>B.find(b=>b.id===id);
 
-document.getElementById('weights').innerHTML=B.filter(b=>b.w).map((b,i)=>`<span style="flex:${b.w};background:var(--${b.c})" title="${esc(b.full)}"><span class="wd">D${i+1} · </span>${b.w}%</span>`).join('');
+document.getElementById('weights').innerHTML=B.filter(b=>b.w).map((b,i)=>`<span data-c="${b.c}" style="flex:${b.w}" title="${esc(b.full)}"><span class="wd">D${i+1} · </span>${b.w}%</span>`).join('');
 
 const coarse=matchMedia('(pointer:coarse)');
 function drawSvg(W){
-  const ROW=coarse.matches?40:30,GAP=18,PAD=20,RX=4,RW=112,RH=62,BX=RX+RW+36,HH=ROW-4;
-  const bws=B.map(b=>Math.ceil(Math.max(tw(b.short,FB),tw(sub(b),FX)))+62);
-  const lxs=bws.map(w=>BX+w+40);
+  const ROW=coarse.matches?40:30,GAP=20,PAD=24,RX=4,RW=132,RH=74,BX=RX+RW+40,HH=ROW-4,NH=52,TS=30;
+  const up=t=>t.toUpperCase(),lw=t=>tw(up(t),FX)+t.length*1.6;
+  const bws=B.map(b=>Math.ceil(Math.max(tw(up(b.short),FB)+4,lw(sub(b))))+64);
+  const lxs=bws.map(w=>BX+w+44);
   let y=PAD;
   B.forEach(b=>{
-    if(isOpen(b)){const ys=b.L.map(()=>{const v=y+ROW/2;y+=ROW;return v});b.ly=ys;b.y=(ys[0]+ys[ys.length-1])/2}
-    else{b.ly=null;b.y=y+22;y+=44}
-    y+=GAP;
+    const n=b.L.length,open=isOpen(b),h=open?Math.max(n*ROW,NH+8):NH+8;
+    b.y=y+h/2;
+    if(open){const o=y+(h-n*ROW)/2;b.ly=b.L.map((_,j)=>o+j*ROW+ROW/2)}else b.ly=null;
+    y+=h+GAP;
   });
   const H=y-GAP+PAD;
   // keep the root near the top so it stays on screen when many branches are open
-  const rootY=Math.min((B[0].y+B[B.length-1].y)/2,240);
-  const SW=Math.max(W,...B.map((b,i)=>lxs[i]+Math.max(...b.L.map(l=>tw(l.t,FS)))+28));
+  const rootY=Math.max(PAD+RH/2,Math.min((B[0].y+B[B.length-1].y)/2,260));
+  const SW=Math.max(W,...B.map((b,i)=>lxs[i]+Math.max(...b.L.map(l=>tw(l.t,FS)))+40));
   let s=`<svg width="${SW}" height="${H}" viewBox="0 0 ${SW} ${H}" role="img" aria-label="Mind map CCAO-F: enam domain ujian dan kerangka AI Fluency">`;
   B.forEach(b=>{
     const sw=b.w?2+b.w*.34:3,x1=RX+RW,x2=BX,mx=(x1+x2)/2;
-    s+=`<path d="M${x1} ${rootY}C${mx} ${rootY} ${mx} ${b.y} ${x2} ${b.y}" class="ed ${bMatch(b)?'':'dim'}" style="stroke:var(--${b.c});stroke-width:${sw}"${b.w?'':' stroke-dasharray="2 7"'}/>`;
+    s+=`<path d="M${x1} ${rootY}C${mx} ${rootY} ${mx} ${b.y} ${x2} ${b.y}" class="ed ${bMatch(b)?'':'dim'}" style="stroke:var(--${b.c}e);stroke-width:${sw}"${b.w||b.path?'':' stroke-dasharray="2 7"'}/>`;
   });
   B.forEach((b,i)=>{
     if(!b.ly)return;
     const x1=BX+bws[i],LX=lxs[i];
     b.L.forEach((l,j)=>{
-      const y2=b.ly[j],mx=(x1+LX)/2,on=sel.type==='leaf'&&sel.l===l,m=match(l),d=st.done[l.id];
-      s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--${b.c})"/>`;
-      const w=tw(l.t,on?FS:FL)+(d?20:0)+22;
+      const c=l.b.c,y2=b.ly[j],mx=(x1+LX)/2,on=sel.type==='leaf'&&sel.l===l,m=match(l),d=st.done[l.id];
+      s+=`<path d="M${x1} ${b.y}C${mx} ${b.y} ${mx} ${y2} ${LX} ${y2}" class="ed ${m?'':'dim'}" style="stroke:var(--${c}e);stroke-dasharray:var(--${c}d,none)"/>`;
+      const w=tw(l.t,on?FS:FL)+(d?20:0)+24;
       s+=`<g class="lf ${m?'':'dim'} ${on?'on':''}" data-l="${l.id}" tabindex="0" role="button" aria-label="${esc(l.t)}${d?' (sudah dipahami)':''}">`
-       +`<rect class="hit" x="${LX-10}" y="${y2-HH/2}" width="${w+10}" height="${HH}" rx="${HH/2}"${on?` style="fill:color-mix(in srgb,var(--${b.c}) 22%,transparent)"`:''}/>`
-       +`<circle cx="${LX}" cy="${y2}" r="4.5" style="fill:${d?`var(--${b.c})`:'var(--bg)'};stroke:var(--${b.c});stroke-width:2"/>`
-       +`<text x="${LX+12}" y="${y2}" dy=".35em">${esc(l.t)}${d?`<tspan class="ck" style="fill:var(--${b.c})"> ✓</tspan>`:''}</text></g>`;
+       +`<rect class="hit" x="${LX-11}" y="${y2-HH/2}" width="${w+11}" height="${HH}" rx="2"/>`
+       +`<circle class="dt" cx="${LX}" cy="${y2}" r="5" style="fill:${d?`var(--${c}e)`:'var(--bg)'}"/>`
+       +`<text x="${LX+13}" y="${y2}" dy=".35em">${esc(l.t)}${d?'<tspan font-weight="700"> ✓</tspan>':''}</text></g>`;
     });
   });
   B.forEach((b,i)=>{
-    const bw=bws[i],open=isOpen(b);
-    s+=`<g class="br ${bMatch(b)?'':'dim'}" data-b="${b.id}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.short)}">`
-     +`<rect x="${BX}" y="${b.y-22}" width="${bw}" height="44" rx="10" style="fill:var(--${b.c})"/>`
-     +`<text x="${BX+12}" y="${b.y-5}" class="bt">${esc(b.short)}</text>`
-     +`<text x="${BX+12}" y="${b.y+14}" class="bs">${esc(sub(b))}</text>`
-     +`<g class="tg" aria-hidden="true"><circle cx="${BX+bw-22}" cy="${b.y}" r="12"/><path d="M${BX+bw-28} ${b.y}h12${open?'':`M${BX+bw-22} ${b.y-6}v12`}"/></g>`
-     +`<title>${open?'Klik untuk menutup':'Klik untuk membuka'} cabang</title></g>`;
+    const bw=bws[i],open=isOpen(b),x=BX,t=b.y-NH/2,k=BX+bw-34;
+    s+=`<g class="br ${bMatch(b)?'':'dim'}" data-b="${b.id}" data-c="${b.c}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.short)}">`
+     +`<rect class="ns" x="${x+4}" y="${t+4}" width="${bw}" height="${NH}"/><g class="g0">`
+     +`<rect class="nb" x="${x}" y="${t}" width="${bw}" height="${NH}"/>`
+     +`<rect x="${x+1}" y="${t+1}" width="${bw-2}" height="${TS-1}" style="fill:var(--k)"/>`
+     +`<rect x="${x+1}" y="${t+1}" width="6" height="${TS-1}" style="fill:var(--kb)"/>`
+     +`<path d="M${x} ${t+TS}h${bw}" style="stroke:var(--fg);stroke-width:2"/>`
+     +`<text class="bt" transform="translate(${x+14} ${t+TS-8}) skewX(-6)" style="fill:var(--kt)">${esc(b.short)}</text>`
+     +`<text class="bs" x="${x+14}" y="${t+NH-7}">${esc(sub(b))}</text>`
+     +`<g class="tg" aria-hidden="true"><rect x="${k}" y="${b.y-12}" width="24" height="24"/><path d="M${k+6} ${b.y}h12${open?'':`M${k+12} ${b.y-6}v12`}"/></g>`
+     +`</g><title>${open?'Klik untuk menutup':'Klik untuk membuka'} cabang</title></g>`;
   });
-  s+=`<g class="rt" data-r="1" tabindex="0" role="button" aria-label="Ringkasan ujian"><rect x="${RX}" y="${rootY-RH/2}" width="${RW}" height="${RH}" rx="14"/>`
-   +`<text x="${RX+RW/2}" y="${rootY-4}" text-anchor="middle" class="r1">CCAO-F</text>`
-   +`<text x="${RX+RW/2}" y="${rootY+17}" text-anchor="middle" class="r2">ringkasan ujian</text></g></svg>`;
+  const cx=RX+RW/2,rt=rootY-RH/2;
+  s+=`<g class="rt" data-r="1" tabindex="0" role="button" aria-label="Ringkasan ujian">`
+   +`<rect class="ns" x="${RX+4}" y="${rt+4}" width="${RW}" height="${RH}"/><rect class="nb" x="${RX}" y="${rt}" width="${RW}" height="${RH}"/>`
+   +`<g transform="translate(${cx} ${rootY+6}) skewX(-6)"><text class="r1s" x="2" y="2" text-anchor="middle">CCAO-F</text><text class="r1" text-anchor="middle">CCAO-F</text></g>`
+   +`<text x="${cx}" y="${rootY+26}" text-anchor="middle" class="r2">ringkasan ujian</text></g></svg>`;
   map.innerHTML=s;
 }
 
 function drawList(){
   map.innerHTML=`<button class="rootbtn" data-r="1">CCAO-F · ringkasan ujian</button>`+B.map(b=>{
     const open=isOpen(b);
-    return `<section class="ob" style="--k:var(--${b.c})"><button class="obh" data-b="${b.id}" aria-expanded="${open}"><span class="dot"></span><span class="obn">${esc(b.short)}</span><span class="obs">${esc(sub(b))}</span><span class="chev">${open?'−':'+'}</span></button>`
+    return `<section class="ob" data-c="${b.c}"><button class="obh" data-b="${b.id}" aria-expanded="${open}"><span class="dot"></span><span class="obn">${esc(b.short)}</span><span class="obs">${esc(sub(b))}</span><span class="chev">${open?'−':'+'}</span></button>`
      +(open?`<div class="obl">${b.L.map(l=>{const d=st.done[l.id],on=sel.type==='leaf'&&sel.l===l;return `<button class="obi ${match(l)?'':'dim'} ${on?'on':''}" data-l="${l.id}"><span class="dot ${d?'f':''}"></span><span>${esc(l.t)}${d?' ✓':''}</span></button>`}).join('')}</div>`:'')+`</section>`;
   }).join('');
 }
@@ -236,11 +253,12 @@ function draw(force){
   const f=document.activeElement,inMap=f&&map.contains(f),key=inMap&&(f.dataset?.l?'l:'+f.dataset.l:f.dataset?.b?'b:'+f.dataset.b:f.dataset?.r?'r':null);
   if(W<600)drawList();else drawSvg(W);
   const hits=q?ALL.filter(match).length:-1;
-  if(hits===0)map.insertAdjacentHTML('afterbegin',`<p class="empty" role="status">Tidak ada topik yang cocok dengan <b>“${esc(q)}”</b>. Coba kata lain, mis. <i>halusinasi</i>, <i>memory</i>, atau <i>delegasi</i>.</p>`);
-  else if(hits>0)map.insertAdjacentHTML('afterbegin',`<p class="empty hit" role="status"><b>${hits}</b> topik cocok dengan “${esc(q)}”.</p>`);
+  if(hits===0)map.insertAdjacentHTML('afterbegin',`<p class="empty" role="status"><span>Tidak ada topik yang cocok dengan <b>“${esc(q)}”</b>. Coba kata lain, mis. <i>halusinasi</i>, <i>memory</i>, atau <i>delegasi</i>.</span></p>`);
+  else if(hits>0)map.insertAdjacentHTML('afterbegin',`<p class="empty hit" role="status"><span><b>${hits}</b> topik cocok dengan “${esc(q)}”.</span></p>`);
   if(key){const [k,v]=key.split(':');const el=map.querySelector(k==='r'?'[data-r]':`[data-${k}="${v}"]`);if(el)el.focus({preventScroll:true})}
   const n=ALL.filter(l=>st.done[l.id]).length;
-  document.getElementById('tot').innerHTML=`<b>${n}</b>/${ALL.length}<span class="tl"> topik dipahami</span>`;
+  document.getElementById('tot').textContent=`Topik dipahami: ${n} dari ${ALL.length}`;
+  document.getElementById('pv').textContent=`${n}/${ALL.length}`;
   document.getElementById('bar').style.width=(n/ALL.length*100)+'%';
 }
 
@@ -261,16 +279,16 @@ function panelHtml(){
   <p><span class="vk"></span> kotak berwarna untuk membuka atau menutup cabang. <span class="vk"></span> topik untuk membaca penjelasan, jebakan ujian, dan contoh kode. Centang “Sudah paham” untuk mengisi titiknya; progres tersimpan di browser ini saja.</p>`;
   if(sel.type==='branch'){
     const b=sel.b;
-    return `<h2 tabindex="-1" style="color:var(--${b.c})">${esc(b.full)}</h2>
+    return `<h2 tabindex="-1">${esc(b.full)}</h2>
     ${b.w?`<p><b>${b.w}%</b> dari ujian, sekitar ${b.q} soal.</p>`:''}
     <p>${fmt(b.know).replace(/^/, b.can?'<b>Yang harus diketahui:</b> ':'')}</p>
     ${b.can?`<p><b>Yang harus bisa dilakukan:</b> ${fmt(b.can)}</p>`:''}
     ${b.anti?`<div class="trap"><b>Anti-pattern di domain ini</b>${fmt(b.anti)}</div>`:''}
     <h3>Topik (${doneN(b)}/${b.L.length} dipahami)</h3>
-    <ul class="leafs" style="--k:var(--${b.c})">${b.L.map(l=>`<li><button data-l="${l.id}"><span class="dot ${st.done[l.id]?'f':''}"></span>${esc(l.t)}</button></li>`).join('')}</ul>`;
+    <ul class="leafs" data-c="${b.c}">${b.L.map(l=>`<li><button data-l="${l.id}"><span class="dot ${st.done[l.id]?'f':''}"></span>${esc(l.t)}</button></li>`).join('')}</ul>`;
   }
   const l=sel.l,b=l.b,i=ALL.indexOf(l),pv=ALL[i-1],nx=ALL[i+1];
-  return `<button class="crumb" data-bs="${b.id}" style="--k:var(--${b.c})">${esc(b.short)}${b.w?' · '+b.w+'%':''}</button>
+  return `<button class="crumb" data-bs="${b.id}" data-c="${b.c}">${esc(b.short)}${b.w?' · '+b.w+'%':''}</button>
   <h2 tabindex="-1">${esc(l.t)}</h2>
   <p>${fmt(l.d)}</p>
   ${l.pts?`<ul>${l.pts.map(p=>`<li>${fmt(p)}</li>`).join('')}</ul>`:''}
@@ -278,9 +296,9 @@ function panelHtml(){
   ${l.code?`<div class="codebox"><button class="copy" data-copy="1">Salin</button><pre><code>${esc(l.code)}</code></pre></div>`:''}
   ${l.links?`<ul class="lk">${l.links.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`:''}
   <label class="done"><input type="checkbox" id="done" ${st.done[l.id]?'checked':''}> Sudah paham</label>
-  <div class="nav">${pv?`<button class="btn" data-l="${pv.id}"><small>← Sebelumnya</small>${esc(pv.t)}</button>`:''}${nx?`<button class="btn nx" data-l="${nx.id}"><small>Berikutnya →</small>${esc(nx.t)}</button>`:''}</div>`;
+  <div class="nav">${pv?`<button class="pn" data-l="${pv.id}"><small>← Sebelumnya</small>${esc(pv.t)}</button>`:''}${nx?`<button class="pn nx" data-l="${nx.id}"><small>Berikutnya →</small>${esc(nx.t)}</button>`:''}</div>`;
 }
-function btnB(id,t){return `<button class="crumb" data-bs="${id}" style="--k:var(--${bById(id).c})">${esc(t)}</button>`}
+function btnB(id,t){return `<button class="crumb" data-bs="${id}" data-c="${bById(id).c}">${esc(t)}</button>`}
 
 const pc=document.getElementById('pc'),scrim=document.getElementById('scrim'),tools=document.getElementById('tools');
 const isSheet=()=>innerWidth<1200;
@@ -333,11 +351,14 @@ document.getElementById('openAll').addEventListener('click',()=>{st.closed={};sa
 document.getElementById('closeAll').addEventListener('click',()=>{B.forEach(b=>st.closed[b.id]=1);save();draw(true)});
 document.getElementById('overview').addEventListener('click',()=>select({type:'root'}));
 
-// theme toggle (follows the device until the user picks one)
-const TK='ccaof-theme',root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)');
+// theme: JDS switch "Gelap" (follows the device until the user picks one)
+const TK='ccaof-theme',root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)'),tsw=document.getElementById('theme');
 try{const t=localStorage.getItem(TK);if(t)root.dataset.theme=t}catch(e){}
-document.getElementById('theme').addEventListener('click',()=>{
-  const cur=root.dataset.theme||(dark.matches?'dark':'light'),nx=cur==='dark'?'light':'dark';
+const isDark=()=>(root.dataset.theme||(dark.matches?'dark':'light'))==='dark';
+tsw.checked=isDark();
+dark.addEventListener?.('change',()=>{tsw.checked=isDark()});
+tsw.addEventListener('change',()=>{
+  const nx=tsw.checked?'dark':'light';
   root.dataset.theme=nx;try{localStorage.setItem(TK,nx)}catch(e){}
 });
 

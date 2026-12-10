@@ -25,7 +25,7 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
     └── mindmap.html   # mind map CCAO-F
 ```
 
-Setiap `mindmap.html` memuat `../shared/mindmap.css` dan hanya menyimpan palet warna domainnya sendiri (`--c1` … `--c8`) plus lebar panel opsional (`--pw`). Ubah tampilan di `shared/mindmap.css` supaya semua peta ikut berubah. Saat dipublish sebagai artifact, CSS ini ikut dikirim sebagai file `mindmap.css` di samping `index.html`.
+Tampilan mengikuti [Julian Design System](https://claude.ai/artifact/VvFHtvdyBFDNHUYsrfUsDL): token `--jds-*` disalin di bagian atas `shared/mindmap.css`. Setiap `mindmap.html` memuat `../shared/mindmap.css` dan hanya menyimpan palet domainnya sendiri, per domain N: `--cN` (warna strip judul), `--cNt` (teks di atasnya), `--cNe` (warna garis), dan opsional `--cNb` (strip kiri) serta `--cNd` (garis putus-putus). Isi palet hanya dengan token `--jds-*`. Lebar panel bisa diatur lewat `--pw`. Ubah tampilan di `shared/mindmap.css` supaya semua peta ikut berubah. Saat dipublish sebagai artifact, CSS ini ikut dikirim sebagai file `mindmap.css` di samping `index.html`.
 
 ## Cara pakai
 
