@@ -72,6 +72,10 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.22em}
 .band{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,4vw,48px) var(--gut) clamp(24px,3vw,36px);background:var(--jds-cobalt);color:var(--jds-paper);--focus:var(--jds-lemon)}
 .band::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--jds-grain);opacity:.25;mix-blend-mode:multiply}
 .band h1{font-family:var(--jds-font-display);font-size:clamp(40px,4.6vw,68px);line-height:.88;letter-spacing:.005em;text-transform:uppercase;color:var(--jds-lemon);text-shadow:var(--jds-print-shadow);transform:skewX(var(--jds-skew));transform-origin:left bottom;text-wrap:balance}
+/* tombol kembali ke beranda: stiker kertas kecil di pita */
+.home{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0 0 18px;padding:0 14px;background:var(--jds-paper);color:var(--jds-ink);border:2px solid var(--jds-ink);box-shadow:3px 3px 0 var(--jds-ink);font:700 12px var(--jds-font-label);letter-spacing:var(--jds-tracking-label);text-transform:uppercase;text-decoration:none;transition:transform .15s var(--jds-ease),box-shadow .15s var(--jds-ease)}
+@media(hover:hover){.home:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--jds-ink)}}
+.home:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--jds-ink)}
 .sub{margin:10px 0 0;font:italic 400 clamp(22px,2.2vw,30px)/1.15 var(--jds-font-serif)}
 .lede{margin:10px 0 0;max-width:60ch;text-wrap:pretty;font-size:15.5px}
 .vert{position:absolute;right:var(--gut);top:clamp(24px,3vw,40px);margin:0;writing-mode:vertical-rl;font:400 clamp(30px,3.4vw,52px)/1 var(--jds-font-vertical);letter-spacing:.04em;color:var(--jds-lemon);text-shadow:var(--jds-print-shadow)}
@@ -268,8 +272,9 @@ footer{padding:12px var(--gut) 44px;font-size:13.5px;opacity:.85}
 
 /* ---------- laptop/desktop: panel tiket di samping peta ---------- */
 @media(min-width:1000px){
-.band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"t f" "s w" "l c";column-gap:clamp(32px,4vw,72px);align-items:start}
+.band{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:"h h" "t f" "s w" "l c";column-gap:clamp(32px,4vw,72px);align-items:start}
 .band h1{grid-area:t;align-self:end}
+.home{grid-area:h;justify-self:start}
 .sub{grid-area:s}
 .lede{grid-area:l}
 .facts{grid-area:f;align-self:end;margin:0}
@@ -329,7 +334,7 @@ body.sheet{overflow:hidden}
 .nav{grid-template-columns:1fr}
 .nav .nx{grid-column:auto}
 }
-@media(prefers-reduced-motion:reduce){#panel,.scrim,.bar i,.tools,.btn,.qo,.nav .pn,.rel .pn,.sw input,.sw input::before,.done input::before,.done input::after,.map .br .g0{transition:none}}
+@media(prefers-reduced-motion:reduce){#panel,.scrim,.bar i,.tools,.btn,.home,.qo,.nav .pn,.rel .pn,.sw input,.sw input::before,.done input::before,.done input::after,.map .br .g0{transition:none}}
 
 /* ---------- mode baca (hanya halaman yang punya tombol #fsr) ----------
    body.readfs: panel penjelasan menutupi layar, teks selebar ~70 karakter */

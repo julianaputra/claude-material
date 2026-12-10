@@ -17,7 +17,7 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
 .
 ├── README.md            # file ini
 ├── index.html           # beranda: daftar pembelajaran (buka ini dulu)
-├── daftar.js            # isi beranda: urutan sertifikasi, status, catatan singkat
+├── daftar.js            # isi beranda: urutan dan nama sertifikasi
 ├── shared/              # LAPISAN DESAIN, dipakai semua peta
 │   ├── beranda.css      # tampilan beranda (memakai ulang mindmap.css)
 │   ├── beranda.js       # kartu beranda, diringkas otomatis dari peta.js + progres
@@ -55,7 +55,7 @@ Tampilan mengikuti [Julian Design System](https://claude.ai/artifact/VvFHtvdyBFD
 
 `c` memilih slot warna `c1`–`c7`. `w` adalah bobot ujian dalam persen; `w:0` untuk cabang yang bukan domain ujian (garisnya putus-putus dan tidak masuk bilah bobot).
 
-**Sertifikasi baru.** Buat folder baru, salin `ccao-f/index.html` ke dalamnya (ganti `<title>` dan meta `claude:search`), lalu salin `ccao-f/peta.js` dan ganti isinya. Terakhir, tambahkan `{dir, name, status, note}` ke `items` di `daftar.js` supaya muncul di beranda; fakta, bobot, jumlah topik, dan progres dibaca otomatis dari `peta.js`. Field di `peta.js`:
+**Sertifikasi baru.** Buat folder baru, salin `ccao-f/index.html` ke dalamnya (ganti `<title>` dan meta `claude:search`), lalu salin `ccao-f/peta.js` dan ganti isinya. Terakhir, tambahkan `{dir, name}` ke `items` di `daftar.js` supaya muncul di beranda; daftar topik dan progres dibaca otomatis dari `peta.js`. Field di `peta.js`:
 
 | Field | Isi |
 |---|---|
@@ -64,6 +64,7 @@ Tampilan mengikuti [Julian Design System](https://claude.ai/artifact/VvFHtvdyBFD
 | `footer` | Kalimat sumber di bagian bawah |
 | `storageKey` | Awalan kunci localStorage, unik per sertifikasi. Jangan diganti setelah dipakai, nanti progres hilang |
 | `searchExamples` | Contoh kata pencarian; yang pertama dipakai di placeholder |
+| `home` | Opsional. Alamat tombol "Semua pembelajaran" di header peta; default `../index.html` (beranda). `false` menyembunyikan tombolnya |
 | `closed` | Id cabang yang tertutup saat peta pertama dibuka |
 | `overview` | Panel "Ringkasan ujian": `kv` (pasangan label–isi) dan `sections`. Tiap bagian boleh berisi `h`, `box: {h, t}`, `p`, `path: true` (daftar tahap jalur belajar), `ul`, `ol`, `links` |
 | `path` | Opsional. Jalur belajar `[['Nama tahap', ['id', ...]], ...]`. Kalau ada, peta punya tampilan "Per jalur belajar" dan tombol berikutnya mengikutinya |

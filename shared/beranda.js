@@ -40,7 +40,6 @@ const card=(it,P,i)=>{
   let done={};try{done=JSON.parse(localStorage.getItem(P.storageKey+'-map-v1')||'{}').done||{}}catch(e){}
   const n=all.filter(l=>done[l.id]).length,pct=all.length?Math.round(n/all.length*100):0;
   const nextId=order.find(id=>!done[id]),next=all.find(l=>l.id===nextId);
-  const doms=P.branches.filter(b=>b.w);
   const go=n===0?'Mulai belajar':next?'Lanjut belajar':'Ulangi materi';
   return `<article class="hm-card">
   <div class="hm-top">
@@ -48,10 +47,7 @@ const card=(it,P,i)=>{
     <h3 class="hm-code"><a href="${href}">${esc(P.code)}</a></h3>
   </div>
   <div class="hm-body">
-    <p class="hm-st lbl">${esc(it.status||'')}</p>
     <p class="hm-name">${esc(it.name||P.title)}</p>
-    <p class="hm-meta">${doms.length} domain · ${all.length} topik</p>
-    ${doms.length?`<div class="hm-w" aria-hidden="true">${doms.map(b=>`<span data-c="${b.c}" style="flex:${b.w}" title="${esc(b.full)} · ${b.w}%"></span>`).join('')}</div>`:''}
     <div class="hm-prog">
       <p class="lbl"><span>Progres</span><span>${n}/${all.length} · ${pct}%</span></p>
       <div class="hm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${all.length}" aria-valuenow="${n}" aria-label="Topik dipahami ${esc(P.code)}"><i style="width:${pct}%"></i></div>

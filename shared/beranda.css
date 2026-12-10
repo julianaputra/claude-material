@@ -12,11 +12,7 @@
 .hm-code a{text-decoration:none}
 .hm-code a:focus-visible{outline-color:var(--jds-lemon)}
 .hm-body{display:flex;flex-direction:column;gap:12px;flex:1;padding:14px 16px 18px}
-.hm-st{margin:0;font-size:11px;color:var(--mute)}
-.hm-name{margin:-6px 0 0;font:italic 400 21px/1.15 var(--jds-font-serif);text-wrap:balance}
-.hm-meta{margin:-4px 0 0;font-size:13.5px;color:var(--mute)}
-.hm-w{display:flex;gap:2px;height:10px;padding:2px;background:var(--fg)}
-.hm-w>span{background:var(--k);box-shadow:inset 4px 0 0 var(--kb)}
+.hm-name{margin:0;font:italic 400 21px/1.15 var(--jds-font-serif);text-wrap:balance}
 .hm-prog p{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px;font-size:11px}
 .hm-bar{height:16px;border:3px solid var(--fg);border-radius:999px;background:var(--bg);overflow:hidden}
 .hm-bar i{display:block;height:100%;background:var(--jds-halftone),var(--jds-cobalt);box-shadow:3px 0 0 var(--fg)}

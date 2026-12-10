@@ -42,6 +42,7 @@ const lab=l=>pathView()?`${num(l)}. ${l.t}`:l.t;
 
 // ---------- kerangka halaman ----------
 document.body.insertAdjacentHTML('afterbegin',`<header class="band">
+  ${P.home!==false?`<a class="home" href="${esc(P.home||'../index.html')}"><span aria-hidden="true">←</span> Semua pembelajaran</a>`:''}
   <h1>${esc(P.title)}</h1>
   <p class="sub">${esc(P.subtitle||'')}</p>
   <p class="vert" aria-hidden="true">学習地図</p>
