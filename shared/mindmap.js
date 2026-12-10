@@ -143,9 +143,8 @@ function drawSvg(W){
     s+=`<g class="br ${bMatch(b)?'':'dim'}" data-b="${b.id}" data-c="${b.c}" tabindex="0" role="button" aria-expanded="${open}" aria-label="${esc(b.short)}, ${dn} dari ${n} topik dipahami">`
      +`<rect class="ns" x="${x+5}" y="${t+5}" width="${BW}" height="${NH}"/><g class="g0">`
      +`<rect class="nb" x="${x}" y="${t}" width="${BW}" height="${NH}"/>`
-     +`<rect x="${x+1}" y="${t+1}" width="${BW-2}" height="${TS-1}" style="fill:var(--k)"/>`
-     +`<rect x="${x+1}" y="${t+1}" width="6" height="${TS-1}" style="fill:var(--kb)"/>`
-     +`<path d="M${x} ${t+TS}h${BW}" style="stroke:var(--fg);stroke-width:2"/>`
+     +`<rect x="${x}" y="${t}" width="${BW}" height="${TS}" style="fill:var(--k)"/>`
+     +`<rect x="${x}" y="${t}" width="6" height="${TS}" style="fill:var(--kb)"/>`
      +`<text class="bt" transform="translate(${x+14} ${t+TS-(big?9:8)}) skewX(-6)" style="fill:var(--kt)">${esc(b.short)}</text>`
      +(m?`<text class="bs" x="${x+14}" y="${cy}" dy=".35em">${esc(m)}</text>`:'')
      +`<rect class="pt" x="${bx}" y="${cy-4}" width="${bw}" height="8"/>`

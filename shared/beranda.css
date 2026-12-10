@@ -1,20 +1,17 @@
 /* Beranda (index.html): daftar pembelajaran. Dimuat setelah shared/mindmap.css, jadi token JDS,
    palet c1-c7, .band, .facts, .btn, dan .weights dipakai ulang dari sana.
-   IDEA tiap sertifikasi = satu tiket ujian tercetak: strip cobalt bernomor, isi di kertas, bayangan keras. */
+   IDEA tiap sertifikasi = JDS Panel: kepala cobalt bernomor, badan paper-hi, bayangan bata, tanpa garis tepi. */
 .hm-h{font-size:13px}
-.hm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(20px,2vw,28px);padding:clamp(28px,4vw,48px) var(--gut) clamp(32px,4vw,56px)}
-.hm-card{display:flex;flex-direction:column;background:var(--panel);border:3px solid var(--fg);border-radius:var(--jds-radius);box-shadow:6px 6px 0 var(--fg)}
-.hm-top{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--jds-cobalt);color:var(--jds-paper);border-bottom:3px solid var(--fg)}
-.hm-top::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--jds-grain);opacity:.25;mix-blend-mode:multiply}
-.hm-no{font:400 13px var(--jds-font-display);letter-spacing:.04em;padding:3px 6px;border:2px solid currentColor}
-.hm-code{font:400 clamp(30px,2.6vw,38px)/.9 var(--jds-font-display);text-transform:uppercase;color:var(--jds-lemon);text-shadow:var(--jds-print-shadow);transform:skewX(var(--jds-skew));transform-origin:left bottom}
+.hm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:32px;padding:clamp(28px,4vw,48px) calc(var(--gut) + 8px) clamp(32px,4vw,56px) var(--gut)}
+.hm-card{display:flex;flex-direction:column;min-width:0;background:var(--jds-paper-hi);color:var(--jds-ink);box-shadow:var(--jds-float-shadow)}
+.hm-top{--focus:var(--jds-lemon);display:flex;align-items:center;gap:12px;padding:16px 24px;background:var(--jds-cobalt);color:var(--jds-paper)}
+.hm-no{flex:none;padding:4px 7px 3px;border:2px solid var(--jds-lemon);color:var(--jds-lemon);font:400 14px/1 var(--jds-font-display);font-variant-numeric:tabular-nums}
+.hm-code{min-width:0;font:400 clamp(28px,1.6rem + 1vw,40px)/.9 var(--jds-font-display);text-transform:uppercase;color:var(--jds-lemon);text-shadow:var(--jds-print-shadow);transform:skewX(var(--jds-skew));transform-origin:left bottom;overflow-wrap:anywhere}
 .hm-code a{text-decoration:none}
-.hm-code a:focus-visible{outline-color:var(--jds-lemon)}
-.hm-body{display:flex;flex-direction:column;gap:12px;flex:1;padding:14px 16px 18px}
+.hm-body{display:flex;flex-direction:column;gap:16px;flex:1;padding:16px 24px 24px}
 .hm-name{margin:0;font:italic 400 21px/1.15 var(--jds-font-serif);text-wrap:balance}
-.hm-prog p{display:flex;justify-content:space-between;gap:12px;margin:0 0 5px;font-size:11px}
-.hm-bar{height:16px;border:3px solid var(--fg);border-radius:999px;background:var(--bg);overflow:hidden}
-.hm-bar i{display:block;height:100%;background:var(--jds-halftone),var(--jds-cobalt);box-shadow:3px 0 0 var(--fg)}
-.hm-bar i[style="width:0%"]{box-shadow:none}
-.hm-body .btn{align-self:flex-start;display:inline-flex;align-items:center;margin:auto 0 0 4px;min-height:40px;font-size:15px;text-decoration:none;background:var(--jds-lemon);color:var(--jds-ink)}
-@media(prefers-reduced-motion:reduce){.hm-body .btn{transition:none}}
+.hm-prog p{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:12px}
+.hm-bar{height:14px;border-radius:999px;background:var(--jds-paper-deep);overflow:hidden}
+.hm-bar i{display:block;height:100%;background:radial-gradient(var(--jds-ink) 1.1px,transparent 1.4px) 0 0/4px 4px,var(--jds-cobalt)}
+/* satu aksi utama per panel: JDS button primary (lemon) */
+.hm-body .btn{align-self:flex-start;display:inline-flex;align-items:center;margin:auto 0 0;text-decoration:none;background:var(--jds-lemon);color:var(--jds-ink)}
