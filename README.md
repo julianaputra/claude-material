@@ -16,19 +16,23 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
 ```
 .
 ├── README.md            # file ini
+├── index.html           # beranda: daftar pembelajaran (buka ini dulu)
+├── daftar.js            # isi beranda: urutan sertifikasi, status, catatan singkat
 ├── shared/              # LAPISAN DESAIN, dipakai semua peta
+│   ├── beranda.css      # tampilan beranda (memakai ulang mindmap.css)
+│   ├── beranda.js       # kartu beranda, diringkas otomatis dari peta.js + progres
 │   ├── mindmap.css      # tampilan (token JDS, palet cabang c1-c7, layout, mode gelap, responsif)
 │   └── mindmap.js       # mesin peta (kerangka halaman, pohon, panel, kuis, pencarian, progres)
 ├── scripts/
 │   └── build-topics.mjs # topik/**/*.md -> topik.js, sekaligus memeriksa strukturnya
 ├── cca-f/               # KONTEN CCA-F
 │   ├── README.md        # info ujian, format materi topik
-│   ├── mindmap.html     # kerangka tipis: judul tab, lalu memuat konten + lapisan desain
+│   ├── index.html       # halaman peta, kerangka tipis: judul tab, lalu memuat konten + lapisan desain
 │   ├── peta.js          # isi peta: info ujian, ringkasan, cabang, topik, jalur belajar
 │   ├── topik/           # materi lengkap per topik (markdown)
 │   └── topik.js         # hasil build, jangan diedit manual
 └── ccao-f/              # KONTEN CCAO-F
-    ├── mindmap.html
+    ├── index.html
     └── peta.js
 ```
 
@@ -51,7 +55,7 @@ Tampilan mengikuti [Julian Design System](https://claude.ai/artifact/VvFHtvdyBFD
 
 `c` memilih slot warna `c1`–`c7`. `w` adalah bobot ujian dalam persen; `w:0` untuk cabang yang bukan domain ujian (garisnya putus-putus dan tidak masuk bilah bobot).
 
-**Sertifikasi baru.** Buat folder baru, salin `ccao-f/mindmap.html` ke dalamnya (ganti `<title>` dan meta `claude:search`), lalu salin `ccao-f/peta.js` dan ganti isinya. Field di `peta.js`:
+**Sertifikasi baru.** Buat folder baru, salin `ccao-f/index.html` ke dalamnya (ganti `<title>` dan meta `claude:search`), lalu salin `ccao-f/peta.js` dan ganti isinya. Terakhir, tambahkan `{dir, name, status, note}` ke `items` di `daftar.js` supaya muncul di beranda; fakta, bobot, jumlah topik, dan progres dibaca otomatis dari `peta.js`. Field di `peta.js`:
 
 | Field | Isi |
 |---|---|
@@ -71,6 +75,7 @@ Semua teks di `peta.js` boleh memakai `` `kode` ``, `**tebal**`, `[teks](https:/
 
 ## Cara pakai
 
+- Buka `index.html` untuk melihat semua peta beserta progresnya. Tombol "Lanjut belajar" membuka topik berikutnya lewat `<folder>/index.html#<id-topik>`.
 - Buka README di setiap folder sertifikasi untuk info ujian dan rencana belajarnya.
 - File `.html` bisa dibuka langsung di browser tanpa perlu instalasi apa pun, selama folder `shared/` ikut ada di sampingnya.
 

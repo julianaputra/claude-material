@@ -367,5 +367,8 @@ const ro=new ResizeObserver(()=>draw(false));
 ro.observe(map);
 renderPanel();
 draw(true);
+// Tautan langsung ke topik: cca-f/#d1-0 atau index.html#d1-0 (dipakai tombol "lanjut belajar" di beranda).
+{const l=byId(decodeURIComponent(location.hash.slice(1)));
+ if(l){const o=ORDER.find(o=>o.id===l.id);delete st.closed[pathView()&&o&&o.si!=null?'p'+o.si:l.b.id];select({type:'leaf',l})}}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(true));
 }
