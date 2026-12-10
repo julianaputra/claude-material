@@ -5,7 +5,6 @@
 const D=window.BERANDA;
 if(!D){document.body.insertAdjacentHTML('afterbegin','<p style="padding:2rem">daftar.js tidak ditemukan atau gagal dimuat.</p>');throw new Error('window.BERANDA tidak ada')}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TK='beranda-theme';
 
 document.body.insertAdjacentHTML('afterbegin',`<header class="band">
   <h1>${esc(D.title)}</h1>
@@ -16,7 +15,6 @@ document.body.insertAdjacentHTML('afterbegin',`<header class="band">
 </header>
 <div class="tools hm-tools">
   <h2 class="lbl hm-h">Daftar pembelajaran</h2>
-  <label class="sw"><input type="checkbox" role="switch" id="theme">Gelap</label>
 </div>
 <main class="hm-list" id="list" aria-live="polite"></main>
 <footer>${esc(D.footer||'')}</footer>`);
@@ -68,11 +66,4 @@ const card=(it,P,i)=>{
   document.getElementById('sum').innerHTML=[[maps,'peta belajar'],[topics,'topik'],[doneAll,'sudah dipahami']].map(([v,t])=>`<li><b>${v}</b>${t}</li>`).join('');
 })();
 
-// tema: ikut perangkat sampai pengguna memilih
-const root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)'),tsw=document.getElementById('theme');
-try{const t=localStorage.getItem(TK);if(t)root.dataset.theme=t}catch(e){}
-const isDark=()=>(root.dataset.theme||(dark.matches?'dark':'light'))==='dark';
-tsw.checked=isDark();
-dark.addEventListener?.('change',()=>{tsw.checked=isDark()});
-tsw.addEventListener('change',()=>{const nx=tsw.checked?'dark':'light';root.dataset.theme=nx;try{localStorage.setItem(TK,nx)}catch(e){}});
 }

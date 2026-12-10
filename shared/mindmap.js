@@ -13,7 +13,7 @@ B.forEach(b=>b.L.forEach((l,i)=>{l.id=b.id+'-'+i;l.b=b;ALL.push(l)}));
 // Materi lengkap per topik dimuat dari topik.js (hasil build dari topik/**/*.md).
 const TOPIK=window.TOPIK||{};
 ALL.forEach(l=>{if(TOPIK[l.id])Object.assign(l,TOPIK[l.id])});
-const KEY=P.storageKey+'-map-v1',TK=P.storageKey+'-theme';
+const KEY=P.storageKey+'-map-v1';
 // Urutan tombol sebelumnya/berikutnya: jalur belajar kalau ada, kalau tidak urutan cabang dan topik.
 const ORDER=PATH?PATH.flatMap(([s,ids],si)=>ids.map(id=>({id,stage:s,si}))):ALL.map(l=>({id:l.id}));
 const st={view:PATH?'path':'domain',done:{},closed:Object.fromEntries((P.closed||[]).map(id=>[id,1]))};
@@ -62,7 +62,6 @@ document.body.insertAdjacentHTML('afterbegin',`<header class="band">
     <button class="btn" id="openAll">Buka<span class="lg"> semua</span></button>
     <button class="btn" id="closeAll">Tutup<span class="lg"> semua</span></button>
     <button class="btn" id="overview">Ringkasan</button>
-    <label class="sw"><input type="checkbox" role="switch" id="theme"><span>Gelap</span></label>
   </div>
   <div class="prog"><span class="tot" id="tot" aria-live="polite"></span><div class="bar" aria-hidden="true"><i id="bar"></i></div><span class="pv" id="pv" aria-hidden="true"></span></div>
 </div>
@@ -327,17 +326,6 @@ viewBtns.forEach(v=>v.addEventListener('click',()=>{st.view=v.dataset.view;save(
 syncView();
 document.getElementById('overview').addEventListener('click',()=>select({type:'root'}));
 
-// theme: JDS switch "Gelap" (follows the device until the user picks one)
-const root=document.documentElement,dark=matchMedia('(prefers-color-scheme: dark)'),tsw=document.getElementById('theme');
-try{const t=localStorage.getItem(TK);if(t)root.dataset.theme=t}catch(e){}
-const isDark=()=>(root.dataset.theme||(dark.matches?'dark':'light'))==='dark';
-tsw.checked=isDark();
-dark.addEventListener?.('change',()=>{tsw.checked=isDark()});
-tsw.addEventListener('change',()=>{
-  const nx=tsw.checked?'dark':'light';
-  root.dataset.theme=nx;try{localStorage.setItem(TK,nx)}catch(e){}
-});
-
 // swipe the sheet down by its handle to close it
 {
   const ph=document.getElementById('ph');let y0=null,dy=0;
@@ -348,7 +336,7 @@ tsw.addEventListener('change',()=>{
 }
 
 // keep the sticky panel below the sticky toolbar
-new ResizeObserver(()=>root.style.setProperty('--th',tools.offsetHeight+'px')).observe(tools);
+new ResizeObserver(()=>document.documentElement.style.setProperty('--th',tools.offsetHeight+'px')).observe(tools);
 addEventListener('resize',()=>{if(!isSheet())document.body.classList.remove('sheet')});
 // phone: hide the toolbar while scrolling down, bring it back on scroll up
 {

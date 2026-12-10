@@ -1,7 +1,6 @@
 /* Beranda (index.html): daftar pembelajaran. Dimuat setelah shared/mindmap.css, jadi token JDS,
-   palet c1-c7, .band, .facts, .btn, .sw, dan .weights dipakai ulang dari sana.
+   palet c1-c7, .band, .facts, .btn, dan .weights dipakai ulang dari sana.
    IDEA tiap sertifikasi = satu tiket ujian tercetak: strip cobalt bernomor, isi di kertas, bayangan keras. */
-.hm-tools{justify-content:space-between}
 .hm-h{font-size:13px}
 .hm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(20px,2vw,28px);padding:clamp(28px,4vw,48px) var(--gut) clamp(32px,4vw,56px)}
 .hm-card{display:flex;flex-direction:column;background:var(--panel);border:3px solid var(--fg);border-radius:var(--jds-radius);box-shadow:6px 6px 0 var(--fg)}

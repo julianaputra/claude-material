@@ -21,7 +21,7 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
 ├── shared/              # LAPISAN DESAIN, dipakai semua peta
 │   ├── beranda.css      # tampilan beranda (memakai ulang mindmap.css)
 │   ├── beranda.js       # kartu beranda, diringkas otomatis dari peta.js + progres
-│   ├── mindmap.css      # tampilan (token JDS, palet cabang c1-c7, layout, mode gelap, responsif)
+│   ├── mindmap.css      # tampilan (token JDS, palet cabang c1-c7, layout, responsif)
 │   └── mindmap.js       # mesin peta (kerangka halaman, pohon, panel, kuis, pencarian, progres)
 ├── scripts/
 │   └── build-topics.mjs # topik/**/*.md -> topik.js, sekaligus memeriksa strukturnya
