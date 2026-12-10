@@ -1,7 +1,7 @@
 // Menggabungkan materi topik (markdown) menjadi topik.js untuk peta belajar.
 // Pakai:  node scripts/build-topics.mjs <folder-sertifikasi> [folder-topik]
 // Contoh: node scripts/build-topics.mjs cca-f
-//   membaca cca-f/topik/**/*.md dan id topik dari cca-f/mindmap.html,
+//   membaca cca-f/topik/**/*.md dan id topik dari cca-f/peta.js,
 //   memeriksa strukturnya, lalu menulis cca-f/topik.js.
 // Jika ada file yang tidak valid, tidak ada yang ditulis dan exit code 1.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
@@ -12,21 +12,18 @@ if (!certDir) { console.error('Pakai: node scripts/build-topics.mjs <folder-sert
 const topicsDir = topicsArg || join(certDir, 'topik');
 
 // ---- id dan judul topik dari peta ----
-function mapTopics(htmlPath) {
-  const html = readFileSync(htmlPath, 'utf8');
-  const s = html.indexOf('const B=['), e = html.indexOf('];\nconst ALL');
-  if (s < 0 || e < 0) throw new Error(`Array B tidak ditemukan di ${htmlPath}`);
-  const B = new Function('return ' + html.slice(s + 'const B='.length, e + 1))();
+function mapTopics(petaPath) {
+  const window = {};
+  new Function('window', readFileSync(petaPath, 'utf8'))(window);
+  const P = window.PETA;
+  if (!P || !Array.isArray(P.branches)) throw new Error(`window.PETA.branches tidak ditemukan di ${petaPath}`);
   const m = new Map();
-  B.forEach(b => b.L.forEach((l, i) => m.set(`${b.id}-${i}`, l.t)));
+  P.branches.forEach(b => b.L.forEach((l, i) => m.set(`${b.id}-${i}`, l.t)));
   // Jalur belajar: setiap topik peta harus muncul tepat satu kali.
-  const ps = html.indexOf('const PATH=[');
   const pathErrs = [];
-  if (ps < 0) pathErrs.push('PATH (jalur belajar) tidak ditemukan di mindmap.html');
+  if (!Array.isArray(P.path)) pathErrs.push('path (jalur belajar) tidak ditemukan di peta.js');
   else {
-    const pe = html.indexOf('\n];', ps);
-    const PATH = new Function('return ' + html.slice(ps + 'const PATH='.length, pe + 2))();
-    const flat = PATH.flatMap(([, ids]) => ids);
+    const flat = P.path.flatMap(([, ids]) => ids);
     const count = new Map();
     flat.forEach(id => count.set(id, (count.get(id) || 0) + 1));
     for (const id of m.keys()) if (!count.has(id)) pathErrs.push(`PATH tidak memuat topik ${id} (${m.get(id)})`);
@@ -196,12 +193,12 @@ function validate(t, mapIds, isScenario) {
 
 // ---- jalankan ----
 const walk = d => readdirSync(d).flatMap(f => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.md') ? [p] : []; });
-const mapIds = mapTopics(join(certDir, 'mindmap.html'));
+const mapIds = mapTopics(join(certDir, 'peta.js'));
 let files = [];
 try { files = walk(topicsDir).sort(); } catch { files = []; }
 
 const out = {}, seen = new Map();
-const fails = mapIds.pathErrs.map(e => `FAIL ${join(certDir, 'mindmap.html')}: ${e}`);
+const fails = mapIds.pathErrs.map(e => `FAIL ${join(certDir, 'peta.js')}: ${e}`);
 for (const f of files) {
   const t = parseTopic(readFileSync(f, 'utf8'));
   const id = t.fm?.id;

@@ -15,17 +15,59 @@ Sertifikasi lain bisa ditambahkan nanti dengan folder sendiri, mengikuti pola ya
 
 ```
 .
-├── README.md          # file ini
-├── shared/
-│   └── mindmap.css    # gaya bersama semua mind map (layout, toolbar, panel, mode gelap, responsif)
-├── cca-f/
-│   ├── README.md      # info ujian, domain, rencana belajar, sumber
-│   └── mindmap.html   # mind map interaktif (buka di browser)
-└── ccao-f/
-    └── mindmap.html   # mind map CCAO-F
+├── README.md            # file ini
+├── shared/              # LAPISAN DESAIN, dipakai semua peta
+│   ├── mindmap.css      # tampilan (token JDS, palet cabang c1-c7, layout, mode gelap, responsif)
+│   └── mindmap.js       # mesin peta (kerangka halaman, pohon, panel, kuis, pencarian, progres)
+├── scripts/
+│   └── build-topics.mjs # topik/**/*.md -> topik.js, sekaligus memeriksa strukturnya
+├── cca-f/               # KONTEN CCA-F
+│   ├── README.md        # info ujian, format materi topik
+│   ├── mindmap.html     # kerangka tipis: judul tab, lalu memuat konten + lapisan desain
+│   ├── peta.js          # isi peta: info ujian, ringkasan, cabang, topik, jalur belajar
+│   ├── topik/           # materi lengkap per topik (markdown)
+│   └── topik.js         # hasil build, jangan diedit manual
+└── ccao-f/              # KONTEN CCAO-F
+    ├── mindmap.html
+    └── peta.js
 ```
 
-Tampilan mengikuti [Julian Design System](https://claude.ai/artifact/VvFHtvdyBFDNHUYsrfUsDL): token `--jds-*` disalin di bagian atas `shared/mindmap.css`. Setiap `mindmap.html` memuat `../shared/mindmap.css` dan hanya menyimpan palet domainnya sendiri, per domain N: `--cN` (warna strip judul), `--cNt` (teks di atasnya), `--cNe` (warna garis), dan opsional `--cNb` (strip kiri) serta `--cNd` (garis putus-putus). Isi palet hanya dengan token `--jds-*`. Lebar panel bisa diatur lewat `--pw`. Ubah tampilan di `shared/mindmap.css` supaya semua peta ikut berubah. Saat dipublish sebagai artifact, CSS ini ikut dikirim sebagai file `mindmap.css` di samping `index.html`.
+Desain dan konten dipisah. Semua tampilan dan perilaku ada di `shared/`; folder sertifikasi hanya berisi teks. Mengubah `shared/mindmap.css` atau `shared/mindmap.js` langsung mengubah semua peta, dan menambah konten tidak pernah perlu menyentuh `shared/`.
+
+Tampilan mengikuti [Julian Design System](https://claude.ai/artifact/VvFHtvdyBFDNHUYsrfUsDL): token `--jds-*` disalin di bagian atas `shared/mindmap.css`, diikuti palet cabang `c1`–`c7`. Per slot N: `--cN` (warna strip judul), `--cNt` (teks di atasnya), `--cNe` (warna garis), dan opsional `--cNb` (strip kiri) serta `--cNd` (garis putus-putus). Isi palet hanya dengan token `--jds-*`. Lebar panel bisa diatur lewat `--pw`.
+
+## Menambah konten
+
+**Topik baru di peta yang sudah ada.** Di `peta.js`, tambahkan `{t:'Judul', d:'ringkasan singkat'}` di **akhir** daftar `L` cabangnya. Id topik dihitung dari posisinya (`d2-7` = topik ke-8 di cabang `d2`), jadi menyisipkan di tengah akan menggeser id topik lain dan progres yang tersimpan. Untuk CCA-F, masukkan id baru ke salah satu tahap `path`, tulis materinya di `topik/<cabang>/NN-nama.md` (format di [`cca-f/README.md`](cca-f/README.md)), lalu jalankan `node scripts/build-topics.mjs cca-f`. Build gagal dengan pesan jelas kalau judul tidak cocok atau topik belum masuk jalur belajar.
+
+**Cabang baru.** Tambahkan objek ke `branches` di `peta.js`:
+
+```js
+{id:'d6', c:'c6', short:'Judul pendek di kartu', full:'Judul lengkap di panel', w:10, q:6,
+ know:'Yang harus diketahui', can:'Yang harus bisa dilakukan (opsional)', anti:'Anti-pattern (opsional)',
+ trapLabel:'Judul kotak jebakan (opsional, default "Jebakan ujian")',
+ L:[ {t:'Topik', d:'Ringkasan', pts:['poin'], trap:'Jebakan', code:'contoh kode', links:[['Teks','https://...']]} ]}
+```
+
+`c` memilih slot warna `c1`–`c7`. `w` adalah bobot ujian dalam persen; `w:0` untuk cabang yang bukan domain ujian (garisnya putus-putus dan tidak masuk bilah bobot).
+
+**Sertifikasi baru.** Buat folder baru, salin `ccao-f/mindmap.html` ke dalamnya (ganti `<title>` dan meta `claude:search`), lalu salin `ccao-f/peta.js` dan ganti isinya. Field di `peta.js`:
+
+| Field | Isi |
+|---|---|
+| `code`, `title`, `subtitle`, `lede` | Teks node akar, judul halaman, subjudul, kalimat pembuka |
+| `facts` | Angka di header: `[['60','soal'], ...]` |
+| `footer` | Kalimat sumber di bagian bawah |
+| `storageKey` | Awalan kunci localStorage, unik per sertifikasi. Jangan diganti setelah dipakai, nanti progres hilang |
+| `searchExamples` | Contoh kata pencarian; yang pertama dipakai di placeholder |
+| `closed` | Id cabang yang tertutup saat peta pertama dibuka |
+| `overview` | Panel "Ringkasan ujian": `kv` (pasangan label–isi) dan `sections`. Tiap bagian boleh berisi `h`, `box: {h, t}`, `p`, `path: true` (daftar tahap jalur belajar), `ul`, `ol`, `links` |
+| `path` | Opsional. Jalur belajar `[['Nama tahap', ['id', ...]], ...]`. Kalau ada, peta punya tampilan "Per jalur belajar" dan tombol berikutnya mengikutinya |
+| `branches` | Cabang dan topik, lihat di atas |
+
+Semua teks di `peta.js` boleh memakai `` `kode` ``, `**tebal**`, `[teks](https://...)`, dan `[[id]]` atau `[[id|label]]` untuk tombol ke cabang atau topik lain.
+
+**Publish sebagai artifact.** Halaman memuat file lewat path relatif (`peta.js`, `topik.js`, `../shared/...`). Kirim `mindmap.css`, `mindmap.js`, `peta.js`, dan `topik.js` di samping `index.html`, lalu ubah `../shared/` menjadi `./` di `index.html` yang dikirim.
 
 ## Cara pakai
 

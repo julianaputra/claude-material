@@ -1,7 +1,8 @@
 /* Gaya bersama untuk semua Peta Belajar (cca-f/, ccao-f/, dan sertifikasi berikutnya),
    mengikuti Julian Design System (JDS): https://claude.ai/artifact/VvFHtvdyBFDNHUYsrfUsDL
 
-   Setiap halaman cukup menambahkan di <style> sendiri, per domain N:
+   Lapisan desain = file ini + shared/mindmap.js. Konten tiap sertifikasi ada di <folder>/peta.js
+   (dan topik.js). Palet cabang c1-c7 sudah disediakan di bawah, per slot N:
    --cN  warna isi strip judul node    --cNt warna teks judul di atas strip
    --cNe warna garis cabang            --cNb strip kiri opsional (mis. brick)
    Pakai hanya token --jds-* di bawah, jangan hex lepas. Opsional: --pw (lebar panel di laptop).
@@ -35,6 +36,16 @@ color-scheme:light dark;
 --focus:light-dark(var(--jds-ink),var(--jds-lemon));
 --pw:clamp(340px,28vw,520px);--gut:max(4vw,16px,calc((100vw - 1440px)/2))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* palet cabang c1-c7: konten cukup memilih slot lewat c:'c1' di peta.js.
+   --cNd opsional = garis putus-putus (stroke-dasharray) untuk cabang itu. */
+:root{
+--c1:var(--jds-cobalt);--c1t:var(--jds-paper);--c1e:var(--jds-cobalt);
+--c2:var(--jds-sky);--c2t:var(--jds-ink);--c2e:var(--jds-sky);
+--c3:var(--jds-mustard);--c3t:var(--jds-ink);--c3e:var(--jds-mustard);
+--c4:color-mix(in srgb,var(--jds-brick),var(--jds-ink) 25%);--c4t:var(--jds-paper-hi);--c4e:var(--jds-brick);
+--c5:var(--jds-ink);--c5t:var(--jds-lemon);--c5e:var(--fg);
+--c6:var(--jds-lemon);--c6t:var(--jds-ink);--c6e:var(--jds-mustard);--c6d:7 5;
+--c7:var(--bg);--c7t:var(--fg);--c7e:var(--fg);--c7d:2 6}
 /* domain swatches by attribute: data-c="c3" sets --k (fill), --kt (text on fill), --ke (line), --kb (bar) */
 [data-c=c1]{--k:var(--c1);--kt:var(--c1t);--ke:var(--c1e);--kb:var(--c1b,transparent)}
 [data-c=c2]{--k:var(--c2);--kt:var(--c2t);--ke:var(--c2e);--kb:var(--c2b,transparent)}

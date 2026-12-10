@@ -9,7 +9,7 @@ Persiapan ujian **Claude Certified Architect – Foundations**. Kode resminya **
 Materi lengkap ke-49 topik sudah ditulis sebagai file markdown di [`topik/`](topik/), satu file per topik, dikelompokkan per domain (`topik/d1/01-agentic-loop.md`, ...). Setiap topik punya kuis 5 soal. Setiap file punya struktur yang sama:
 
 - frontmatter `id` (id topik di peta, misalnya `d1-0`) dan `related` (1–2 topik terkait)
-- `# Judul` (harus sama persis dengan judul di peta)
+- `# Judul` (harus sama persis dengan judul topik `t` di [`peta.js`](peta.js))
 - `## Why This Matters`
 - `## Core Concepts`: 2–3 konsep, masing-masing `### Nama konsep`, paragraf definisi, lalu 2–4 poin `-`
 - `## Jebakan Ujian` (di topik skenario `sc/`, bagian ini ditampilkan sebagai "Yang biasanya diuji")
